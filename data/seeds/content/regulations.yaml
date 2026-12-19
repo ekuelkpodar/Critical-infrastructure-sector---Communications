@@ -1,0 +1,714 @@
+table: regulatory_documents
+# Communications Intelligence Atlas (Sector 03). Status information checked against official pages
+# (Federal Register API, eCFR, FCC EDOCS, CISA, NIST, NTIA) and, where official pages could not be
+# reached, against consistent secondary reporting, on or shortly after 2026-12-14.
+# Plain-language summaries only. Nothing here is legal advice; applicability depends on the facts of
+# each operation and must be confirmed against the official text and with qualified counsel.
+# Standards (ISO, NIST) are summarised, never reproduced.
+sources:
+  - {slug: fr-circia-nprm, name: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements (proposed rule, 89 FR 23644, 4 Apr 2024)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-circia-town-halls-2026, name: "Town Hall Meetings To Provide Input on CIRCIA Rulemaking (26 May 2026)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/documents/2026/05/26/2026-10417/town-hall-meetings-to-provide-input-on-cyber-incident-reporting-for-critical-infrastructure-act", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-circia, name: "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-cpni-data-breach-2024, name: "Data Breach Reporting Requirements (final rule, 89 FR 9968, 12 Feb 2024)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2024/02/12/2024-01667/data-breach-reporting-requirements", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-mdri-2022, name: "Disruptions to Communications (Mandatory Disaster Response Initiative Report and Order, 87 FR 59329, 30 Sep 2022)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2022/09/30/2022-19745/disruptions-to-communications", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-mdri-compliance-2024, name: "Resilient Networks; Disruptions to Communications (MDRI compliance date notice, 89 FR 20860, 26 Mar 2024)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2024/03/26/2024-06092/resilient-networks-disruptions-to-communications", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-resilient-networks-2024, name: "Resilient Networks; Disruptions to Communications (Second Report and Order on NORS and DIRS, 89 FR 25535, 11 Apr 2024)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2024/04/11/2024-07402/resilient-networks-disruptions-to-communications", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ng911-reliability-2026, name: "Facilitating Implementation of Next Generation 911 Services; Improving 911 Reliability (final rule, 91 FR 42794, 10 Jul 2026)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2026/07/10/2026-13998/facilitating-implementation-of-next-generation-911-services-ng911-improving-911-reliability", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-wea-2025, name: "Wireless Emergency Alerts; Emergency Alert System (final rule, 90 FR 12462, 18 Mar 2025)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2025/03/18/2025-04126/wireless-emergency-alerts-emergency-alert-system", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-eas-cyber-2026, name: "Modernization of the Nation's Alerting Systems; Protecting the Nation's Communications Systems From Cybersecurity Threats (final rule, 91 FR 48289, 31 Jul 2026)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2026/07/31/2026-15601/modernization-of-the-nations-alerting-systems-protecting-the-nations-communications-systems-from", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-calea-rescission-2025, name: "Protecting the Nation's Communications Systems From Cybersecurity Threats (Order on Reconsideration, 90 FR 58006, 15 Dec 2025)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2025/12/15/2025-22830/protecting-the-nations-communications-systems-from-cybersecurity-threats", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-iot-labeling-2024, name: "Cybersecurity Labeling for Internet of Things (Report and Order, 89 FR 61242, 30 Jul 2024)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2024/07/30/2024-14148/cybersecurity-labeling-for-internet-of-things", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-iot-labeling-2026-pn, name: "Cybersecurity Labeling for Internet of Things (Bureau request for comment, 91 FR 75463, 23 Nov 2026)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2026/11/23/2026-23812/cybersecurity-labeling-for-internet-of-things", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fcc-cyber-trust-mark, name: "U.S. Cyber Trust Mark", publisher: Federal Communications Commission, url: "https://www.fcc.gov/cybertrustmark", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-stir-shaken-2019, name: "Advanced Methods To Target and Eliminate Unlawful Robocalls, Call Authentication Trust Anchor (84 FR 29387, 24 Jun 2019)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2019/06/24/2019-13270/advanced-methods-to-target-and-eliminate-unlawful-robocalls-call-authentication-trust-anchor", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-stir-shaken-2020, name: "Call Authentication Trust Anchor (Second Report and Order, 85 FR 73360, 17 Nov 2020)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2020/11/17/2020-24904/call-authentication-trust-anchor", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-stir-shaken-2026-nprm, name: "Enhancing Know-Your-Upstream-Provider Requirements and Strengthening STIR/SHAKEN (proposed rule, 91 FR 42602, 9 Jul 2026)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2026/07/09/2026-13874/enhancing-know-your-upstream-provider-requirements-and-strengthening-stirshaken-call-authentication", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-karis-law-2019, name: "Implementing Kari's Law and RAY BAUM'S Act (Report and Order, 84 FR 66716, 5 Dec 2019; effective 6 Jan 2020)", publisher: Federal Register / Federal Communications Commission, url: "https://www.federalregister.gov/documents/2019/12/05/2019-20137/implementing-karis-law-and-ray-baums-act-inquiry-concerning-911-access-routing-and-location-in", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-eo-13618, name: "Executive Order 13618, Assignment of National Security and Emergency Preparedness Communications Functions (77 FR 40779)", publisher: Federal Register / Executive Office of the President, url: "https://www.federalregister.gov/documents/2012/07/11/2012-17022/assignment-of-national-security-and-emergency-preparedness-communications-functions", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fcc-reimbursement-program, name: "Secure and Trusted Communications Networks Reimbursement Program", publisher: Federal Communications Commission, url: "https://www.fcc.gov/supplychain/reimbursement", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fcc-da-26-14, name: "Wireline Competition Bureau public notice on Reimbursement Program deadlines (DA 26-14)", publisher: Federal Communications Commission, url: "https://docs.fcc.gov/public/attachments/DA-26-14A1.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ntia-bead-final-proposals-2025, name: "NTIA Announces Approval of 18 BEAD Final Proposals (November 2025)", publisher: National Telecommunications and Information Administration, url: "https://www.ntia.gov/press-release/2025/ntia-announces-approval-18-bead-final-proposals", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-53-release-5-2, name: "NIST Releases Revision to SP 800-53 Controls (Release 5.2.0, August 2025)", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/news/2025/nist-releases-revision-to-sp-800-53-controls", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-sp-800-189r1-ipd, name: "NIST SP 800-189 Rev. 1 (Initial Public Draft) Border Gateway Protocol Security and Resilience", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/sp/800/189/r1/ipd", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: gao-22-104462, name: "GAO-22-104462 Critical Infrastructure Protection: CISA Should Assess the Effectiveness of Its Actions to Support the Communications Sector", publisher: U.S. Government Accountability Office, url: "https://www.gao.gov/products/gao-22-104462", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-secure-networks-act, name: "H.R.4998 (116th Congress) Secure and Trusted Communications Networks Act of 2019", publisher: Congress.gov, url: "https://www.congress.gov/bill/116th-congress/house-bill/4998", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-traced-act, name: "S.151 (116th Congress) Pallone-Thune TRACED Act", publisher: Congress.gov, url: "https://www.congress.gov/bill/116th-congress/senate-bill/151", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-karis-law, name: "H.R.582 (115th Congress) Kari's Law Act of 2017", publisher: Congress.gov, url: "https://www.congress.gov/bill/115th-congress/house-bill/582", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-iija, name: "H.R.3684 (117th Congress) Infrastructure Investment and Jobs Act", publisher: Congress.gov, url: "https://www.congress.gov/bill/117th-congress/house-bill/3684", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: congress-telecom-act-1996, name: "S.652 (104th Congress) Telecommunications Act of 1996", publisher: Congress.gov, url: "https://www.congress.gov/bill/104th-congress/senate-bill/652", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: communications-act-1934
+    name: Communications Act of 1934
+    category: Federal communications law
+    summary: The founding federal law for U.S. communications. It created the Federal Communications Commission and remains the framework, as amended, for regulating interstate and international communications by wire and radio.
+    issuing_authority: U.S. Congress (administered mainly by the FCC)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1934-06-19"
+    revision_date: "1996-02-08"
+    effective_date: null
+    legal_status: "In force as amended (codified at 47 U.S.C. 151 and following). Many later laws in this catalogue, including the Telecommunications Act of 1996, CALEA-related provisions and the TRACED Act, amend or build on it. The classification of broadband internet access service under the Act has changed several times; in January 2025 a federal court of appeals set aside the FCC's 2024 reclassification of broadband as a telecommunications service. Status as of 2026-12-14."
+    official_url: "https://www.fcc.gov/about-fcc/what-we-do"
+    versions:
+      - {label: Communications Act of 1934, date: "1934-06-19", change_summary: "Created the FCC and consolidated federal oversight of telephone, telegraph and radio communications."}
+      - {label: Telecommunications Act of 1996, date: "1996-02-08", change_summary: "The most significant rewrite, opening local telephone markets to competition and adding universal service provisions."}
+    details:
+      scope: Interstate and foreign communications by wire and radio, including common carriers (Title II), radio spectrum licensing (Title III), cable services (Title VI) and the FCC's general powers.
+      applicability: Applies to licensees and providers in the FCC's jurisdiction. Which obligations apply depends on how a service is classified (for example telecommunications service, information service, commercial mobile radio service or cable service). Intrastate services are shared with state public utility commissions.
+      relevant_controls:
+        - Licensing and spectrum compliance programmes
+        - Customer privacy protections required for carriers (section 222)
+        - Network reliability and outage reporting obligations set by FCC rules
+        - Regulatory change monitoring, because classifications and rules change through rulemaking and litigation
+    sources: [congress-gov, fcc, ecfr]
+    related: ["regulation:telecommunications-act-1996", "regulation:fcc-cpni-rules", "org:fcc", "sector:communications", "control:regulatory-awareness", "course:communications-regulation"]
+    last_verified: 2026-12-14
+
+  - slug: telecommunications-act-1996
+    name: Telecommunications Act of 1996
+    category: Federal communications law
+    summary: A major amendment to the Communications Act that opened local telephone markets to competition, reformed universal service and broadcast ownership rules, and set the basic structure of today's telecom market.
+    issuing_authority: U.S. Congress (administered by the FCC and state commissions)
+    jurisdiction: United States (federal, with state implementation roles)
+    doc_type: law
+    publication_date: "1996-02-08"
+    revision_date: null
+    effective_date: "1996-02-08"
+    legal_status: "In force as part of the amended Communications Act. Many implementing FCC rules (interconnection, unbundling, universal service) have been revised repeatedly since 1996. Status as of 2026-12-14."
+    official_url: "https://www.congress.gov/bill/104th-congress/senate-bill/652"
+    versions:
+      - {label: Enacted (Pub. L. 104-104), date: "1996-02-08", change_summary: "Amended the Communications Act of 1934 to promote local competition, reform universal service and relax several ownership limits."}
+    details:
+      scope: Local exchange competition (interconnection and network access between carriers), universal service funding, pole attachments, broadcast and cable ownership, and preemption of state barriers to entry.
+      applicability: Mainly affects incumbent and competitive local exchange carriers, interexchange carriers, broadcasters, cable operators and recipients of universal service support. Specific obligations come from FCC and state implementing rules.
+      relevant_controls:
+        - Interconnection agreement management
+        - Universal service contribution and compliance processes
+        - Pole attachment and rights-of-way coordination
+    sources: [congress-telecom-act-1996, congress-gov, fcc]
+    related: ["BELONGS_TO regulation:communications-act-1934", "material:rights-of-way-and-pole-attachments", "segment:wireline", "org:fcc", "course:communications-regulation"]
+    last_verified: 2026-12-14
+
+  - slug: calea
+    name: Communications Assistance for Law Enforcement Act (CALEA)
+    category: Federal communications law
+    summary: Requires telecommunications carriers and certain broadband and interconnected VoIP providers to build networks that can carry out lawfully authorised electronic surveillance, and to protect those capabilities against unauthorised use.
+    issuing_authority: U.S. Congress (FCC implementing rules; FBI technical coordination)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1994-10-25"
+    revision_date: "2005"
+    effective_date: null
+    legal_status: "In force (47 U.S.C. 1001 and following; FCC rules in 47 CFR Part 1, Subpart Z). In January 2025 the FCC issued a Declaratory Ruling interpreting CALEA section 105 as requiring carriers to secure their networks against unlawful interception; on 20 November 2025 the FCC reconsidered and rescinded that ruling and the accompanying proposed rules (Order published 15 December 2025). Status as of 2026-12-14."
+    official_url: "https://www.fcc.gov/calea"
+    versions:
+      - {label: CALEA enacted (Pub. L. 103-414), date: "1994-10-25", change_summary: "Set assistance-capability requirements for telecommunications carriers."}
+      - {label: FCC extension to broadband and interconnected VoIP, date: "2005", change_summary: "FCC order applying CALEA to facilities-based broadband internet access and interconnected VoIP providers."}
+      - {label: 2025 Declaratory Ruling, date: "2025-01", change_summary: "Interpreted section 105 to require carriers to secure networks against unlawful access or interception. Later rescinded."}
+      - {label: Order on Reconsideration (FCC 25-81), date: "2025-11-20", change_summary: "Rescinded the January 2025 Declaratory Ruling and the related proposed rulemaking."}
+    details:
+      scope: Capabilities for lawful intercept of communications content and call-identifying information, system security and integrity policies for those capabilities, and capacity requirements.
+      applicability: Telecommunications carriers, facilities-based broadband providers and interconnected VoIP providers as defined in FCC rules. Details of intercept capabilities are governed by technical standards and are not described here.
+      relevant_controls:
+        - System security and integrity (SSI) policies and records for lawful intercept functions
+        - Restricting and auditing access to lawful intercept systems
+        - Personnel vetting for staff who administer intercept capabilities
+        - Monitoring for unauthorised use of intercept functions
+    sources: [fr-calea-rescission-2025, ecfr, fcc]
+    related: ["technology:lawful-intercept-systems", "control:lawful-intercept-protection", "control:privileged-access-management", "threat:state-sponsored-intrusion", "incident:salt-typhoon-2024", "org:fcc"]
+    last_verified: 2026-12-14
+
+  - slug: fcc-part-4-outage-reporting
+    name: FCC Part 4 - Disruptions to Communications (outage reporting)
+    category: FCC rules - reliability
+    summary: Requires communications providers to report significant network outages to the FCC through the Network Outage Reporting System, and to notify 911 call centres of outages that could affect 911 service.
+    issuing_authority: Federal Communications Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2004"
+    revision_date: "2024-04-11"
+    effective_date: null
+    legal_status: "In force (47 CFR Part 4). The rules have been amended many times, most recently including the 2024 Second Report and Order on the Network Outage Reporting System and the Disaster Information Reporting System (effective 11 April 2024). Individual outage reports filed in NORS are presumed confidential. Status as of 2026-12-14."
+    official_url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-4"
+    versions:
+      - {label: New Part 4 (ET Docket 04-35), date: "2004", change_summary: "Extended mandatory outage reporting to wireless, paging, cable and satellite providers and created the electronic Network Outage Reporting System (NORS)."}
+      - {label: Interconnected VoIP reporting, date: "2012", change_summary: "Extended outage reporting obligations to interconnected VoIP service."}
+      - {label: Mandatory Disaster Response Initiative (47 CFR 4.17), date: "2022-09-30", change_summary: "Added disaster roaming, mutual aid and related obligations for facilities-based mobile providers; see the separate catalogue entry."}
+      - {label: Second Report and Order on NORS and DIRS (FCC 24-5), date: "2024-04-11", change_summary: "Advanced the Commission's NORS and DIRS reporting framework, including disaster information reporting obligations."}
+    details:
+      scope: Reportable outages that meet thresholds based on duration and the number of users or 911 facilities affected, including outages affecting 911 special facilities, airports and certain other critical users, plus PSAP notification duties.
+      applicability: Wireline, wireless, cable, satellite, signalling system and interconnected VoIP providers and covered 911 service providers, as defined in Part 4. Thresholds and filing deadlines are in the rule text; check the current eCFR version.
+      relevant_controls:
+        - Outage detection, classification and escalation procedures
+        - Timely PSAP notification processes
+        - Root cause analysis and corrective action tracking for reportable outages
+        - Records of notifications and final reports
+    sources: [fcc-part4-nors, fr-resilient-networks-2024, ecfr]
+    related: ["safety:outage-reporting-and-analysis", "safety:root-cause-analysis", "control:incident-escalation", "regulation:mandatory-disaster-response-initiative", "incident:att-wireless-outage-2024", "incident:centurylink-outage-2018", "org:fcc"]
+    last_verified: 2026-12-14
+
+  - slug: fcc-part-9-911
+    name: FCC Part 9 - 911 Requirements
+    category: FCC rules - public safety
+    summary: Consolidates the FCC's 911 rules, including the obligation for providers to deliver 911 calls with caller location, requirements for multi-line telephone systems, and 911 reliability obligations for covered 911 service providers.
+    issuing_authority: Federal Communications Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2019"
+    revision_date: "2026-07-10"
+    effective_date: null
+    legal_status: "In force (47 CFR Part 9). The FCC continues to amend Part 9 for Next Generation 911: a 2026 Report and Order on NG911 reliability and interoperability was published 10 July 2026 and took effect 10 August 2026. Status as of 2026-12-14."
+    official_url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-9"
+    versions:
+      - {label: Consolidation into Part 9, date: "2019", change_summary: "911 rules from several parts were gathered into a single Part 9 while implementing Kari's Law and RAY BAUM'S Act."}
+      - {label: Location-based routing for wireless 911, date: "2024-03-13", change_summary: "Required location-based routing of wireless 911 calls (effective dates phased)."}
+      - {label: NG911 transition rules, date: "2024-09-24", change_summary: "Set obligations for originating providers to deliver 911 traffic in IP formats to NG911 systems on request."}
+      - {label: NG911 reliability and interoperability (FCC 26-39), date: "2026-07-10", change_summary: "Required entities essential to delivering emergency calls in NG911 networks to adopt reliability safeguards and certain entities to report on interoperability; effective 10 August 2026."}
+    details:
+      scope: 911 and E911 call delivery and location, multi-line telephone systems, 911 reliability certifications for covered 911 service providers, and the transition to IP-based NG911.
+      applicability: Wireline, wireless, interconnected VoIP and other originating service providers, MLTS manufacturers and operators, and covered 911 service providers. Specific duties and deadlines differ by provider type.
+      relevant_controls:
+        - Diverse 911 circuits and diverse network monitoring
+        - Backup power at central offices that serve PSAPs
+        - Annual reliability certifications and supporting evidence
+        - Testing of 911 call routing and location delivery
+    sources: [fcc-911, fr-ng911-reliability-2026, ecfr]
+    related: ["technology:ng911-esinet", "facility:public-safety-answering-points", "segment:public-safety-communications", "regulation:kari-law-ray-baums-act", "safety:redundancy-and-diversity", "guidance:ng911-continuity", "org:fcc"]
+    last_verified: 2026-12-14
+
+  - slug: fcc-part-11-eas
+    name: FCC Part 11 - Emergency Alert System (EAS)
+    category: FCC rules - public warning
+    summary: Requires broadcasters, cable operators, satellite and wireline video providers to carry national emergency alerts and sets technical, testing and reporting rules for the Emergency Alert System.
+    issuing_authority: Federal Communications Commission (with FEMA, which administers IPAWS, and the National Weather Service)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1994"
+    revision_date: "2026-07-31"
+    effective_date: null
+    legal_status: "In force (47 CFR Part 11). On 31 July 2026 the FCC published a Report and Order requiring targeted cybersecurity improvements for EAS participants (effective 29 September 2026); compliance deadlines for specific measures should be checked in the rule text. Status as of 2026-12-14."
+    official_url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-11"
+    versions:
+      - {label: EAS replaces Emergency Broadcast System, date: "1994", change_summary: "Adopted Part 11 establishing the Emergency Alert System."}
+      - {label: CAP and IPAWS integration, date: "2012", change_summary: "Required EAS participants to receive alerts formatted in the Common Alerting Protocol through FEMA's IPAWS."}
+      - {label: Nationwide EAS Test Reporting System, date: "2016", change_summary: "Formalised electronic reporting of nationwide EAS test results."}
+      - {label: EAS cybersecurity Report and Order (FCC 26-38), date: "2026-07-31", change_summary: "Required targeted cybersecurity improvements to protect EAS equipment and alerts against hijacking; effective 29 September 2026."}
+    details:
+      scope: Equipment, monitoring assignments, alert processing, required national tests and reporting for EAS participants.
+      applicability: Radio and television broadcasters, cable systems, wireline video systems, direct broadcast satellite and satellite radio providers, as defined in Part 11. State EAS plans add local detail.
+      relevant_controls:
+        - Changing default credentials and restricting remote access to alerting equipment
+        - Keeping EAS device software current
+        - Monitoring and logging of alert equipment
+        - Participation in required tests and reporting
+    sources: [fcc-eas, fema-ipaws, fr-eas-cyber-2026, ecfr]
+    related: ["technology:emergency-alerting-systems", "segment:broadcasting", "facility:broadcast-transmitter-sites", "guidance:emergency-alert-and-warning", "control:management-plane-hardening", "org:fema"]
+    last_verified: 2026-12-14
+
+  - slug: fcc-part-10-wea
+    name: FCC Part 10 - Wireless Emergency Alerts (WEA)
+    category: FCC rules - public warning
+    summary: Sets the rules for mobile providers that choose to carry Wireless Emergency Alerts, the geographically targeted alerts sent to compatible phones by authorised government alert originators through FEMA's IPAWS.
+    issuing_authority: Federal Communications Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2008"
+    revision_date: "2025-03-18"
+    effective_date: null
+    legal_status: "In force (47 CFR Part 10). Wireless provider participation is voluntary under the WARN Act, but participants must meet Part 10 requirements. A March 2025 order defined a WEA-capable mobile device (effective 15 September 2025) and authorised optional silent alerts (effective 18 March 2028). Status as of 2026-12-14."
+    official_url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-10"
+    versions:
+      - {label: WARN Act, date: "2006-10-13", change_summary: "Statute directing the creation of a commercial mobile alert system with voluntary carrier participation."}
+      - {label: Part 10 adopted, date: "2008", change_summary: "FCC adopted the Commercial Mobile Alert System rules, later renamed Wireless Emergency Alerts."}
+      - {label: WEA enhancements, date: "2016", change_summary: "Longer messages, embedded links, Spanish-language alerts and improved geographic targeting adopted in stages."}
+      - {label: 2025 order (FCC 25-14), date: "2025-03-18", change_summary: "Defined WEA-capable mobile devices and allowed alert originators to send silent alerts."}
+    details:
+      scope: Alert classes (national, imminent threat, public safety, child abduction, test), message formats, geographic targeting, device behaviour and participation elections.
+      applicability: Commercial mobile service providers that elect to participate, and device manufacturers whose devices are marketed as WEA-capable.
+      relevant_controls:
+        - Integrity of the alert gateway connection
+        - Testing of alert delivery and geotargeting
+        - Customer notice for non-participating or partially participating providers
+    sources: [fcc-wea, fema-ipaws, fr-wea-2025, ecfr]
+    related: ["technology:emergency-alerting-systems", "segment:wireless", "guidance:emergency-alert-and-warning", "regulation:fcc-part-11-eas", "org:fema", "course:broadcasting-and-emergency-alerting"]
+    last_verified: 2026-12-14
+
+  - slug: secure-networks-act
+    name: Secure and Trusted Communications Networks Act of 2019
+    category: Supply chain security law
+    summary: Requires the FCC to publish a Covered List of communications equipment and services judged to pose a national security risk, bars federal subsidies for them, and funds a reimbursement programme (often called "rip and replace") for smaller providers removing such equipment.
+    issuing_authority: U.S. Congress (administered by the FCC)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2020-03-12"
+    revision_date: "2024-12-23"
+    effective_date: "2020-03-12"
+    legal_status: "In force (47 U.S.C. 1601 and following). The FCC maintains the Covered List. The FY2025 National Defense Authorization Act (Pub. L. 118-159, enacted December 2024) raised the reimbursement programme's authorised amount from $1.9 billion to $4.98 billion and authorised the FCC to borrow up to $3.08 billion from the Treasury to fund it; the FCC continues to administer removal and replacement deadlines. Status as of 2026-12-14."
+    official_url: "https://www.fcc.gov/supplychain"
+    versions:
+      - {label: Enacted (Pub. L. 116-124), date: "2020-03-12", change_summary: "Created the Covered List, the prohibition on using federal subsidies for covered equipment and the reimbursement programme."}
+      - {label: Consolidated Appropriations Act 2021, date: "2020-12-27", change_summary: "Amended the Act and appropriated $1.9 billion for the reimbursement programme."}
+      - {label: First Covered List, date: "2021-03-12", change_summary: "FCC published the initial Covered List."}
+      - {label: FY2025 NDAA (Spectrum and Secure Technology and Innovation Act), date: "2024-12-23", change_summary: "Raised the programme amount to $4.98 billion and authorised Treasury borrowing of up to $3.08 billion to close the funding shortfall."}
+    details:
+      scope: Equipment and services on the Covered List, use of FCC-administered subsidies, reporting of covered equipment, and reimbursement for removing, replacing and disposing of covered equipment.
+      applicability: Providers that receive FCC universal service or similar support, and eligible providers participating in the reimbursement programme. Covered List entries are determined by the FCC based on national security determinations from specified agencies.
+      relevant_controls:
+        - Hardware and software asset inventory with vendor provenance
+        - Supplier risk assessment and procurement screening against the Covered List
+        - Lifecycle planning for equipment replacement
+        - Documentation for reimbursement and compliance certifications
+    sources: [congress-secure-networks-act, fcc-covered-list, fcc-reimbursement-program, fcc-da-26-14]
+    related: ["threat:supply-chain-compromise", "control:supply-chain-risk-management", "control:supplier-governance", "control:asset-inventory", "category:communications-equipment-manufacturing", "course:supply-chain-security-for-networks", "org:fcc"]
+    last_verified: 2026-12-14
+
+  - slug: kari-law-ray-baums-act
+    name: Kari's Law and RAY BAUM'S Act Section 506 (dispatchable location)
+    category: Public safety law
+    summary: Kari's Law requires multi-line telephone systems, such as those in offices and hotels, to allow direct 911 dialling and to notify on-site staff; Section 506 of RAY BAUM'S Act led to FCC rules requiring a "dispatchable location" to be sent with 911 calls.
+    issuing_authority: U.S. Congress (FCC implementing rules)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2018-02-16"
+    revision_date: "2019-08-01"
+    effective_date: "2020-02-16"
+    legal_status: "In force. Kari's Law Act of 2017 was signed in February 2018 and RAY BAUM'S Act was enacted in March 2018 within the Consolidated Appropriations Act, 2018. The FCC adopted implementing rules on 1 August 2019 (published 5 December 2019, effective 6 January 2020; now in 47 CFR Part 9), with Kari's Law obligations applying to systems manufactured, imported, sold or installed after 16 February 2020 and dispatchable location obligations phased in for different system types from 2021. Status as of 2026-12-14."
+    official_url: "https://www.fcc.gov/911-dispatchable-location"
+    versions:
+      - {label: Kari's Law Act of 2017 signed, date: "2018-02-16", change_summary: "Direct dialling of 911 and on-site notification for multi-line telephone systems manufactured, sold or installed after two years."}
+      - {label: RAY BAUM'S Act enacted, date: "2018-03-23", change_summary: "Section 506 directed the FCC to consider rules so that dispatchable location is conveyed with 911 calls."}
+      - {label: FCC Report and Order, date: "2019-08-01", change_summary: "Adopted rules implementing both laws, including dispatchable location requirements for MLTS, fixed telephony, interconnected VoIP, telecommunications relay services and mobile services."}
+      - {label: Compliance phases, date: "2020-2022", change_summary: "Kari's Law obligations applied from 16 February 2020; dispatchable location requirements took effect in phases from January 2021 depending on system type."}
+    details:
+      scope: 911 dialling from multi-line telephone systems, on-site notification and conveyance of dispatchable location (for example street address plus floor or room) with 911 calls.
+      applicability: MLTS manufacturers, importers, sellers, installers, managers and operators, and providers of fixed, VoIP, relay and mobile 911 calling, as specified in Part 9.
+      relevant_controls:
+        - Configuration of enterprise phone systems for direct 911 dialling and notification
+        - Maintenance of accurate location records for endpoints
+        - Testing of 911 calls from enterprise systems
+    sources: [congress-karis-law, fcc-911, fr-karis-law-2019, ecfr]
+    related: ["BELONGS_TO regulation:fcc-part-9-911", "technology:ims-and-voip", "facility:public-safety-answering-points", "segment:public-safety-communications", "course:emergency-communications-and-911"]
+    last_verified: 2026-12-14
+
+  - slug: fcc-cpni-rules
+    name: Customer Proprietary Network Information (CPNI) rules and data breach reporting
+    category: FCC rules - privacy and security
+    summary: Section 222 of the Communications Act and FCC rules protect the call records and other network information carriers hold about customers, require authentication before disclosure, and set breach notification duties.
+    issuing_authority: Federal Communications Commission (47 U.S.C. 222)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1998"
+    revision_date: "2024-02-12"
+    effective_date: null
+    legal_status: "In force (47 CFR 64.2001-64.2011). The December 2023 data breach order (FCC 23-111) took effect 13 March 2024 except amendments to 47 CFR 64.2011 and 64.5111, which were delayed pending a further FCC notice; as of December 2026 the eCFR still showed the earlier 64.2011 text with the 2024 amendment flagged as not yet effective. On 13 August 2025 the U.S. Court of Appeals for the Sixth Circuit (Ohio Telecom Association v. FCC) denied petitions challenging the order. Further review or FCC reconsideration was possible; re-verify. Status as of 2026-12-14."
+    official_url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-U"
+    versions:
+      - {label: Initial CPNI rules, date: "1998", change_summary: "FCC implemented section 222 restrictions on use and disclosure of CPNI."}
+      - {label: Pretexting order, date: "2007", change_summary: "Added customer authentication, password protections, notice of account changes, annual certifications and breach notification to law enforcement and customers."}
+      - {label: 2016 broadband privacy order, date: "2016-12-02", change_summary: "Broader privacy rules for broadband and telecom; disapproved by Congress under the Congressional Review Act in 2017."}
+      - {label: Data breach order (FCC 23-111), date: "2024-02-12", change_summary: "Expanded breach definitions and notification duties to the FCC, law enforcement and customers, covering personally identifiable information as well as CPNI; parts delayed pending further notice."}
+      - {label: Sixth Circuit decision, date: "2025-08-13", change_summary: "Court upheld the data breach order against industry challenges."}
+    details:
+      scope: Use, disclosure and protection of CPNI; customer authentication for telephone, online and in-store access; notification of account changes; breach notification; annual compliance certification.
+      applicability: Telecommunications carriers and interconnected VoIP providers (and telecommunications relay service providers for related rules).
+      relevant_controls:
+        - Strong customer authentication before disclosing account information
+        - Protections against unauthorised SIM changes and number port-outs
+        - Logging and review of access to customer records
+        - Breach response procedures with regulator, law enforcement and customer notification
+    sources: [fr-cpni-data-breach-2024, ecfr, fcc]
+    related: ["control:sim-swap-and-port-out-protection", "threat:sim-swapping-and-account-takeover", "control:incident-response-plans", "BELONGS_TO regulation:communications-act-1934", "incident:salt-typhoon-2024", "org:fcc"]
+    last_verified: 2026-12-14
+
+  - slug: stir-shaken-traced-act
+    name: TRACED Act and FCC STIR/SHAKEN caller ID authentication rules
+    category: FCC rules - robocalls
+    summary: The TRACED Act of 2019 required voice providers to adopt caller ID authentication, and the FCC implemented this through STIR/SHAKEN rules so that calls carry a verifiable signature about who originated them and whether the caller ID is legitimate.
+    issuing_authority: U.S. Congress (TRACED Act); Federal Communications Commission (47 CFR Part 64, Subpart HH)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2019-12-30"
+    revision_date: "2026-07-09"
+    effective_date: "2021-06-30"
+    legal_status: "In force. Large voice providers had to implement STIR/SHAKEN in the IP portions of their networks by 30 June 2021; later orders extended obligations to smaller, gateway and intermediate providers and added Robocall Mitigation Database filings. A July 2026 FCC proposal on strengthening STIR/SHAKEN and know-your-upstream-provider rules was pending, not final, when checked. Status as of 2026-12-14."
+    official_url: "https://www.fcc.gov/call-authentication"
+    versions:
+      - {label: FCC first STIR/SHAKEN order, date: "2019-06-24", change_summary: "Declaratory ruling and proposals encouraging call blocking and urging STIR/SHAKEN deployment."}
+      - {label: TRACED Act enacted (Pub. L. 116-105), date: "2019-12-30", change_summary: "Required caller ID authentication in IP networks and effective alternatives in non-IP networks, and increased robocall penalties."}
+      - {label: First Report and Order, date: "2020-03", change_summary: "Mandated STIR/SHAKEN in IP networks for voice service providers with a 30 June 2021 deadline."}
+      - {label: Second Report and Order, date: "2020-11-17", change_summary: "Addressed non-IP networks, extensions for certain providers and the Robocall Mitigation Database."}
+      - {label: Proposed strengthening rules (not final), date: "2026-07-09", change_summary: "Proposed enhanced know-your-upstream-provider requirements and STIR/SHAKEN changes. Outcome not known as of verification."}
+    details:
+      scope: Caller ID authentication (signing and verifying calls), certificate management through the governance authority, robocall mitigation programmes and filings, and treatment of non-IP network segments.
+      applicability: Voice service providers, gateway providers and intermediate providers as defined in FCC rules. Exemptions and deadlines have changed through several orders.
+      relevant_controls:
+        - Signing originated calls with the correct attestation level
+        - Protecting STIR/SHAKEN signing keys and certificates
+        - Know-your-customer and know-your-upstream-provider checks
+        - Robocall mitigation plans and traceback cooperation
+    sources: [congress-traced-act, fcc-stir-shaken, fr-stir-shaken-2019, fr-stir-shaken-2020, fr-stir-shaken-2026-nprm]
+    related: ["control:stir-shaken-call-authentication", "threat:robocalls-and-caller-id-spoofing", "technology:ims-and-voip", "technology:ss7-signaling", "org:fcc", "org:atis"]
+    last_verified: 2026-12-14
+
+  - slug: mandatory-disaster-response-initiative
+    name: Mandatory Disaster Response Initiative (47 CFR 4.17)
+    category: FCC rules - resilience
+    summary: Requires facilities-based mobile wireless providers to support roaming during disasters, give each other reasonable mutual aid, plan with power companies and public safety, run annual tests and report on their disaster performance when asked.
+    issuing_authority: Federal Communications Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2022-09-30"
+    revision_date: "2024-03-26"
+    effective_date: "2024-05-01"
+    legal_status: "In force. The Report and Order was adopted in 2022 and published 30 September 2022; after reconsideration the FCC set 1 May 2024 as the compliance date and announced OMB approval of the information collection. The section remains in the current eCFR. Status as of 2026-12-14."
+    official_url: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-4/subject-group-ECFRb4cb67a8301113e/section-4.17"
+    versions:
+      - {label: Wireless Resiliency Cooperative Framework (voluntary), date: "2016", change_summary: "Voluntary industry commitments on disaster roaming, mutual aid and public information, which the MDRI codified and expanded."}
+      - {label: Report and Order, date: "2022-09-30", change_summary: "Adopted 47 CFR 4.17 requiring disaster roaming, mutual aid, municipal preparedness, testing and reporting."}
+      - {label: Order on Reconsideration and compliance date, date: "2024-03-26", change_summary: "Extended compliance to 1 May 2024 and treated roaming-under-disaster arrangements as presumptively confidential."}
+    details:
+      scope: Bilateral roaming during disasters when a provider's network is impaired and another's is functional, reasonable mutual aid, coordination with municipalities and power utilities, annual testing of roaming capabilities and post-disaster reporting.
+      applicability: Facilities-based mobile wireless providers. Obligations are triggered when specified emergency declarations or DIRS activations occur; see the rule text.
+      relevant_controls:
+        - Pre-negotiated roaming under disaster arrangements and annual tests
+        - Mutual aid agreements and contact lists
+        - Coordination plans with power utilities and emergency management
+        - After-action reporting
+    sources: [fr-mdri-2022, fr-mdri-compliance-2024, fcc-dirs, ecfr]
+    related: ["BELONGS_TO regulation:fcc-part-4-outage-reporting", "guidance:mutual-aid-and-roaming", "guidance:disaster-information-reporting", "segment:wireless", "threat:severe-weather-and-natural-hazards", "incident:hurricane-maria-2017"]
+    last_verified: 2026-12-14
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: Cybersecurity law
+    summary: A federal law directing CISA to issue rules requiring covered critical infrastructure entities to report covered cyber incidents within 72 hours and ransom payments within 24 hours. Reporting is not required until CISA's final rule takes effect.
+    issuing_authority: U.S. Congress (CISA rulemaking)
+    jurisdiction: United States (federal)
+    doc_type: proposed_rule
+    publication_date: "2024-04-04"
+    revision_date: "2026-05-26"
+    effective_date: null
+    legal_status: "Statute enacted 15 March 2022; implementing rule NOT yet final. CISA published the proposed rule on 4 April 2024 (89 FR 23644), held further town halls in June 2026, and was reported to have sent a final rule to OMB for review on 1 October 2026. No final rule was found in the Federal Register as of 2026-12-14, so no reporting obligation under CIRCIA is in force; final rule status and effective date must be re-verified."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"
+    versions:
+      - {label: CIRCIA enacted (Division Y of the Consolidated Appropriations Act 2022), date: "2022-03-15", change_summary: "Required CISA to develop incident and ransom payment reporting rules for covered entities."}
+      - {label: Notice of proposed rulemaking, date: "2024-04-04", change_summary: "Proposed definitions of covered entities and covered cyber incidents, report contents and deadlines; comment period later extended to 3 July 2024."}
+      - {label: 2026 town hall meetings, date: "2026-05-26", change_summary: "CISA sought limited additional input on refining the scope and burden of the proposal."}
+      - {label: Final rule (pending), date: null, change_summary: "Reported as submitted for OMB review in October 2026; not published as of verification."}
+    details:
+      scope: Covered cyber incidents and ransom payments by covered entities in critical infrastructure sectors, including the Communications Sector, plus supplemental reports and data preservation.
+      applicability: The proposed rule would define covered entities by sector-based criteria; communications providers would likely fall within scope under the proposal, but final applicability depends on the final rule. Until then, CISA encourages voluntary reporting.
+      relevant_controls:
+        - Incident classification criteria and decision records
+        - Reporting workflows that can meet 72-hour and 24-hour deadlines
+        - Evidence and data preservation procedures
+        - Coordination with other incident reporting obligations (for example FCC rules)
+    sources: [cisa-circia, fr-circia-nprm, fr-circia-town-halls-2026]
+    related: ["control:incident-response-plans", "control:incident-escalation", "control:information-sharing", "threat:ransomware", "org:cisa", "sector:communications"]
+    last_verified: 2026-12-14
+
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework (CSF) 2.0
+    category: Cybersecurity framework
+    summary: A voluntary, widely used framework that organises cybersecurity outcomes into six functions (Govern, Identify, Protect, Detect, Respond, Recover) so organisations can assess and improve their programmes.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2014-02-12"
+    revision_date: "2024-02-26"
+    effective_date: null
+    legal_status: "Current version CSF 2.0 (February 2024). Voluntary guidance; not a regulation, although some contracts and regulators reference it. Status as of 2026-12-14."
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Framework 1.0, date: "2014-02-12", change_summary: "Initial framework developed under Executive Order 13636."}
+      - {label: Framework 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management and refined identity and self-assessment content."}
+      - {label: CSF 2.0, date: "2024-02-26", change_summary: "Added the Govern function, broadened scope to all organisations and expanded supply chain guidance."}
+    details:
+      scope: Cybersecurity risk management outcomes, profiles and tiers for any organisation.
+      applicability: Voluntary. Communications providers commonly use it to structure programmes and map to sector guidance such as CSRIC recommendations and CISA goals.
+      relevant_controls:
+        - Governance, roles and risk strategy (Govern)
+        - Asset and risk identification (Identify)
+        - Safeguards such as access control and data security (Protect)
+        - Monitoring and detection (Detect)
+        - Incident response and recovery planning (Respond, Recover)
+    sources: [nist-csf-2]
+    related: ["control:cyber-risk-management", "control:executive-accountability", "regulation:cisa-cpg", "regulation:nist-sp-800-53", "org:nist", "course:introduction-to-telecom-cybersecurity"]
+    last_verified: 2026-12-14
+
+  - slug: cisa-cpg
+    name: CISA Cross-Sector Cybersecurity Performance Goals (CPGs)
+    category: Cybersecurity framework
+    summary: A short, prioritised set of voluntary cybersecurity practices that CISA recommends for all critical infrastructure owners and operators, designed to reduce the most common and impactful risks.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (voluntary)
+    doc_type: guidance
+    publication_date: "2022-10-27"
+    revision_date: "2025-12"
+    effective_date: null
+    legal_status: "Voluntary guidance. Version 1.0.1 was released in March 2023; reporting indicates CISA released CPG 2.0 in December 2025, adding governance, third-party risk and other goals. Confirm the current version on CISA's site. Status as of 2026-12-14."
+    official_url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
+    versions:
+      - {label: CPG 1.0, date: "2022-10-27", change_summary: "Initial cross-sector goals aligned to the NIST CSF."}
+      - {label: CPG 1.0.1, date: "2023-03-21", change_summary: "Reorganised goals to align with NIST CSF functions and made minor updates."}
+      - {label: CPG 2.0 (reported), date: "2025-12", change_summary: "Reported update adding leadership and governance content, third-party risk and other goals, aligned with CSF 2.0. Details not verified against the CISA document."}
+    details:
+      scope: Baseline practices such as account security, device security, data security, governance, vulnerability management, supply chain and incident response.
+      applicability: Voluntary for all critical infrastructure sectors, including communications.
+      relevant_controls:
+        - Multifactor authentication and changing default passwords
+        - Asset inventory and prompt remediation of known exploited vulnerabilities
+        - Logging and log retention
+        - Incident response plans and exercises
+    sources: [cisa-cpg]
+    related: ["control:multifactor-authentication", "control:vulnerability-management", "control:centralized-security-logging", "regulation:nist-csf-2", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: nist-sp-800-53
+    name: NIST SP 800-53 Rev. 5 Security and Privacy Controls
+    category: Cybersecurity framework
+    summary: A comprehensive catalogue of security and privacy controls used by federal agencies and many private organisations to design and assess control programmes.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (mandatory for federal information systems; voluntary elsewhere)
+    doc_type: voluntary_standard
+    publication_date: "2020-09-23"
+    revision_date: "2025-08-27"
+    effective_date: null
+    legal_status: "Current revision is Rev. 5, maintained as numbered releases; Release 5.2.0 (August 2025) added and revised controls on secure, reliable software updates and patching. Required for federal systems through FISMA and OMB policy; voluntary for communications providers unless contractually required. Status as of 2026-12-14."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    versions:
+      - {label: Rev. 4, date: "2013-04", change_summary: "Prior major revision."}
+      - {label: Rev. 5, date: "2020-09-23", change_summary: "Made controls outcome-based, integrated privacy and added supply chain risk management controls."}
+      - {label: Release 5.1.1, date: "2023-11", change_summary: "Minor update including a new identity-related control and editorial changes."}
+      - {label: Release 5.2.0, date: "2025-08-27", change_summary: "Added and revised controls on software update and patch deployment, root cause analysis of update failures and software integrity."}
+    details:
+      scope: Twenty control families covering access control, configuration management, incident response, supply chain risk management, system integrity and more.
+      applicability: Federal systems and contractors where required; used by carriers as a reference catalogue when building control sets.
+      relevant_controls:
+        - Configuration management and baseline configurations
+        - Access control and least privilege
+        - Supply chain risk management controls
+        - Flaw remediation and safe patch deployment
+    sources: [nist-sp-800-53, nist-sp-800-53-release-5-2]
+    related: ["control:configuration-management", "control:least-privilege", "control:risk-based-patch-management", "regulation:nist-csf-2", "org:nist"]
+    last_verified: 2026-12-14
+
+  - slug: iso-27001
+    name: ISO/IEC 27001 Information security management systems
+    category: International standard
+    summary: The international standard for establishing, operating and continually improving an information security management system (ISMS), commonly used for third-party certification.
+    issuing_authority: ISO and IEC (Joint Technical Committee 1, Subcommittee 27)
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2005"
+    revision_date: "2022-10"
+    effective_date: null
+    legal_status: "Current edition ISO/IEC 27001:2022 (with a 2024 amendment adding climate change considerations). Voluntary; certification is market-driven. Summarised only; the standard text is copyrighted. Status as of 2026-12-14."
+    official_url: "https://www.iso.org/standard/27001"
+    versions:
+      - {label: ISO/IEC 27001:2005, date: "2005", change_summary: "First edition, based on BS 7799-2."}
+      - {label: ISO/IEC 27001:2013, date: "2013", change_summary: "Restructured to the common management system format."}
+      - {label: ISO/IEC 27001:2022, date: "2022-10", change_summary: "Updated Annex A controls to align with ISO/IEC 27002:2022."}
+      - {label: Amendment 1:2024, date: "2024", change_summary: "Added climate change considerations to the management system clauses."}
+    details:
+      scope: Management system requirements (context, leadership, planning, support, operation, evaluation, improvement) plus a reference set of information security controls.
+      applicability: Any organisation; some customers and governments require certification of suppliers.
+      relevant_controls:
+        - Risk assessment and treatment plans
+        - Statement of applicability for selected controls
+        - Internal audit and management review
+        - Continual improvement
+    sources: [iso-27001]
+    related: ["control:security-policies", "control:cyber-risk-management", "regulation:iso-22301", "regulation:nist-csf-2"]
+    last_verified: 2026-12-14
+
+  - slug: iso-22301
+    name: ISO 22301 Business continuity management systems
+    category: International standard
+    summary: The international standard for business continuity management systems, describing how an organisation plans for, responds to and recovers from disruptive incidents.
+    issuing_authority: ISO (Technical Committee 292)
+    jurisdiction: International (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2012"
+    revision_date: "2019-10"
+    effective_date: null
+    legal_status: "Current edition ISO 22301:2019 (with a 2024 amendment adding climate change considerations). Voluntary. Summarised only; the standard text is copyrighted. Status as of 2026-12-14."
+    official_url: "https://www.iso.org/standard/75106.html"
+    versions:
+      - {label: ISO 22301:2012, date: "2012", change_summary: "First edition."}
+      - {label: ISO 22301:2019, date: "2019-10", change_summary: "Revised and simplified requirements."}
+      - {label: Amendment 1:2024, date: "2024", change_summary: "Added climate change considerations."}
+    details:
+      scope: Business impact analysis, risk assessment, continuity strategies, plans, exercising and improvement.
+      applicability: Any organisation; useful for carriers planning continuity of network operations centres, customer services and critical functions.
+      relevant_controls:
+        - Business impact analysis and recovery objectives
+        - Documented continuity and recovery plans
+        - Regular exercises and post-exercise reviews
+    sources: [iso-22301]
+    related: ["control:business-continuity", "control:recovery-exercises", "guidance:business-impact-analysis", "guidance:continuity-of-operations", "course:business-continuity-for-carriers"]
+    last_verified: 2026-12-14
+
+  - slug: eo-13618-nsep
+    name: Executive Order 13618 - National Security and Emergency Preparedness Communications Functions
+    category: Executive policy
+    summary: Assigns federal responsibilities for ensuring the government can communicate under all circumstances, including priority communications programmes and the governance of national security and emergency preparedness (NS/EP) communications.
+    issuing_authority: President of the United States
+    jurisdiction: United States (federal executive branch)
+    doc_type: guidance
+    publication_date: "2012-07-11"
+    revision_date: null
+    effective_date: "2012-07-06"
+    legal_status: "In effect as an executive order (signed 6 July 2012; 77 FR 40779). It binds federal agencies rather than private companies directly. No revocation was found when checked; re-verify because executive orders can be amended or revoked. Status as of 2026-12-14."
+    official_url: "https://www.federalregister.gov/documents/2012/07/11/2012-17022/assignment-of-national-security-and-emergency-preparedness-communications-functions"
+    versions:
+      - {label: Executive Order 12472, date: "1984", change_summary: "Earlier order that established the National Communications System; replaced by EO 13618."}
+      - {label: Executive Order 13618 signed, date: "2012-07-06", change_summary: "Created an executive committee for NS/EP communications and assigned functions to DHS, DoD, Commerce and other agencies."}
+    details:
+      scope: Federal NS/EP communications policy, including priority telecommunications services such as GETS, WPS and TSP, which are operated today by CISA.
+      applicability: Federal departments and agencies. Communications providers participate through priority services programmes and voluntary partnerships.
+      relevant_controls:
+        - Enrolment of critical staff in priority telecommunications services
+        - Continuity of communications planning
+        - Coordination with national coordinating structures during incidents
+    sources: [fr-eo-13618, cisa-priority-services]
+    related: ["guidance:priority-telecommunications-services", "guidance:continuity-of-operations", "org:cisa", "org:nstac", "segment:public-safety-communications"]
+    last_verified: 2026-12-14
+
+  - slug: communications-ssp
+    name: Communications Sector-Specific Plan (2015)
+    category: Federal guidance
+    summary: The DHS plan, developed with industry, describing the Communications Sector's risk landscape, goals and priorities. It was an annex to the 2013 National Infrastructure Protection Plan.
+    issuing_authority: U.S. Department of Homeland Security (now CISA as Sector Risk Management Agency)
+    jurisdiction: United States (voluntary partnership guidance)
+    doc_type: guidance
+    publication_date: "2015"
+    revision_date: null
+    effective_date: null
+    legal_status: "Guidance. The 2015 plan has not been formally superseded by a published replacement that could be verified. National Security Memorandum 22 (April 2024) replaced PPD-21 and calls for sector risk management plans; GAO reported in 2022 that the 2015 plan had not been updated, and later reporting indicates a successor Communications Sector Risk Management Plan was developed. A March 2025 executive order directed a review of critical infrastructure policy. Current status must be re-verified as of 2026-12-14."
+    official_url: "https://www.cisa.gov/resources-tools/resources/communications-sector-specific-plan-2015"
+    versions:
+      - {label: 2010 Communications SSP, date: "2010", change_summary: "Earlier sector plan under the 2009 NIPP."}
+      - {label: 2015 Communications SSP, date: "2015", change_summary: "Updated plan aligned with NIPP 2013 and Executive Order 13636."}
+    details:
+      scope: Sector profile, risks, goals and priorities, public-private partnership structure (Sector Coordinating Council and Government Coordinating Council) and progress measurement.
+      applicability: Voluntary partnership framework for communications owners and operators and government partners.
+      relevant_controls:
+        - Participation in sector information sharing and coordinating councils
+        - Cross-sector dependency analysis
+        - Use of national coordination resources during incidents
+    sources: [dhs-communications-ssp, gao-22-104462, cisa-communications-sector]
+    related: ["sector:communications", "control:information-sharing", "guidance:interdependency-planning", "org:cisa", "course:introduction-to-the-communications-sector"]
+    last_verified: 2026-12-14
+
+  - slug: csric-best-practices
+    name: CSRIC Best Practices (FCC advisory council recommendations)
+    category: Industry best practices
+    summary: A searchable set of voluntary network reliability, security and public safety best practices developed by the FCC's Communications Security, Reliability, and Interoperability Council and its predecessor councils.
+    issuing_authority: Federal Communications Commission (advisory council recommendations)
+    jurisdiction: United States (voluntary)
+    doc_type: guidance
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: "Voluntary best practices. The FCC publishes them as an open dataset and frequently cites them in outage reports and public notices; they are not rules. Individual practices carry their own numbers and dates. Status as of 2026-12-14."
+    official_url: "https://opendata.fcc.gov/Public-Safety/CSRIC-Best-Practices/qb45-rw2t"
+    versions:
+      - {label: Network Reliability and Interoperability Council practices, date: null, change_summary: "Earlier best practices from predecessor councils, carried forward into the CSRIC set."}
+      - {label: CSRIC best practices database, date: null, change_summary: "Ongoing collection updated as councils complete reports; check the dataset for individual practice dates."}
+    details:
+      scope: Network operations, power, physical security, cybersecurity, disaster recovery, emergency communications and 911.
+      applicability: Voluntary for communications providers of all types. FCC outage reports (for example on the 2018 CenturyLink outage and the 2017 hurricanes) cite specific practices.
+      relevant_controls:
+        - Disabling unused system features
+        - Backup power and fuel planning
+        - Placing power and network equipment above flood levels
+        - Diverse routing of critical circuits
+    sources: [fcc-csric-best-practices, csric]
+    related: ["safety:network-reliability-engineering", "safety:backup-power", "safety:geographic-route-diversity", "org:csric", "incident:centurylink-outage-2018", "incident:hurricane-maria-2017"]
+    last_verified: 2026-12-14
+
+  - slug: nist-sp-800-189
+    name: NIST SP 800-189 Resilient Interdomain Traffic Exchange - BGP Security and DDoS Mitigation
+    category: Cybersecurity framework
+    summary: NIST guidance on securing internet routing between networks, including route origin validation with RPKI, route leak prevention and filtering of spoofed traffic used in DDoS attacks.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary)
+    doc_type: voluntary_standard
+    publication_date: "2019-12"
+    revision_date: "2025-01-03"
+    effective_date: null
+    legal_status: "Final version published December 2019. NIST released an initial public draft of Revision 1, retitled Border Gateway Protocol Security and Resilience, for comment from 3 January to 25 February 2025; a final Revision 1 had not been confirmed when checked. Voluntary. Status as of 2026-12-14."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/189/final"
+    versions:
+      - {label: SP 800-189 final, date: "2019-12", change_summary: "Recommendations for RPKI-based route origin validation, prefix filtering, route leak mitigation and source address validation."}
+      - {label: Rev. 1 initial public draft, date: "2025-01-03", change_summary: "Proposed update including newer route-leak protections such as Autonomous System Provider Authorization. Draft only."}
+    details:
+      scope: Interdomain routing security (BGP) and DDoS mitigation techniques for networks that exchange traffic.
+      applicability: Voluntary for internet service providers, transit and content networks, and federal agencies' networks.
+      relevant_controls:
+        - Publishing route origin authorisations and validating routes
+        - Prefix and AS-path filtering with customers and peers
+        - Source address validation against spoofed traffic
+        - Routing monitoring and alerting
+    sources: [nist-sp-800-189, nist-sp-800-189r1-ipd]
+    related: ["control:rpki-route-origin-validation", "control:bgp-route-filtering", "threat:bgp-hijacking-and-route-leaks", "technology:bgp-interdomain-routing", "segment:internet-core", "course:routing-security-rpki"]
+    last_verified: 2026-12-14
+
+  - slug: bead-program
+    name: Broadband Equity, Access, and Deployment (BEAD) Program
+    category: Federal funding program
+    summary: A $42.45 billion federal grant programme created by the 2021 Infrastructure Investment and Jobs Act and run by NTIA to fund broadband deployment to unserved and underserved locations through the states and territories.
+    issuing_authority: National Telecommunications and Information Administration (U.S. Department of Commerce)
+    jurisdiction: United States (federal grants administered by states and territories)
+    doc_type: program
+    publication_date: "2021-11-15"
+    revision_date: "2025-06-06"
+    effective_date: null
+    legal_status: "Active programme. In June 2025 NTIA issued a BEAD Restructuring Policy Notice ('Benefit of the Bargain' approach) that changed subgrantee selection rules and required states to revise plans. NTIA began approving revised final proposals in November 2025, and reporting in August 2026 indicated all 56 state and territory final proposals had been approved. Deployment and the use of remaining funds should be re-verified. Status as of 2026-12-14."
+    official_url: "https://broadbandusa.ntia.gov/funding-programs/broadband-equity-access-and-deployment-bead-program"
+    versions:
+      - {label: IIJA enacted, date: "2021-11-15", change_summary: "Created BEAD with $42.45 billion."}
+      - {label: Notice of Funding Opportunity, date: "2022-05", change_summary: "Set programme rules, priorities and the plan approval process."}
+      - {label: State allocations announced, date: "2023-06-26", change_summary: "NTIA announced allocations to states and territories."}
+      - {label: BEAD Restructuring Policy Notice, date: "2025-06-06", change_summary: "Revised selection to emphasise lowest cost per location ('Benefit of the Bargain'), removed certain prior requirements and required revised final proposals."}
+      - {label: Final proposal approvals, date: "2025-11", change_summary: "NTIA began approving final proposals; reported completion of all 56 in August 2026."}
+    details:
+      scope: Grants for broadband infrastructure deployment, with priority to unserved and then underserved locations, plus some eligible non-deployment uses as permitted by NTIA policy.
+      applicability: States, territories and the District of Columbia as grantees; providers as subgrantees. Subgrantees must meet NTIA and state requirements, including cybersecurity and supply chain risk management plans required by the programme.
+      relevant_controls:
+        - Cybersecurity risk management plans for funded networks
+        - Supply chain risk management plans
+        - Accurate location and availability data (FCC National Broadband Map)
+    sources: [ntia-bead, congress-iija, ntia-bead-final-proposals-2025, fcc-bdc]
+    related: ["org:ntia", "course:broadband-and-the-digital-divide", "technology:fiber-to-the-premises", "technology:fixed-wireless-access", "technology:leo-satellite-constellations", "control:supply-chain-risk-management"]
+    last_verified: 2026-12-14
+
+  - slug: fcc-cyber-trust-mark
+    name: U.S. Cyber Trust Mark (FCC IoT cybersecurity labeling program)
+    category: Voluntary security program
+    summary: A voluntary FCC programme that lets manufacturers of qualifying wireless consumer Internet of Things products display a label showing that the product meets baseline cybersecurity criteria, backed by testing and a product registry.
+    issuing_authority: Federal Communications Commission
+    jurisdiction: United States (voluntary)
+    doc_type: program
+    publication_date: "2024-03-14"
+    revision_date: "2026-11-23"
+    effective_date: "2024-08-29"
+    legal_status: "Voluntary programme still being stood up. The FCC adopted the Report and Order in March 2024 (rules effective 29 August 2024). UL Solutions was selected as Lead Administrator in December 2024 but withdrew effective 19 December 2025; the FCC opened a new application window in January 2026 and in April 2026 reportedly selected the ioXt Alliance as Lead Administrator. On 23 November 2026 the FCC's Public Safety and Homeland Security Bureau sought comment on label design, registry, renewal, post-market surveillance and related procedures (comments due 23 December 2026). Status as of 2026-12-14."
+    official_url: "https://www.fcc.gov/cybertrustmark"
+    versions:
+      - {label: Notice of proposed rulemaking, date: "2023-08", change_summary: "Proposed a voluntary IoT cybersecurity labeling programme."}
+      - {label: Report and Order (FCC 24-26), date: "2024-03-14", change_summary: "Adopted the programme framework, the use of NIST criteria, administrators and the registry; published 30 July 2024, effective 29 August 2024."}
+      - {label: Lead Administrator change, date: "2025-12-19", change_summary: "The original Lead Administrator withdrew; a replacement was reportedly named in April 2026."}
+      - {label: Bureau request for comment, date: "2026-11-23", change_summary: "Sought comment on recommendations for the label, registry, renewal, surveillance and administrator procedures."}
+    details:
+      scope: Wireless consumer IoT products that voluntarily seek the label, testing by recognised laboratories, certification by label administrators and a public registry.
+      applicability: Voluntary for manufacturers. Products from entities on the FCC Covered List and certain other excluded entities are not eligible.
+      relevant_controls:
+        - Unique credentials rather than shared default passwords
+        - Secure software update mechanisms and published support periods
+        - Data protection and secure communications
+        - Vulnerability disclosure processes
+    sources: [fcc-cyber-trust-mark, fr-iot-labeling-2024, fr-iot-labeling-2026-pn]
+    related: ["threat:ddos-attacks", "threat:edge-device-exploitation", "control:secure-configuration-management", "regulation:secure-networks-act", "incident:dyn-ddos-2016", "org:fcc"]
+    last_verified: 2026-12-14

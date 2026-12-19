@@ -1,0 +1,282 @@
+# NAICS hierarchy for the Communications Sector: broadcasting (515 / 516), telecommunications (517),
+# computing infrastructure and data processing (518), and related supply-chain industries.
+# Codes and titles checked on 2026-12-19 against the official "2-6 digit 2017 Codes" and "2-6 digit 2022
+# Codes" files at https://www.census.gov/naics/ . `system` names the vintage in which a code exists; codes
+# present in both vintages are listed once as NAICS2022. Descriptions are editorial summaries.
+system: NAICS2022
+source: census-naics
+last_verified: '2026-12-19'
+industries:
+- code: '515'
+  title: Broadcasting (except Internet)
+  level: 3
+  parent: null
+  system: NAICS2017
+  description: NAICS 2017 subsector for radio and television broadcasting and cable and other subscription programming. Used by County Business Patterns through reference year 2023. Replaced by 516 (Broadcasting
+    and Content Providers) in NAICS 2022.
+  examples:
+  - Radio networks and stations
+  - Television broadcasting
+  - Cable and other subscription programming
+- code: '5151'
+  title: Radio and Television Broadcasting
+  level: 4
+  parent: '515'
+  system: NAICS2017
+  description: Establishments operating broadcast studios and facilities for over-the-air radio and television programming (NAICS 2017).
+  examples:
+  - Radio networks
+  - Radio stations
+  - Television broadcasting stations
+- code: '5152'
+  title: Cable and Other Subscription Programming
+  level: 4
+  parent: '515'
+  system: NAICS2017
+  description: Establishments that operate studios and facilities to produce and distribute programming to cable and satellite systems on a subscription or fee basis (NAICS 2017). These are programming
+    networks, not the cable operators that carry them, which are classified in 517.
+  examples:
+  - Cable television networks
+  - Subscription programming networks
+- code: '516'
+  title: Broadcasting and Content Providers
+  level: 3
+  parent: null
+  system: NAICS2022
+  description: NAICS 2022 subsector that combines radio and television broadcasting stations with media streaming distribution, social networks and other content providers. It replaced 515 and parts of
+    other industries; BLS employment statistics use this code.
+  examples:
+  - Radio broadcasting stations
+  - Television broadcasting stations
+  - Media streaming distribution services
+- code: '517'
+  title: Telecommunications
+  level: 3
+  parent: null
+  system: NAICS2022
+  description: 'Establishments that operate, or provide access to, facilities for the transmission of voice, data, text, sound and video: wired, wireless, satellite and other telecommunications. The code
+    exists in both NAICS 2017 and NAICS 2022 with similar scope and is the core statistical footprint of the Communications Sector. Cable operators that distribute programming over their own networks are
+    classified here, as wired telecommunications carriers.'
+  examples:
+  - Wired and wireless carriers
+  - Cable and fiber network operators
+  - Satellite telecommunications
+  - Telecommunications resellers
+- code: '5171'
+  title: Wired and Wireless Telecommunications (except Satellite)
+  level: 4
+  parent: '517'
+  system: NAICS2022
+  description: NAICS 2022 industry group for carriers that operate wired or terrestrial wireless networks, plus resellers and agents for wireless services. Successor to NAICS 2017 5173 (and 51791 resellers).
+  examples:
+  - Wired telecommunications carriers
+  - Wireless carriers
+  - Telecommunications resellers
+- code: '517111'
+  title: Wired Telecommunications Carriers
+  level: 6
+  parent: '5171'
+  system: NAICS2022
+  description: Operators of wired networks - copper, coaxial cable and fiber - for voice, data, video and Internet access, including cable television distribution and broadband Internet service over their
+    own facilities (NAICS 2022; previously 517311).
+  examples:
+  - Local exchange carriers
+  - Cable operators
+  - Fiber-to-the-premises providers
+  - Long-distance and backbone carriers
+- code: '517112'
+  title: Wireless Telecommunications Carriers (except Satellite)
+  level: 6
+  parent: '5171'
+  system: NAICS2022
+  description: Operators of terrestrial wireless networks - cellular, paging, fixed wireless - that provide voice and data services (NAICS 2022; previously 517312).
+  examples:
+  - Mobile network operators
+  - Fixed wireless access providers
+  - Paging services
+- code: '517121'
+  title: Telecommunications Resellers
+  level: 6
+  parent: '5171'
+  system: NAICS2022
+  description: Establishments that buy access and network capacity from carriers and resell telecommunications services without operating the underlying network (NAICS 2022; previously 517911).
+  examples:
+  - Mobile virtual network operators
+  - Long-distance resellers
+- code: '517122'
+  title: Agents for Wireless Telecommunications Services
+  level: 6
+  parent: '5171'
+  system: NAICS2022
+  description: Establishments acting as agents for wireless carriers, selling service plans on a commission basis (NAICS 2022).
+  examples:
+  - Authorised wireless retailers
+- code: '5173'
+  title: Wired and Wireless Telecommunications Carriers
+  level: 4
+  parent: '517'
+  system: NAICS2017
+  description: NAICS 2017 industry group for wired and terrestrial wireless carriers. Used by County Business Patterns through reference year 2023; succeeded by 5171 in NAICS 2022.
+  examples:
+  - Wired telecommunications carriers
+  - Wireless telecommunications carriers
+- code: '517311'
+  title: Wired Telecommunications Carriers
+  level: 6
+  parent: '5173'
+  system: NAICS2017
+  description: NAICS 2017 code for operators of wired networks, including cable operators and wired broadband providers. Renumbered 517111 in NAICS 2022.
+  examples:
+  - Local exchange carriers
+  - Cable operators
+  - Fiber network operators
+- code: '517312'
+  title: Wireless Telecommunications Carriers (except Satellite)
+  level: 6
+  parent: '5173'
+  system: NAICS2017
+  description: NAICS 2017 code for operators of terrestrial wireless networks. Renumbered 517112 in NAICS 2022.
+  examples:
+  - Mobile network operators
+  - Fixed wireless providers
+- code: '5174'
+  title: Satellite Telecommunications
+  level: 4
+  parent: '517'
+  system: NAICS2022
+  description: Establishments that provide telecommunications services using satellite systems, or reselling satellite services. The code is the same in NAICS 2017 and NAICS 2022.
+  examples:
+  - Satellite communications operators
+  - Satellite broadband
+  - Mobile satellite services
+- code: '517410'
+  title: Satellite Telecommunications
+  level: 6
+  parent: '5174'
+  system: NAICS2022
+  description: Six-digit industry identical to its industry group 5174 (same in NAICS 2017 and 2022).
+  examples:
+  - Satellite operators
+  - Satellite service resellers
+- code: '5178'
+  title: All Other Telecommunications
+  level: 4
+  parent: '517'
+  system: NAICS2022
+  description: NAICS 2022 industry group for specialised telecommunications services such as satellite tracking, radar station operation and telecommunications services not classified elsewhere. Successor
+    to most of NAICS 2017 5179.
+  examples:
+  - Satellite tracking stations
+  - Radar station operation
+  - VoIP over customer-provided access
+- code: '517810'
+  title: All Other Telecommunications
+  level: 6
+  parent: '5178'
+  system: NAICS2022
+  description: Six-digit industry identical to 5178 (NAICS 2022).
+  examples:
+  - Specialised telecommunications services
+- code: '5179'
+  title: Other Telecommunications
+  level: 4
+  parent: '517'
+  system: NAICS2017
+  description: NAICS 2017 industry group for telecommunications resellers and all other telecommunications. Used by County Business Patterns through 2023; split between 517121 and 517810 in NAICS 2022.
+  examples:
+  - Telecommunications resellers
+  - Specialised telecommunications services
+- code: '517911'
+  title: Telecommunications Resellers
+  level: 6
+  parent: '5179'
+  system: NAICS2017
+  description: NAICS 2017 code for resellers. Renumbered 517121 in NAICS 2022.
+  examples:
+  - Mobile virtual network operators
+- code: '517919'
+  title: All Other Telecommunications
+  level: 6
+  parent: '5179'
+  system: NAICS2017
+  description: NAICS 2017 code for specialised telecommunications services. Renumbered 517810 in NAICS 2022.
+  examples:
+  - Satellite tracking
+  - Radar station operation
+- code: '518'
+  title: Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services
+  level: 3
+  parent: null
+  system: NAICS2022
+  description: Establishments that provide computing infrastructure, data processing, hosting and related services - including cloud and colocation data centers. NAICS 2017 titled the same code 'Data Processing,
+    Hosting, and Related Services'. Closely tied to the Communications and Information Technology sectors.
+  examples:
+  - Colocation and hosting data centers
+  - Cloud computing infrastructure
+  - Data processing services
+- code: '518210'
+  title: Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services
+  level: 6
+  parent: '518'
+  system: NAICS2022
+  description: Six-digit industry covering all of 518 (titled 'Data Processing, Hosting, and Related Services' in NAICS 2017).
+  examples:
+  - Cloud infrastructure
+  - Web hosting
+  - Colocation
+- code: '3342'
+  title: Communications Equipment Manufacturing
+  level: 4
+  parent: null
+  system: NAICS2022
+  description: 'Related industry outside the carrier subsectors: manufacturers of telephone apparatus, radio and television broadcasting and wireless communications equipment, and other communications equipment.
+    Part of the sector''s supply chain, classified under Computer and Electronic Product Manufacturing (334).'
+  examples:
+  - Telephone apparatus
+  - Wireless and broadcast equipment
+  - Other communications equipment
+- code: '334210'
+  title: Telephone Apparatus Manufacturing
+  level: 6
+  parent: '3342'
+  system: NAICS2022
+  description: Manufacturers of wire telephone and data communications equipment such as switches, routers and modems.
+  examples:
+  - Telephone switching equipment
+  - Data communications equipment
+- code: '334220'
+  title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing
+  level: 6
+  parent: '3342'
+  system: NAICS2022
+  description: Manufacturers of radio and television broadcast and wireless communications equipment, including cellular base station and satellite equipment.
+  examples:
+  - Base station equipment
+  - Broadcast transmitters
+  - Satellite antennas
+- code: '334290'
+  title: Other Communications Equipment Manufacturing
+  level: 6
+  parent: '3342'
+  system: NAICS2022
+  description: Manufacturers of communications equipment not classified elsewhere, such as alarm and intercom systems.
+  examples:
+  - Alarm systems
+  - Intercom systems
+- code: '237130'
+  title: Power and Communication Line and Related Structures Construction
+  level: 6
+  parent: null
+  system: NAICS2022
+  description: 'Related industry: construction of power and communication lines, towers and related structures - the workforce that builds and repairs fiber, cable and tower plant.'
+  examples:
+  - Fiber and cable line construction
+  - Cell tower construction
+- code: '335921'
+  title: Fiber Optic Cable Manufacturing
+  level: 6
+  parent: null
+  system: NAICS2022
+  description: 'Related industry: manufacturers of insulated fiber-optic cable from purchased fiber.'
+  examples:
+  - Fiber-optic cable

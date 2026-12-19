@@ -1,0 +1,756 @@
+table: guidance_topics
+# Protective principles and organizational checklists for physical security (/physical-security),
+# emergency preparedness (/emergency) and resilience (/resilience) in the Communications sector.
+# Educational only. Checklists support discussion and planning; completing one does not demonstrate
+# legal compliance. Nothing here describes how to defeat security measures or the security posture of
+# any real site or organization. Program descriptions are summaries verified 2026-12-14; check the
+# administering agency for current eligibility and requirements.
+sources:
+  - {slug: fema-nims, name: National Incident Management System, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/nims", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-safecom, name: SAFECOM, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/safecom", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: security-governance
+    name: Security governance
+    module: physical-security
+    category: Governance
+    summary: Clear ownership, policy and oversight for protecting network facilities, equipment and people, managed like any other business risk.
+    details:
+      principles:
+        - A named senior leader is accountable for physical security across all facility types
+        - Protection levels are based on a documented risk assessment and service criticality
+        - Physical security, cybersecurity and network reliability are coordinated
+        - Policies are reviewed on a schedule and after significant events
+      checklist:
+        - Is there a written physical security policy approved by leadership?
+        - Are facilities classified by criticality (for example core, 911-serving, remote)?
+        - Is a security risk assessment reviewed at least annually?
+        - Do security, network operations, engineering and IT meet regularly?
+        - Are security improvements funded and tracked to completion?
+      training_points:
+        - Why communications facilities are critical infrastructure
+        - Who to contact with a security concern
+        - How security policies apply to each role, including field technicians
+    sources: [cisa-communications-sector, dhs-communications-ssp, fcc-csric-best-practices]
+    related: ["guidance:cyber-physical-integration", "guidance:security-awareness", "control:executive-accountability", "control:security-policies", "GUIDED_BY regulation:communications-ssp", "org:cisa"]
+    last_verified: 2026-12-14
+
+  - slug: controlled-access
+    name: Controlled facility access
+    module: physical-security
+    category: Access
+    summary: Making sure only authorized people enter network facilities and equipment spaces, with access matched to what each person needs.
+    details:
+      principles:
+        - Define layered zones of increasing protection around critical equipment
+        - Grant access according to role and need, including for shared and colocation spaces
+        - Verify identity before granting entry
+        - Remove access promptly when it is no longer needed
+      checklist:
+        - Are entry points limited, identified and managed?
+        - Are equipment rooms, power plants and cable vaults restricted to authorized personnel?
+        - Are credentials and keys issued, reviewed and revoked through a defined process?
+        - Is access to unstaffed sites logged and reviewed?
+        - Are colocation and tenant access rules documented and enforced?
+      training_points:
+        - Wearing and protecting identification credentials
+        - Not allowing others to follow through controlled doors
+        - Reporting lost credentials and keys immediately
+    sources: [fcc-csric-best-practices, cisa-communications-sector]
+    related: ["guidance:visitor-management", "guidance:protective-monitoring", "guidance:contractor-management", "facility:central-offices", "facility:carrier-hotels", "control:least-privilege"]
+    last_verified: 2026-12-14
+
+  - slug: visitor-management
+    name: Visitor management
+    module: physical-security
+    category: Access
+    summary: A consistent process for identifying, briefing and accompanying visitors so they stay safe and remain in appropriate areas of network facilities.
+    details:
+      principles:
+        - Visitors are expected, identified and recorded
+        - Visitors receive a safety and security briefing
+        - Visitors are escorted in equipment areas
+        - Visitor access ends when the visit ends
+      checklist:
+        - Are visits pre-arranged and approved by a host?
+        - Is identity checked and a visitor log kept?
+        - Are visitor badges visibly different from employee badges?
+        - Are escorts assigned for equipment and power areas?
+        - Are badges collected and logs reviewed?
+      training_points:
+        - Responsibilities of a host and escort
+        - Politely challenging unescorted or unbadged people
+        - Protecting sensitive information such as network diagrams during visits
+    sources: [fcc-csric-best-practices]
+    related: ["guidance:controlled-access", "guidance:security-awareness", "guidance:suspicious-activity-reporting", "facility:network-operations-centers"]
+    last_verified: 2026-12-14
+
+  - slug: personnel-security
+    name: Personnel security
+    module: physical-security
+    category: People
+    summary: Practices that help ensure people trusted with access to critical network facilities and systems are suitable for that trust, from hiring through departure.
+    details:
+      principles:
+        - Screening is proportionate to the access and responsibilities of the role
+        - Screening complies with applicable employment and privacy law
+        - Access is reviewed when roles change
+        - Departures are handled promptly and consistently
+      checklist:
+        - Are screening requirements defined for roles with privileged physical or system access?
+        - Is there a defined process to recover badges, keys, devices and accounts on departure?
+        - Are access rights reviewed when employees change roles?
+        - Are roles supporting lawful intercept or national security work handled under the applicable requirements?
+      training_points:
+        - Why trusted access matters in communications networks
+        - Protecting credentials and network information outside work
+        - Reporting concerns through the proper channels
+    sources: [fcc-csric-best-practices, cisa-communications-sector]
+    related: ["guidance:insider-risk", "control:account-lifecycle-management", "control:privileged-access-management", "control:lawful-intercept-protection", "threat:insider-threats"]
+    last_verified: 2026-12-14
+
+  - slug: insider-risk
+    name: Insider risk
+    module: physical-security
+    category: People
+    summary: Reducing the chance that someone with legitimate access, whether malicious, coerced or careless, causes harm to network facilities, systems or customer data.
+    details:
+      principles:
+        - Insider risk programs balance protection with fairness and privacy
+        - Least privilege and separation of duties limit what any one person can do
+        - Unusual behavior is noticed and addressed through supportive, lawful processes
+        - Physical and digital access records are reviewed together
+      checklist:
+        - Is there a cross-functional insider risk program (HR, legal, security, IT)?
+        - Are high-impact actions subject to two-person rules or approvals?
+        - Are access logs for facilities and privileged systems reviewed?
+        - Are customer account changes such as SIM swaps and port-outs controlled and audited?
+        - Is there a confidential way to report concerns?
+      training_points:
+        - Recognizing and reporting concerning behavior respectfully
+        - How social engineering targets employees with access
+        - Consequences of misusing customer data or account tools
+    sources: [cisa-communications-sector, fcc-csric-best-practices]
+    related: ["threat:insider-threats", "threat:sim-swapping-and-account-takeover", "control:least-privilege", "control:behavioral-analytics", "control:sim-swap-and-port-out-protection", "guidance:personnel-security"]
+    last_verified: 2026-12-14
+
+  - slug: contractor-management
+    name: Contractor management
+    module: physical-security
+    category: People
+    summary: Ensuring that contractors who build, maintain and repair network infrastructure meet the same security and safety expectations as employees.
+    details:
+      principles:
+        - Contractor access is authorized for specific sites, tasks and times
+        - Contract terms set security, safety and confidentiality expectations
+        - Contractors receive site-specific briefings
+        - Contractor performance and access are reviewed
+      checklist:
+        - Are contractor companies and individuals approved before receiving access?
+        - Are subcontractor arrangements visible to the facility owner?
+        - Is work at critical sites scheduled and confirmed with operations?
+        - Are contractor credentials time-limited and revoked at job end?
+        - Are excavation contractors required to use 811 call-before-you-dig processes?
+      training_points:
+        - Expectations for contractors in shared facilities and on towers
+        - Handling of network documentation and customer information
+        - How contractors report incidents and suspicious activity
+    sources: [fcc-csric-best-practices, cisa-communications-sector]
+    related: ["guidance:controlled-access", "control:supplier-governance", "category:network-construction", "threat:physical-attacks-and-cable-damage", "guidance:tower-and-remote-site-protection"]
+    last_verified: 2026-12-14
+
+  - slug: protective-monitoring
+    name: Protective monitoring
+    module: physical-security
+    category: Detection
+    summary: Using alarms, sensors, cameras and monitoring centers to detect unauthorized access or tampering at network facilities and respond quickly.
+    details:
+      principles:
+        - Detection is paired with a defined response
+        - Monitoring covers unstaffed and remote sites, not only staffed buildings
+        - Security alarms are integrated with network and environmental alarms where useful
+        - Monitoring systems are themselves protected and maintained
+      checklist:
+        - Do critical sites have intrusion detection on doors, cabinets and huts?
+        - Are alarms monitored around the clock with documented response procedures?
+        - Are recorded images retained according to policy and privacy law?
+        - Are monitoring systems tested and maintained on a schedule?
+        - Can operations correlate a door alarm with an equipment alarm at the same site?
+      training_points:
+        - Responding safely to security alarms at remote sites
+        - Coordinating with law enforcement
+        - Preserving evidence after tampering or theft
+    sources: [fcc-csric-best-practices]
+    related: ["guidance:controlled-access", "guidance:cyber-physical-integration", "facility:network-operations-centers", "safety:alarm-and-event-management", "control:security-operations"]
+    last_verified: 2026-12-14
+
+  - slug: security-awareness
+    name: Security awareness
+    module: physical-security
+    category: Culture
+    summary: Helping every employee and contractor understand their role in protecting network facilities, equipment and information.
+    details:
+      principles:
+        - Security is everyone's responsibility, not only the security team's
+        - Awareness is reinforced regularly, not only at onboarding
+        - Content is tailored to roles such as field technicians, retail staff and engineers
+        - People are encouraged and thanked for reporting
+      checklist:
+        - Do all staff receive security awareness training at onboarding and periodically?
+        - Is there role-specific content for field and retail staff?
+        - Are phishing and social engineering covered alongside physical security?
+        - Is awareness training effectiveness measured?
+      training_points:
+        - Protecting credentials, keys and network documentation
+        - Recognizing pretexting calls seeking customer or network information
+        - Reporting suspicious activity at sites and in vehicles
+    sources: [cisa-communications-sector, fcc-csric-best-practices]
+    related: ["control:security-training", "threat:phishing", "guidance:suspicious-activity-reporting", "guidance:security-governance"]
+    last_verified: 2026-12-14
+
+  - slug: suspicious-activity-reporting
+    name: Suspicious activity reporting
+    module: physical-security
+    category: Detection
+    summary: Making it easy and expected for staff to report unusual activity around network facilities, and making sure reports reach people who can act on them.
+    details:
+      principles:
+        - Report observed behavior, not appearance or identity
+        - Reports are acknowledged, assessed and escalated where needed
+        - Information is shared with law enforcement and sector partners through proper channels
+        - Personal safety comes first; staff observe and report rather than confront
+      checklist:
+        - Is there a simple, well-known reporting channel available at all hours?
+        - Are reports logged, triaged and tracked?
+        - Is there a process to share relevant information with law enforcement and the sector?
+        - Are reporters given feedback where possible?
+      training_points:
+        - What kinds of behavior to report around facilities
+        - How to make a report and what details help
+        - Staying safe and not intervening directly
+    sources: [cisa-communications-sector, cisa-ncc]
+    related: ["control:information-sharing", "org:comms-isac", "guidance:security-awareness", "threat:physical-attacks-and-cable-damage"]
+    last_verified: 2026-12-14
+
+  - slug: copper-and-equipment-theft
+    name: Copper and equipment theft prevention
+    module: physical-security
+    category: Theft and vandalism
+    summary: Reducing theft of copper cable, batteries, generators and other equipment, which can cause outages that affect 911 access as well as financial loss.
+    details:
+      principles:
+        - Theft prevention is treated as a reliability issue, not only a loss issue
+        - Equipment and materials are marked and inventoried
+        - Partnerships with law enforcement and recyclers support deterrence
+        - Damaged sites are restored with improved protection
+      checklist:
+        - Are thefts and vandalism tracked by type and region to spot trends?
+        - Are batteries, generators and spare materials secured and inventoried?
+        - Are decommissioned copper and equipment removed or secured?
+        - Is there a reporting process with local law enforcement?
+        - Are restoration priorities set for 911-affecting damage?
+      training_points:
+        - Recognizing signs of tampering at cabinets and huts
+        - Reporting theft promptly to operations and law enforcement
+        - Staying safe around damaged electrical equipment
+    sources: [fcc-csric-best-practices, cisa-communications-sector]
+    related: ["material:copper", "material:backup-fuel-and-batteries", "threat:physical-attacks-and-cable-damage", "facility:fiber-huts-and-regeneration-sites", "guidance:tower-and-remote-site-protection"]
+    last_verified: 2026-12-14
+
+  - slug: tower-and-remote-site-protection
+    name: Tower and remote site protection
+    module: physical-security
+    category: Remote sites
+    summary: Protecting the many unstaffed sites, such as cell towers, cabinets, huts and broadcast transmitters, that make up most of a network's physical footprint.
+    details:
+      principles:
+        - Protection scales with each site's criticality and exposure
+        - Layered measures combine fencing, locks, lighting, detection and monitoring
+        - Shared sites have clear responsibilities among owners and tenants
+        - Remote sites are inspected regularly
+      checklist:
+        - Are remote sites classified by criticality?
+        - Are fences, locks and cabinet enclosures inspected and maintained?
+        - Are tenant and owner security responsibilities documented for shared towers?
+        - Are remote sites monitored for door, power and environmental alarms?
+        - Are generator and fuel tanks protected against tampering and theft?
+      training_points:
+        - Safety and security procedures when working alone at remote sites
+        - Checking for signs of tampering on arrival
+        - Securing the site on departure
+    sources: [fcc-csric-best-practices, cisa-communications-sector]
+    related: ["facility:cell-sites", "facility:broadcast-transmitter-sites", "category:tower-and-infrastructure-companies", "threat:physical-attacks-and-cable-damage", "guidance:copper-and-equipment-theft", "guidance:protective-monitoring"]
+    last_verified: 2026-12-14
+
+  - slug: cyber-physical-integration
+    name: Cyber-physical security integration
+    module: physical-security
+    category: Governance
+    summary: Coordinating physical and cyber security because physical access can lead to network compromise and cyber attacks can disable physical systems.
+    details:
+      principles:
+        - Physical access to equipment is treated as potential logical access
+        - Building systems such as access control, power and cooling are protected as networked systems
+        - Security events from both domains are correlated
+        - Incident response plans cover combined physical and cyber events
+      checklist:
+        - Are console ports, management interfaces and spare network ports in equipment rooms protected?
+        - Are physical security systems on segmented networks with managed credentials?
+        - Are power and environmental monitoring systems included in vulnerability management?
+        - Do incident response exercises include physical intrusion scenarios?
+      training_points:
+        - Why an unattended laptop or unlocked rack is a cyber risk
+        - Reporting unknown devices found in equipment spaces
+        - How physical and cyber teams work together during incidents
+    sources: [cisa-comms-hardening, nist-csf-2, cisa-cpg]
+    related: ["control:network-segmentation", "control:out-of-band-management", "control:management-plane-hardening", "technology:power-and-environmental-systems", "guidance:security-governance", "GUIDED_BY regulation:nist-csf-2"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: emergency-alert-and-warning
+    name: Emergency alert and warning (EAS, WEA, IPAWS)
+    module: emergency-preparedness
+    category: Public warning
+    summary: The national systems that carry official emergency alerts to the public through broadcast, cable, satellite and wireless networks, and what communications providers do to keep them working.
+    details:
+      principles:
+        - "The Emergency Alert System (EAS), governed by FCC rules in 47 CFR Part 11, requires broadcasters, cable systems, satellite providers and certain other participants to carry presidential alerts and supports state and local alerts"
+        - "Wireless Emergency Alerts (WEA), governed by 47 CFR Part 10, deliver short geo-targeted alerts to mobile phones through participating wireless providers"
+        - "FEMA's Integrated Public Alert and Warning System (IPAWS) lets authorized alerting authorities send one alert, in the Common Alerting Protocol format, to EAS, WEA and other channels"
+        - Alerts must be reliable, timely, accurate and accessible, including for people with disabilities and non-English speakers
+      checklist:
+        - Are EAS equipment and monitoring sources maintained and tested as required?
+        - Are national and required periodic test results filed and reviewed?
+        - Is WEA delivery capability monitored and tested for participating providers?
+        - Are alerting equipment and accounts protected with strong credentials and current software?
+        - Are procedures in place to handle and correct false or erroneous alerts?
+      training_points:
+        - How EAS, WEA and IPAWS fit together
+        - Responsibilities of station and provider staff during an alert or test
+        - Protecting alerting equipment from unauthorized access
+    sources: [fcc-eas, fcc-wea, fema-ipaws]
+    related: ["REGULATED_BY regulation:fcc-part-11-eas", "REGULATED_BY regulation:fcc-part-10-wea", "technology:emergency-alerting-systems", "segment:broadcasting", "org:fema", "course:broadcasting-and-emergency-alerting"]
+    last_verified: 2026-12-14
+
+  - slug: priority-telecommunications-services
+    name: Priority telecommunications services (GETS, WPS, TSP)
+    module: emergency-preparedness
+    category: Priority services
+    summary: CISA programs that give authorized national security and emergency preparedness users priority for calls and circuit restoration when networks are congested or damaged.
+    details:
+      principles:
+        - "Government Emergency Telecommunications Service (GETS) gives authorized users priority calling on landline networks during congestion"
+        - "Wireless Priority Service (WPS) gives authorized users priority for calls on participating wireless networks"
+        - "Telecommunications Service Priority (TSP) authorizes priority provisioning and restoration of critical circuits under FCC rules, with the program administered by CISA"
+        - Eligibility is limited to organizations with national security and emergency preparedness missions, including qualifying critical infrastructure operators
+      checklist:
+        - Has the organization determined whether it is eligible and enrolled key personnel?
+        - Are GETS and WPS credentials current and users trained?
+        - Are mission-critical circuits identified and, where eligible, registered for TSP?
+        - Are priority services tested regularly, for example through periodic test calls?
+        - For providers, are network systems configured to honor priority treatment?
+      training_points:
+        - When and how to use GETS and WPS
+        - What TSP does and does not guarantee
+        - Keeping enrollment and contact information current
+    sources: [cisa-priority-services, cisa-ecd]
+    related: ["org:cisa", "safety:capacity-and-congestion-management", "safety:disaster-recovery-engineering", "GUIDED_BY regulation:eo-13618-nsep", "sector:emergency-services"]
+    last_verified: 2026-12-14
+
+  - slug: ng911-continuity
+    name: 911 and NG911 continuity
+    module: emergency-preparedness
+    category: 911
+    summary: Keeping the public's ability to reach 911 working through outages and the transition from legacy 911 networks to IP-based Next Generation 911.
+    details:
+      principles:
+        - 911 reliability is the highest restoration priority
+        - Next Generation 911 uses IP-based Emergency Services IP Networks (ESInets) and NENA's i3 standards to carry voice, text and data to public safety answering points (PSAPs)
+        - Covered 911 service providers certify annually to the FCC on circuit diversity, central-office backup power and diverse network monitoring under 47 CFR Part 9
+        - Providers must notify affected PSAPs promptly of outages that may affect 911
+        - PSAP continuity plans include call rerouting and backup answering arrangements
+      checklist:
+        - Are 911 circuits and databases physically diverse and audited?
+        - Are PSAP outage notification contacts current and procedures tested?
+        - Do PSAPs have documented rerouting and backup center arrangements?
+        - Is NG911 transition planning coordinated among providers, PSAPs and state 911 authorities?
+        - Are ESInet and NG911 core services protected by cybersecurity controls?
+      training_points:
+        - How 911 calls are routed in legacy and NG911 environments
+        - Notifying PSAPs during outages
+        - Public messaging about alternatives when 911 is impaired
+    sources: [fcc-911, national-911-program, nena]
+    related: ["technology:ng911-esinet", "facility:public-safety-answering-points", "REGULATED_BY regulation:fcc-part-9-911", "GUIDED_BY regulation:kari-law-ray-baums-act", "org:nena", "org:national-911-program", "segment:public-safety-communications"]
+    last_verified: 2026-12-14
+
+  - slug: emergency-communications-interoperability
+    name: Emergency communications interoperability
+    module: emergency-preparedness
+    category: Public safety communications
+    summary: Making sure responders from different agencies and jurisdictions can communicate with each other by voice and data when it matters most.
+    details:
+      principles:
+        - Interoperability depends on governance, procedures, training, technology and regular use, as described in the SAFECOM interoperability continuum
+        - The National Emergency Communications Plan sets national goals for emergency communications
+        - Land mobile radio and broadband (including FirstNet) are complementary
+        - Plans are written down and exercised before incidents
+      checklist:
+        - Is there a current communications plan with shared channels and talk groups?
+        - Are agreements in place with neighboring agencies?
+        - Are communications unit roles trained and available?
+        - Are interoperability capabilities exercised regularly?
+        - Are broadband and radio systems integrated where appropriate?
+      training_points:
+        - Using shared and interoperability channels correctly
+        - Plain-language radio communication during multi-agency incidents
+        - The role of FirstNet and priority broadband for responders
+    sources: [cisa-necp, cisa-safecom, firstnet-authority, cisa-ecd]
+    related: ["technology:land-mobile-radio", "band:firstnet-band-14", "org:firstnet-authority", "segment:public-safety-communications", "sector:emergency-services", "course:emergency-communications-and-911"]
+    last_verified: 2026-12-14
+
+  - slug: disaster-information-reporting
+    name: Disaster Information Reporting System (DIRS)
+    module: emergency-preparedness
+    category: Situational awareness
+    summary: The FCC system through which communications providers report the operational status of their networks during disasters so government can understand and support restoration.
+    details:
+      principles:
+        - The FCC activates DIRS for specific disasters and geographic areas
+        - Providers report the status of infrastructure such as cell sites, switches and cable systems, and restoration progress
+        - Reporting has historically been voluntary for most providers; the FCC has adopted rules requiring certain providers to report when DIRS is activated, and current requirements must be re-verified
+        - Individual provider reports are treated as confidential; the FCC publishes aggregated status reports
+      checklist:
+        - Is the organization registered in DIRS with current contacts?
+        - Can network status data be collected and reported quickly during an activation?
+        - Are reporting roles assigned and backed up?
+        - Are DIRS reports coordinated with restoration and public communications?
+      training_points:
+        - When DIRS activates and what is reported
+        - How DIRS data supports government and public safety
+        - Keeping account credentials and contacts current
+    sources: [fcc-dirs, fcc-pshsb]
+    related: ["REPORTED_BY org:fcc", "safety:outage-reporting-and-analysis", "guidance:mutual-aid-and-roaming", "threat:severe-weather-and-natural-hazards", "DOCUMENTED_IN source:fcc-dirs"]
+    last_verified: 2026-12-14
+
+  - slug: mutual-aid-and-roaming
+    name: Mutual aid and disaster roaming
+    module: emergency-preparedness
+    category: Disaster response
+    summary: Arrangements that let providers help each other and allow customers to roam on other networks during disasters, including the FCC's Mandatory Disaster Response Initiative.
+    details:
+      principles:
+        - "The FCC's Mandatory Disaster Response Initiative, adopted in 2022, requires facilities-based mobile wireless providers to provide reasonable roaming during disasters where technically feasible, establish mutual aid arrangements, take steps to improve consumer readiness and public awareness, test roaming capabilities and report on their performance when requested; current requirements must be re-verified"
+        - Mutual aid can include sharing equipment, fuel, personnel and facilities
+        - Arrangements are agreed in advance, not negotiated during the crisis
+        - Coordination with government emergency managers supports access and prioritization
+      checklist:
+        - Are roaming and mutual aid agreements in place and current?
+        - Are disaster roaming capabilities tested as required?
+        - Are triggers and contacts for activating mutual aid documented?
+        - Are public awareness materials ready for customers before disaster seasons?
+        - Is post-event performance information collected for reporting and improvement?
+      training_points:
+        - How disaster roaming works for customers
+        - Activating mutual aid requests
+        - Coordinating with other providers and emergency managers
+    sources: [fcc-pshsb, fcc-dirs, ecfr]
+    related: ["REGULATED_BY regulation:mandatory-disaster-response-initiative", "segment:wireless", "guidance:disaster-information-reporting", "guidance:deployable-communications-assets", "org:fcc", "incident:hurricane-maria-2017"]
+    last_verified: 2026-12-14
+
+  - slug: deployable-communications-assets
+    name: Deployable communications assets
+    module: emergency-preparedness
+    category: Disaster response
+    summary: Portable cell sites, satellite terminals, generators and mobile command units that restore or extend communications when fixed infrastructure is damaged.
+    details:
+      principles:
+        - Deployable assets are pre-positioned based on hazard seasons and risk
+        - Equipment is maintained and staff are trained before it is needed
+        - Deployment is coordinated with emergency management and restoration priorities
+        - Satellite, microwave and portable power options reduce dependence on damaged infrastructure
+      checklist:
+        - Is there an inventory of deployable assets with condition and location?
+        - Are transport, fuel and staffing plans in place for deployment?
+        - Are spectrum and site permissions considered in advance?
+        - Are deployable assets exercised at least annually?
+        - Are requests from public safety agencies handled through a defined process?
+      training_points:
+        - Safe setup and operation of portable sites and generators
+        - Coordinating deployments with incident command
+        - Connecting temporary assets to the core network securely
+    sources: [fcc-csric-best-practices, cisa-ecd, firstnet-authority]
+    related: ["technology:geostationary-satellite-systems", "technology:leo-satellite-constellations", "technology:microwave-backhaul", "safety:disaster-recovery-engineering", "material:backup-fuel-and-batteries", "guidance:mutual-aid-and-roaming"]
+    last_verified: 2026-12-14
+
+  - slug: drills-and-exercises
+    name: Drills and exercises
+    module: emergency-preparedness
+    category: Preparedness
+    summary: Practicing emergency plans through tabletop discussions, functional drills and full-scale exercises so that people and systems work when a real event happens.
+    details:
+      principles:
+        - Exercises test plans, people and equipment, not only paperwork
+        - Scenarios reflect realistic hazards such as hurricanes, wildfires, cyber incidents and long power outages
+        - Exercises include external partners such as emergency managers, PSAPs and other providers
+        - After-action reviews produce tracked improvements
+      checklist:
+        - Is there a multi-year exercise schedule covering major hazards?
+        - Do exercises include 911, priority services and public alerting scenarios?
+        - Are external partners invited to participate?
+        - Are after-action findings tracked to completion?
+      training_points:
+        - Participating constructively in tabletop exercises
+        - Understanding your role in the emergency plan
+        - Reporting lessons learned honestly
+    sources: [fema-preparedness, fema-nims, cisa-ecd]
+    related: ["control:recovery-exercises", "control:restoration-testing", "guidance:incident-command", "guidance:continuity-of-operations", "org:fema"]
+    last_verified: 2026-12-14
+
+  - slug: incident-command
+    name: Incident command and coordination
+    module: emergency-preparedness
+    category: Coordination
+    summary: Using a common structure for managing emergencies so that providers, government and responders can coordinate restoration and support.
+    details:
+      principles:
+        - The National Incident Management System and Incident Command System provide shared roles and terminology
+        - A single incident commander or unified command sets objectives
+        - Providers coordinate with emergency operations centers and CISA's National Coordinating Center for Communications
+        - Span of control and clear reporting lines keep large responses manageable
+      checklist:
+        - Does the organization have an incident management structure aligned with NIMS/ICS?
+        - Are liaison roles to government emergency operations centers assigned?
+        - Are communications with the National Coordinating Center for Communications established?
+        - Are staff trained in relevant incident command courses?
+      training_points:
+        - Basic incident command roles and terminology
+        - Working with emergency operations centers
+        - Coordinating restoration requests and access to affected areas
+    sources: [fema-nims, cisa-ncc]
+    related: ["org:fema", "org:cisa", "control:incident-escalation", "control:incident-response-ownership", "guidance:crisis-communications", "sector:emergency-services"]
+    last_verified: 2026-12-14
+
+  - slug: crisis-communications
+    name: Crisis communications
+    module: emergency-preparedness
+    category: Coordination
+    summary: Communicating clearly and promptly with customers, 911 authorities, regulators and the public during outages and disasters.
+    details:
+      principles:
+        - Accurate information is shared early and updated regularly
+        - 911 authorities and emergency managers are informed first when 911 is affected
+        - Messages explain what is known, what is being done and what people can do
+        - Communication uses multiple channels in case some are down
+      checklist:
+        - Are pre-approved message templates ready for common outage scenarios?
+        - Are contact lists for PSAPs, regulators and emergency managers current?
+        - Are spokespeople and approval processes defined?
+        - Are status pages and social channels hosted independently of the affected network?
+        - Is guidance ready on alternative ways to reach 911?
+      training_points:
+        - Who speaks for the organization during incidents
+        - Coordinating messages with public safety partners
+        - Avoiding speculation about causes before facts are confirmed
+    sources: [fcc-pshsb, fema-preparedness]
+    related: ["control:communications-planning", "guidance:incident-command", "facility:public-safety-answering-points", "incident:att-wireless-outage-2024", "incident:optus-outage-2023"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- resilience
+  - slug: continuity-of-operations
+    name: Continuity of operations
+    module: resilience
+    category: Continuity planning
+    summary: Planning to keep essential network functions and services running, or restore them quickly, through disruptions of any kind.
+    details:
+      principles:
+        - Essential functions are identified and prioritized, with 911 and priority services at the top
+        - Plans address loss of facilities, systems, staff and suppliers
+        - Alternate operating locations and procedures are prepared in advance
+        - Continuity plans are tested and maintained
+      checklist:
+        - Are essential functions and their dependencies documented?
+        - Is there an alternate network operations capability?
+        - Are delegations of authority and succession defined?
+        - Is the continuity plan exercised at least annually?
+        - Does the plan align with a recognized standard such as ISO 22301?
+      training_points:
+        - Your role if your normal work location is unavailable
+        - How to access continuity procedures offline
+        - Communicating status during continuity operations
+    sources: [iso-22301, fema-preparedness, fcc-csric-best-practices]
+    related: ["control:business-continuity", "GUIDED_BY regulation:iso-22301", "guidance:business-impact-analysis", "guidance:recovery-objectives", "facility:network-operations-centers", "course:business-continuity-for-carriers"]
+    last_verified: 2026-12-14
+
+  - slug: business-impact-analysis
+    name: Business impact analysis
+    module: resilience
+    category: Continuity planning
+    summary: Assessing how disruptions to each service and function would affect customers, public safety, other sectors and the organization over time.
+    details:
+      principles:
+        - Impact is assessed from the perspective of customers and public safety, not only revenue
+        - Time matters; impacts usually grow the longer an outage lasts
+        - Dependencies on other sectors and suppliers are included
+        - Results drive recovery priorities and investment
+      checklist:
+        - Are critical services and their customers, including other critical infrastructure, identified?
+        - Is impact assessed over time for each service?
+        - Are internal and external dependencies mapped?
+        - Are recovery objectives derived from the analysis?
+        - Is the analysis updated after major network or business changes?
+      training_points:
+        - Why some services matter more during emergencies
+        - How business impact analysis informs recovery priorities
+        - Contributing accurate dependency information
+    sources: [iso-22301, cisa-communications-sector]
+    related: ["guidance:recovery-objectives", "guidance:interdependency-planning", "guidance:continuity-of-operations", "safety:single-points-of-failure-analysis", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-14
+
+  - slug: supplier-diversification
+    name: Supplier diversification
+    module: resilience
+    category: Supply chain
+    summary: Reducing dependence on single suppliers of equipment, software, components and services so that one supplier's failure or restriction does not halt operations.
+    details:
+      principles:
+        - Critical suppliers are identified and their concentration risk assessed
+        - Alternatives are qualified before they are needed
+        - Supply chain security and trustworthiness are considered alongside cost
+        - Equipment on the FCC Covered List must be avoided or removed where rules require
+      checklist:
+        - Are critical suppliers and single-source items identified?
+        - Are alternate suppliers qualified for critical items?
+        - Are suppliers assessed for financial, geographic and security risk?
+        - Is compliance with the Secure Networks Act and Covered List restrictions verified?
+        - Are supplier continuity plans reviewed?
+      training_points:
+        - Why supplier concentration creates network risk
+        - How supply chain security affects procurement decisions
+        - Reporting supplier issues early
+    sources: [fcc-covered-list, nist-sp-800-161, cisa-communications-sector]
+    related: ["control:supply-chain-risk-management", "control:supplier-governance", "threat:supply-chain-compromise", "REGULATED_BY regulation:secure-networks-act", "category:communications-equipment-manufacturing", "material:semiconductors"]
+    last_verified: 2026-12-14
+
+  - slug: spares-and-inventory-buffers
+    name: Spares and inventory buffers
+    module: resilience
+    category: Supply chain
+    summary: Keeping enough spare equipment, parts, cable and consumables in the right places to repair failures quickly, even when supply chains are slow.
+    details:
+      principles:
+        - Spares levels are based on failure rates, lead times and criticality
+        - Spares are located where they can reach critical sites quickly
+        - Spares are tested, compatible with current software and tracked
+        - Long-lead and end-of-life items get special attention
+      checklist:
+        - Are critical spares identified and stocked at appropriate depots?
+        - Are spares inventories reconciled and tested periodically?
+        - Are end-of-life items with limited availability identified?
+        - Are cable, fuel and battery reserves planned for disaster seasons?
+        - Are vendor support and replacement agreements current?
+      training_points:
+        - Requesting and returning spares correctly
+        - Checking spare compatibility before installation
+        - Reporting spares shortages
+    sources: [fcc-csric-best-practices, applied-insight-editorial]
+    related: ["control:technology-lifecycle-management", "control:asset-inventory", "material:optical-fiber-glass", "material:backup-fuel-and-batteries", "safety:disaster-recovery-engineering"]
+    last_verified: 2026-12-14
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: People
+    summary: Making sure enough skilled people are available, safe and supported to operate and restore networks during prolonged emergencies.
+    details:
+      principles:
+        - Critical skills are not concentrated in a few individuals
+        - Staff safety and family welfare are part of disaster planning
+        - Cross-training and documentation reduce key-person dependence
+        - Mutual aid and contractors extend capacity in large events
+      checklist:
+        - Are critical roles and skills mapped with backups identified?
+        - Are cross-training and documentation maintained for specialized tasks?
+        - Are lodging, food, fuel and family support planned for disaster response staff?
+        - Are fatigue limits defined for extended incidents?
+        - Can remote operations be performed securely if staff cannot travel?
+      training_points:
+        - Personal and family preparedness
+        - Working safely in disaster zones
+        - Recognizing and managing fatigue
+    sources: [fema-preparedness, fcc-csric-best-practices]
+    related: ["material:skilled-workforce", "safety:human-factors-in-operations", "guidance:continuity-of-operations", "guidance:mutual-aid-and-roaming"]
+    last_verified: 2026-12-14
+
+  - slug: natural-hazard-preparedness
+    name: Natural hazard preparedness
+    module: resilience
+    category: Hazards
+    summary: Preparing network infrastructure and operations for hurricanes, floods, wildfires, earthquakes, winter storms and extreme heat.
+    details:
+      principles:
+        - Hazard exposure is assessed for every critical facility and route
+        - Protective investments target the hazards that are most likely and most damaging
+        - Seasonal readiness activities happen before hazard seasons begin
+        - Climate trends are considered in long-term siting and design
+      checklist:
+        - Are facilities assessed against flood, wildfire, seismic, wind and heat hazards?
+        - Are seasonal readiness checks (fuel, generators, spares, contacts) completed?
+        - Are utilities' planned power shutoffs for wildfire risk included in planning?
+        - Are critical equipment and power elevated or protected in flood areas?
+        - Are lessons from past events incorporated into design standards?
+      training_points:
+        - Pre-storm and pre-season readiness tasks
+        - Safe access to damaged areas
+        - Reporting hazard damage quickly and accurately
+    sources: [fema-preparedness, fcc-dirs, fcc-csric-best-practices]
+    related: ["threat:severe-weather-and-natural-hazards", "safety:backup-power", "safety:environmental-protection-of-equipment", "incident:hurricane-maria-2017", "guidance:disaster-information-reporting"]
+    last_verified: 2026-12-14
+
+  - slug: recovery-objectives
+    name: Recovery objectives
+    module: resilience
+    category: Continuity planning
+    summary: Setting clear targets for how quickly each service must be restored and how much data or configuration loss is acceptable, so recovery plans and investments can be matched to them.
+    details:
+      principles:
+        - Recovery time objectives (RTO) state how quickly a service must be restored
+        - Recovery point objectives (RPO) state how much data or configuration change can be lost
+        - Objectives come from business impact analysis and public safety needs
+        - Capabilities are tested to confirm objectives can actually be met
+      checklist:
+        - Are RTO and RPO defined for critical services and systems?
+        - Do backup and failover capabilities meet those objectives?
+        - Are objectives reviewed when services or dependencies change?
+        - Are restoration priorities aligned with 911 and TSP obligations?
+      training_points:
+        - What RTO and RPO mean for your systems
+        - How recovery priorities are set during large events
+        - Reporting when objectives cannot be met
+    sources: [iso-22301, nist-sp-800-61]
+    related: ["guidance:business-impact-analysis", "control:secure-backups", "control:restoration-testing", "safety:disaster-recovery-engineering", "GUIDED_BY regulation:iso-22301"]
+    last_verified: 2026-12-14
+
+  - slug: interdependency-planning
+    name: Interdependency planning
+    module: resilience
+    category: Dependencies
+    summary: Planning for the ways communications networks depend on other sectors, especially energy, and the ways other sectors depend on communications.
+    details:
+      principles:
+        - Communications depends on electric power, fuel, transportation, water for cooling and timing signals such as GPS
+        - Nearly every other sector, including emergency services, finance and energy, depends on communications
+        - Cascading failures can cross sector boundaries in both directions
+        - Coordination with other sectors happens before emergencies, through sector partnerships and information sharing
+      checklist:
+        - Are dependencies on power, fuel, timing and transportation documented for critical sites?
+        - Are restoration priorities coordinated with electric utilities?
+        - Is there backup timing if GNSS signals are unavailable?
+        - Are critical customers in other sectors identified and engaged?
+        - Does the organization participate in sector coordination and information sharing?
+      training_points:
+        - How communications outages affect other sectors
+        - Why timing and power dependencies matter
+        - Working with partners in other sectors during incidents
+    sources: [cisa-communications-sector, dhs-communications-ssp, cisa-sectors, gps-gov]
+    related: ["sector:energy", "sector:emergency-services", "material:timing-signals-gnss", "control:timing-resilience", "threat:power-dependency-failures", "course:cross-sector-dependencies"]
+    last_verified: 2026-12-14

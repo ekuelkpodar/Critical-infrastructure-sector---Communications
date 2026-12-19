@@ -1,0 +1,1754 @@
+# Publicly documented organizations relevant to the U.S. Communications Sector.
+# Profiles contain only name, website, headquarters country, organization type and broad, publicly
+# described roles and services. No financial figures, subscriber counts, market shares or rankings,
+# no network details or facility locations, and no commentary on any organization's internal
+# security posture. `parent` is set only where the parent is also profiled here and the
+# relationship is certain. Company facts change (mergers, divestitures); re-verify before reuse.
+table: organizations
+items:
+
+# ---------------------------------------------------------------------------------------------
+# Government and advisory
+# ---------------------------------------------------------------------------------------------
+- slug: fcc
+  name: Federal Communications Commission (FCC)
+  category: Government and advisory
+  summary: Independent U.S. federal agency that regulates interstate and international communications by radio, television, wire, satellite and cable. It licenses non-federal spectrum and sets rules for outage reporting, 911, emergency alerting and supply chain security.
+  website: https://www.fcc.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Communications regulation
+    - Non-federal spectrum management and licensing
+    - Public safety and homeland security communications
+    services_or_products:
+    - Rulemaking under the Communications Act of 1934, as amended
+    - Spectrum licensing and auctions for commercial and other non-federal users
+    - Network Outage Reporting System (NORS) and Disaster Information Reporting System (DIRS)
+    - Covered List of communications equipment and services under the Secure Networks Act
+    - National Broadband Map (Broadband Data Collection)
+    - Open data portal for licensing, complaints and best-practice datasets
+    role_in_sector: The FCC is the primary regulator of commercial communications providers in the United States. Its Public Safety and Homeland Security Bureau oversees 911, the Emergency Alert System, Wireless Emergency Alerts, outage reporting and network reliability matters, and it charters the Communications Security, Reliability and Interoperability Council (CSRIC).
+    research_areas:
+    - Network reliability and outage trends
+    - Broadband availability mapping
+    - Spectrum policy and engineering
+    security_and_resilience_commitments: Publishes voluntary CSRIC best practices, requires outage reporting from covered providers, administers the Covered List and the Supply Chain Reimbursement Program, and coordinates with industry on disaster response through DIRS.
+    educational_resources:
+    - https://www.fcc.gov/public-safety-and-homeland-security
+    - https://www.fcc.gov/network-outage-reporting-system-nors
+    - https://www.fcc.gov/supplychain/coveredlist
+    - https://opendata.fcc.gov/
+  sources: [fcc, fcc-pshsb, fcc-part4-nors, fcc-covered-list]
+  related:
+  - sector:communications
+  - REGULATED_BY regulation:communications-act-1934
+  - regulation:fcc-part-4-outage-reporting
+  - regulation:secure-networks-act
+  - org:csric
+  - band:c-band-3-7-ghz
+  last_verified: '2026-12-14'
+
+- slug: ntia
+  name: National Telecommunications and Information Administration (NTIA)
+  category: Government and advisory
+  summary: Agency of the U.S. Department of Commerce that advises the President on telecommunications and information policy, manages federal government use of radio spectrum, and runs national broadband programs such as BEAD.
+  website: https://www.ntia.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Telecommunications and information policy
+    - Federal spectrum management
+    - Broadband deployment and digital equity programs
+    services_or_products:
+    - Management of federal agency spectrum assignments
+    - United States Frequency Allocations chart
+    - Broadband Equity, Access, and Deployment (BEAD) Program administration
+    - Internet Use Survey data, collected with the Census Bureau
+    role_in_sector: NTIA shares spectrum management with the FCC (NTIA for federal users, the FCC for everyone else), administers large federal broadband grant programs, and is the parent agency of the First Responder Network Authority.
+    research_areas:
+    - Spectrum engineering and sharing (through the Institute for Telecommunication Sciences)
+    - Internet adoption and digital equity
+    security_and_resilience_commitments: Supports secure and resilient networks through spectrum coordination with federal users and through broadband program requirements; specific program conditions should be checked in current NTIA guidance.
+    educational_resources:
+    - https://www.ntia.gov/page/united-states-frequency-allocation-chart
+    - https://broadbandusa.ntia.gov/
+    - https://www.ntia.gov/data/explorer
+  sources: [ntia, ntia-spectrum-chart, ntia-bead, ntia-internet-use]
+  related:
+  - sector:communications
+  - regulation:bead-program
+  - org:firstnet-authority
+  - org:fcc
+  - material:radio-spectrum
+  last_verified: '2026-12-14'
+
+- slug: dhs
+  name: U.S. Department of Homeland Security (DHS)
+  category: Government and advisory
+  summary: Federal department responsible for homeland security. It is the parent department of CISA, the Sector Risk Management Agency for the Communications Sector, and of FEMA.
+  website: https://www.dhs.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Critical infrastructure security and resilience
+    - Emergency management
+    services_or_products:
+    - Department-level coordination of critical infrastructure protection
+    role_in_sector: Through CISA, DHS leads the federal partnership with the Communications Sector. The 2015 Communications Sector-Specific Plan was published under DHS.
+    educational_resources:
+    - https://www.dhs.gov/
+  sources: [cisa-sectors, dhs-communications-ssp]
+  related:
+  - sector:communications
+  - org:cisa
+  - org:fema
+  - regulation:communications-ssp
+  last_verified: '2026-12-14'
+
+- slug: cisa
+  name: Cybersecurity and Infrastructure Security Agency (CISA)
+  category: Government and advisory
+  summary: Federal agency that leads national efforts to understand and reduce risk to cyber and physical infrastructure. CISA is the Sector Risk Management Agency for the Communications Sector and houses the National Coordinating Center for Communications.
+  website: https://www.cisa.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: dhs
+  details:
+    industry_categories:
+    - Critical infrastructure security and resilience
+    - Cybersecurity guidance and advisories
+    - Emergency communications
+    services_or_products:
+    - National Coordinating Center for Communications (NCC)
+    - Priority telecommunications services (GETS, WPS and TSP)
+    - National Emergency Communications Plan and SAFECOM
+    - Known Exploited Vulnerabilities catalog
+    - Cross-Sector Cybersecurity Performance Goals
+    role_in_sector: As Sector Risk Management Agency, CISA coordinates with sector owners and operators, convenes partnership councils, shares threat information, supports emergency communications for public safety, and publishes guidance such as the December 2024 enhanced visibility and hardening guidance for communications infrastructure.
+    research_areas:
+    - 5G security and resilience
+    - Emergency communications interoperability
+    - Cross-sector cybersecurity performance goals
+    security_and_resilience_commitments: Publishes free, public guidance and advisories, operates incident coordination and information-sharing functions, and supports voluntary adoption of baseline cybersecurity practices.
+    educational_resources:
+    - https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/communications-sector
+    - https://www.cisa.gov/topics/emergency-communications
+    - https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+    - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  sources: [cisa-communications-sector, cisa-sectors, cisa-ncc, cisa-ecd]
+  related:
+  - sector:communications
+  - org:dhs
+  - org:comms-isac
+  - regulation:cisa-cpg
+  - guidance:priority-telecommunications-services
+  - regulation:circia
+  last_verified: '2026-12-14'
+
+- slug: nist
+  name: National Institute of Standards and Technology (NIST)
+  category: Government and advisory
+  summary: Non-regulatory agency of the U.S. Department of Commerce that develops measurement science, standards and widely used cybersecurity guidance such as the Cybersecurity Framework and the SP 800 series.
+  website: https://www.nist.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Measurement science and standards
+    - Cybersecurity and privacy guidance
+    - Time and frequency standards
+    services_or_products:
+    - Cybersecurity Framework (CSF) 2.0
+    - SP 800 series publications, including guidance on BGP security, DNS, LTE security and supply chain risk management
+    - National Cybersecurity Center of Excellence practice guides, including 5G cybersecurity
+    - Post-quantum cryptography standards
+    - Official U.S. time services
+    role_in_sector: NIST guidance is used across the sector as a common language for cyber risk management. Its routing-security, DNS, 5G and positioning, navigation and timing (PNT) publications address communications-specific risks.
+    research_areas:
+    - Interdomain routing security
+    - 5G and wireless security
+    - Post-quantum cryptography
+    - Timing and synchronization
+    security_and_resilience_commitments: Develops voluntary, consensus-informed guidance through public comment processes.
+    educational_resources:
+    - https://www.nist.gov/cyberframework
+    - https://csrc.nist.gov/pubs/sp/800/189/final
+    - https://www.nccoe.nist.gov/5g-cybersecurity
+    - https://csrc.nist.gov/projects/post-quantum-cryptography
+  sources: [nist-csf-2, nist-sp-800-189, nist-sp-1800-33, nist-pqc]
+  related:
+  - GUIDED_BY regulation:nist-csf-2
+  - regulation:nist-sp-800-189
+  - technology:post-quantum-cryptography
+  - control:timing-resilience
+  - sector:communications
+  last_verified: '2026-12-14'
+
+- slug: firstnet-authority
+  name: First Responder Network Authority (FirstNet Authority)
+  category: Government and advisory
+  summary: Independent authority within NTIA, created by Congress in 2012, that oversees the nationwide public safety broadband network known as FirstNet.
+  website: https://www.firstnet.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: ntia
+  details:
+    industry_categories:
+    - Public safety broadband
+    - Emergency communications
+    services_or_products:
+    - Oversight of the nationwide public safety broadband network built and operated under a public-private partnership
+    - Stewardship of the Band 14 spectrum licence held for public safety
+    - Public safety engagement and network investment planning
+    role_in_sector: The FirstNet Authority represents public safety users and oversees the contract under which a commercial partner builds and operates the network, giving first responders priority and preemption on a dedicated broadband network.
+    research_areas:
+    - Public safety broadband applications and devices
+    - Mission-critical voice and data over LTE and 5G
+    security_and_resilience_commitments: Publicly describes network priority, preemption and deployable assets for public safety; detailed operational information is not published.
+    educational_resources:
+    - https://www.firstnet.gov/
+  sources: [firstnet-authority, ntia]
+  related:
+  - segment:public-safety-communications
+  - band:firstnet-band-14
+  - org:ntia
+  - org:att
+  - sector:emergency-services
+  - guidance:deployable-communications-assets
+  last_verified: '2026-12-14'
+
+- slug: fema
+  name: Federal Emergency Management Agency (FEMA)
+  category: Government and advisory
+  summary: Federal agency that helps people before, during and after disasters. It operates the Integrated Public Alert and Warning System (IPAWS), which carries alerts to radio, television and wireless phones.
+  website: https://www.fema.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: dhs
+  details:
+    industry_categories:
+    - Emergency management
+    - Public alert and warning
+    services_or_products:
+    - Integrated Public Alert and Warning System (IPAWS)
+    - National preparedness doctrine and Ready.gov resources
+    role_in_sector: Through IPAWS, FEMA connects authorized alerting authorities to the Emergency Alert System and Wireless Emergency Alerts, which broadcasters, cable operators and wireless carriers deliver to the public.
+    research_areas:
+    - Public alert and warning effectiveness
+    security_and_resilience_commitments: Publishes preparedness guidance and supports alerting authorities with training and testing resources.
+    educational_resources:
+    - https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system
+    - https://www.ready.gov/
+  sources: [fema-ipaws, fema-preparedness]
+  related:
+  - org:dhs
+  - technology:emergency-alerting-systems
+  - regulation:fcc-part-11-eas
+  - regulation:fcc-part-10-wea
+  - guidance:emergency-alert-and-warning
+  last_verified: '2026-12-14'
+
+- slug: national-911-program
+  name: National 911 Program
+  category: Government and advisory
+  summary: Federal program, housed in the National Highway Traffic Safety Administration's Office of Emergency Medical Services, that provides coordination, data and resources for state and local 911 systems and the transition to Next Generation 911.
+  website: https://www.911.gov/
+  hq_country: United States
+  org_type: Federal program
+  parent: null
+  details:
+    industry_categories:
+    - Emergency communications
+    - 911 and Next Generation 911
+    services_or_products:
+    - National 911 data and annual reporting
+    - NG911 planning resources and guidance for 911 authorities
+    role_in_sector: Supports the 911 community, including public safety answering points, state 911 offices and the carriers and service providers that connect calls to them.
+    research_areas:
+    - NG911 readiness and deployment
+    - 911 workforce and operations
+    security_and_resilience_commitments: Publishes resources on 911 continuity and cybersecurity for 911 authorities.
+    educational_resources:
+    - https://www.911.gov/
+  sources: [national-911-program, fcc-911]
+  related:
+  - technology:ng911-esinet
+  - facility:public-safety-answering-points
+  - regulation:fcc-part-9-911
+  - guidance:ng911-continuity
+  - sector:emergency-services
+  last_verified: '2026-12-14'
+
+- slug: csric
+  name: Communications Security, Reliability, and Interoperability Council (CSRIC)
+  category: Government and advisory
+  summary: Federal advisory committee chartered by the FCC that brings together industry, public safety and government experts to recommend ways to improve the security, reliability and interoperability of communications networks.
+  website: https://www.fcc.gov/about-fcc/advisory-committees/communications-security-reliability-and-interoperability-council-0
+  hq_country: United States
+  org_type: Advisory committee
+  parent: fcc
+  details:
+    industry_categories:
+    - Network reliability
+    - Communications security
+    - Public safety communications
+    services_or_products:
+    - Working group reports and recommendations to the FCC
+    - Voluntary best practices, published as an FCC open dataset
+    role_in_sector: CSRIC and its predecessor councils produced the body of voluntary best practices that many providers reference for network reliability, security and emergency communications.
+    research_areas:
+    - Network reliability best practices
+    - Routing, signaling and 911 security
+    security_and_resilience_commitments: Recommendations are voluntary and published openly by the FCC.
+    educational_resources:
+    - https://opendata.fcc.gov/Public-Safety/CSRIC-Best-Practices/qb45-rw2t
+  sources: [csric, fcc-csric-best-practices]
+  related:
+  - org:fcc
+  - GUIDED_BY regulation:csric-best-practices
+  - safety:network-reliability-engineering
+  - sector:communications
+  last_verified: '2026-12-14'
+
+- slug: nstac
+  name: President's National Security Telecommunications Advisory Committee (NSTAC)
+  category: Government and advisory
+  summary: Advisory committee of senior industry executives that gives the President advice on national security and emergency preparedness (NS/EP) communications policy. CISA provides its administrative support.
+  website: https://www.cisa.gov/resources-tools/groups/presidents-national-security-telecommunications-advisory-committee
+  hq_country: United States
+  org_type: Advisory committee
+  parent: null
+  details:
+    industry_categories:
+    - National security and emergency preparedness communications
+    - Policy advice
+    services_or_products:
+    - Reports and recommendations to the President
+    role_in_sector: NSTAC studies issues such as network resilience, trusted supply chains and NS/EP communications, and its reports are published by CISA.
+    research_areas:
+    - NS/EP communications
+    - Communications resilience and trust
+    security_and_resilience_commitments: Reports and recommendations are published publicly by CISA.
+    educational_resources:
+    - https://www.cisa.gov/resources-tools/groups/presidents-national-security-telecommunications-advisory-committee
+  sources: [nstac]
+  related:
+  - org:cisa
+  - regulation:eo-13618-nsep
+  - guidance:priority-telecommunications-services
+  - sector:communications
+  last_verified: '2026-12-14'
+
+- slug: census-bureau
+  name: U.S. Census Bureau
+  category: Government and advisory
+  summary: Federal statistical agency in the Department of Commerce. It maintains the NAICS classification used for communications industries and publishes County Business Patterns and American Community Survey data used in this Atlas.
+  website: https://www.census.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Official statistics
+    - Industry classification
+    services_or_products:
+    - North American Industry Classification System (NAICS)
+    - County Business Patterns
+    - American Community Survey, including household internet subscription tables
+    role_in_sector: Provides the industry definitions (NAICS 517 Telecommunications and related codes) and establishment, employment and household connectivity statistics used to describe the sector.
+    educational_resources:
+    - https://www.census.gov/naics/
+    - https://www.census.gov/programs-surveys/cbp.html
+  sources: [census-naics, census-cbp, census-acs]
+  related:
+  - industry:517
+  - industry:518
+  - org:bls
+  - course:communications-data-analytics
+  last_verified: '2026-12-14'
+
+- slug: bls
+  name: U.S. Bureau of Labor Statistics (BLS)
+  category: Government and advisory
+  summary: Federal statistical agency in the Department of Labor that publishes employment, wage and price statistics, including series for telecommunications industries.
+  website: https://www.bls.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Labor and price statistics
+    services_or_products:
+    - Current Employment Statistics
+    - Producer Price Index and Consumer Price Index
+    role_in_sector: Provides employment and price series used to describe the sector's workforce and the prices of communications services.
+    educational_resources:
+    - https://www.bls.gov/ces/
+    - https://www.bls.gov/ppi/
+  sources: [bls-ces, bls-ppi, bls-cpi]
+  related:
+  - org:census-bureau
+  - material:skilled-workforce
+  - industry:517
+  last_verified: '2026-12-14'
+
+- slug: usgs
+  name: U.S. Geological Survey (USGS)
+  category: Government and advisory
+  summary: Science agency of the Department of the Interior. Its National Minerals Information Center publishes data on mineral commodities used in communications equipment, such as gallium, germanium and rare earth elements.
+  website: https://www.usgs.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Earth science
+    - Mineral commodity information
+    - Natural hazards science
+    services_or_products:
+    - Mineral Commodity Summaries
+    - Earthquake and other natural hazard information
+    role_in_sector: Provides public information on supply of critical minerals used in semiconductors, optical fiber and electronics, and on natural hazards that threaten network infrastructure.
+    research_areas:
+    - Critical minerals
+    - Natural hazards
+    educational_resources:
+    - https://www.usgs.gov/centers/national-minerals-information-center
+  sources: [usgs-nmic]
+  related:
+  - material:gallium-and-germanium
+  - material:rare-earth-elements
+  - threat:severe-weather-and-natural-hazards
+  - guidance:natural-hazard-preparedness
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Standards and technical bodies
+# ---------------------------------------------------------------------------------------------
+- slug: itu
+  name: International Telecommunication Union (ITU)
+  category: Standards and technical bodies
+  summary: United Nations specialized agency for information and communication technologies. It maintains the international Radio Regulations, coordinates satellite orbits and frequencies, and publishes ITU-T telecommunication standards.
+  website: https://www.itu.int/
+  hq_country: Switzerland
+  org_type: Intergovernmental organization
+  parent: null
+  details:
+    industry_categories:
+    - International spectrum and orbit coordination
+    - Telecommunication standardization
+    - Telecommunication development
+    services_or_products:
+    - ITU Radio Regulations (treaty text revised at World Radiocommunication Conferences)
+    - ITU-T Recommendations
+    - Registration and coordination of satellite network filings
+    role_in_sector: ITU sets the international framework within which national regulators such as the FCC and NTIA allocate spectrum, and coordinates satellite frequency and orbital use to limit harmful interference.
+    research_areas:
+    - Spectrum allocation and sharing studies
+    - IMT (mobile) requirements
+    - Optical transport and timing standards
+    educational_resources:
+    - https://www.itu.int/pub/R-REG-RR
+    - https://www.itu.int/en/ITU-T/publications/Pages/recs.aspx
+  sources: [itu-rr, itu-t]
+  related:
+  - material:radio-spectrum
+  - material:orbital-slots-and-launch
+  - segment:satellite
+  - band:shf
+  - course:radio-spectrum-fundamentals
+  last_verified: '2026-12-14'
+
+- slug: 3gpp
+  name: 3rd Generation Partnership Project (3GPP)
+  category: Standards and technical bodies
+  summary: Partnership of regional standards organizations, including ATIS and ETSI, that develops the technical specifications for mobile networks from GSM through LTE and 5G.
+  website: https://www.3gpp.org/
+  hq_country: France
+  org_type: Standards body
+  parent: null
+  details:
+    industry_categories:
+    - Mobile network standardization
+    services_or_products:
+    - Specifications for radio access, core network and security of LTE and 5G systems
+    - Release-based specification cycles
+    role_in_sector: Equipment makers and carriers build interoperable mobile networks to 3GPP specifications. Its security working group specifies mobile network authentication and encryption mechanisms.
+    research_areas:
+    - 5G-Advanced and future generations
+    - Non-terrestrial networks
+    - Mission-critical communications over mobile networks
+    security_and_resilience_commitments: Specifies security architecture and procedures for mobile systems in openly published specifications.
+    educational_resources:
+    - https://www.3gpp.org/specifications-technologies
+  sources: [3gpp]
+  related:
+  - technology:5g-new-radio
+  - technology:lte-radio-access
+  - technology:mobile-packet-core
+  - org:atis
+  - org:etsi
+  - segment:wireless
+  last_verified: '2026-12-14'
+
+- slug: ietf
+  name: Internet Engineering Task Force (IETF)
+  category: Standards and technical bodies
+  summary: Open international community that develops the technical standards of the Internet, published as Requests for Comments (RFCs), including BGP, DNS, IP and RPKI.
+  website: https://www.ietf.org/
+  hq_country: International
+  org_type: Standards body
+  parent: null
+  details:
+    industry_categories:
+    - Internet protocol standardization
+    services_or_products:
+    - RFC series of Internet standards and best current practices
+    - Working groups on routing, DNS, transport and security
+    role_in_sector: The routing, naming and transport protocols that carry Internet traffic across carrier and backbone networks are specified in IETF RFCs. Its organizational home is the Internet Society.
+    research_areas:
+    - Routing security (RPKI, route origin validation)
+    - DNS security and privacy
+    - Transport protocols
+    security_and_resilience_commitments: Requires that every RFC consider security, and publishes operational best current practices openly.
+    educational_resources:
+    - https://www.rfc-editor.org/
+    - https://www.ietf.org/
+  sources: [ietf]
+  related:
+  - technology:bgp-interdomain-routing
+  - technology:dns-infrastructure
+  - control:rpki-route-origin-validation
+  - org:internet-society
+  - segment:internet-core
+  last_verified: '2026-12-14'
+
+- slug: ieee
+  name: IEEE
+  category: Standards and technical bodies
+  summary: Professional association for electrical, electronics and computing engineers. Its standards association develops the IEEE 802 family, which includes Ethernet and Wi-Fi.
+  website: https://www.ieee.org/
+  hq_country: United States
+  org_type: Standards body and professional association
+  parent: null
+  details:
+    industry_categories:
+    - Standards development
+    - Engineering professional society
+    - Technical publishing
+    services_or_products:
+    - IEEE 802 LAN/MAN standards (Ethernet, Wi-Fi)
+    - Precision time protocol standard used for network timing
+    - Conferences and journals in communications engineering
+    role_in_sector: IEEE standards define the local-area, wireless-LAN and timing technologies that connect users and devices to carrier networks.
+    research_areas:
+    - Wireless LAN (including Wi-Fi 7)
+    - Communications theory and networking
+    educational_resources:
+    - https://www.ieee802.org/
+  sources: [ieee-802]
+  related:
+  - technology:wifi-wireless-lan
+  - technology:wifi-7
+  - technology:carrier-ethernet
+  - technology:timing-and-synchronization
+  last_verified: '2026-12-14'
+
+- slug: atis
+  name: Alliance for Telecommunications Industry Solutions (ATIS)
+  category: Standards and technical bodies
+  summary: U.S.-based organization that develops technical and operational standards for the information and communications technology industry and is the North American organizational partner in 3GPP.
+  website: https://www.atis.org/
+  hq_country: United States
+  org_type: Standards body
+  parent: null
+  details:
+    industry_categories:
+    - Telecommunications standards
+    - Network reliability and interoperability
+    services_or_products:
+    - Standards and technical reports on network reliability, timing, numbering and call authentication
+    - Industry forums, including work supporting the STIR/SHAKEN governance framework
+    role_in_sector: ATIS committees address North American operational issues such as network reliability, emergency services interconnection and caller ID authentication.
+    research_areas:
+    - 6G and Next G (Next G Alliance)
+    - Timing resilience
+    - Robocall mitigation
+    educational_resources:
+    - https://www.atis.org/
+  sources: [atis]
+  related:
+  - org:3gpp
+  - control:stir-shaken-call-authentication
+  - technology:6g-research
+  - control:timing-resilience
+  last_verified: '2026-12-14'
+
+- slug: etsi
+  name: European Telecommunications Standards Institute (ETSI)
+  category: Standards and technical bodies
+  summary: European standards organization for information and communications technologies. It is a founding partner of 3GPP and develops standards on network functions virtualization, security and emerging technologies.
+  website: https://www.etsi.org/
+  hq_country: France
+  org_type: Standards body
+  parent: null
+  details:
+    industry_categories:
+    - ICT standardization
+    services_or_products:
+    - Standards and specifications, including network functions virtualization (NFV) and quantum-safe cryptography work
+    - Hosting of the 3GPP support team
+    role_in_sector: Although European, ETSI specifications are used globally by equipment vendors and operators, including those serving the U.S. market.
+    research_areas:
+    - Network functions virtualization
+    - Quantum-safe cryptography
+    - Consumer IoT security
+    educational_resources:
+    - https://www.etsi.org/standards
+  sources: [etsi]
+  related:
+  - org:3gpp
+  - technology:sdn-and-nfv
+  - technology:post-quantum-cryptography
+  - technology:quantum-key-distribution
+  last_verified: '2026-12-14'
+
+- slug: o-ran-alliance
+  name: O-RAN Alliance
+  category: Standards and technical bodies
+  summary: Industry alliance of operators, vendors and research institutions that develops specifications for open, interoperable and intelligent radio access network interfaces.
+  website: https://www.o-ran.org/
+  hq_country: Germany
+  org_type: Standards body
+  parent: null
+  details:
+    industry_categories:
+    - Radio access network specifications
+    services_or_products:
+    - Open RAN architecture and interface specifications
+    - Security specifications for open RAN interfaces
+    role_in_sector: O-RAN specifications aim to let operators combine radio units, distributed units and software from different suppliers, which is one route to vendor diversity.
+    research_areas:
+    - RAN intelligent controllers and AI-driven automation
+    - Open interface security
+    security_and_resilience_commitments: Maintains a security work group that publishes security requirements for O-RAN interfaces.
+    educational_resources:
+    - https://www.o-ran.org/specifications
+  sources: [o-ran-alliance, cisa-5g-security]
+  related:
+  - technology:open-ran
+  - guidance:supplier-diversification
+  - technology:ai-network-automation
+  - segment:wireless
+  last_verified: '2026-12-14'
+
+- slug: gsma
+  name: GSMA
+  category: Standards and technical bodies
+  summary: Global industry organization representing mobile network operators. It publishes security guidelines for mobile networks, including guidance on signaling security and fraud.
+  website: https://www.gsma.com/
+  hq_country: United Kingdom
+  org_type: Industry association
+  parent: null
+  details:
+    industry_categories:
+    - Mobile industry association
+    - Mobile security guidance
+    services_or_products:
+    - Security guidelines (FS series) for mobile operators, including signaling protection
+    - Industry programs for device and network security assurance
+    role_in_sector: GSMA guidance is widely referenced by operators for protecting SS7, Diameter and 5G signaling interconnect and for fraud prevention.
+    research_areas:
+    - Signaling and interconnect security
+    - Mobile fraud and identity
+    educational_resources:
+    - https://www.gsma.com/security/
+  sources: [gsma]
+  related:
+  - threat:signaling-protocol-abuse
+  - control:signaling-firewalls
+  - technology:ss7-signaling
+  - segment:wireless
+  last_verified: '2026-12-14'
+
+- slug: nena
+  name: National Emergency Number Association (NENA)
+  category: Standards and technical bodies
+  summary: U.S.-based professional association for 911 that develops standards and operational guidance, including the i3 standard for Next Generation 9-1-1.
+  website: https://www.nena.org/
+  hq_country: United States
+  org_type: Standards body and professional association
+  parent: null
+  details:
+    industry_categories:
+    - 911 and emergency communications
+    services_or_products:
+    - NENA i3 standard for NG911
+    - Operational standards and training for 911 professionals
+    role_in_sector: NENA standards describe how IP-based emergency services networks route 911 calls and data to public safety answering points.
+    research_areas:
+    - NG911 architecture
+    - 911 cybersecurity and continuity
+    educational_resources:
+    - https://www.nena.org/page/i3_Stage3
+  sources: [nena]
+  related:
+  - technology:ng911-esinet
+  - facility:public-safety-answering-points
+  - org:national-911-program
+  - course:emergency-communications-and-911
+  last_verified: '2026-12-14'
+
+- slug: cablelabs
+  name: CableLabs
+  category: Standards and technical bodies
+  summary: Non-profit research and development consortium of cable operators. It develops the DOCSIS specifications used for broadband over hybrid fiber-coax networks.
+  website: https://www.cablelabs.com/
+  hq_country: United States
+  org_type: Research and standards consortium
+  parent: null
+  details:
+    industry_categories:
+    - Cable broadband research and specifications
+    services_or_products:
+    - DOCSIS specifications
+    - Interoperability testing and technical reports
+    role_in_sector: Cable operators and equipment makers build interoperable broadband networks and modems to CableLabs specifications.
+    research_areas:
+    - Next-generation DOCSIS and fiber access
+    - Network security and device security
+    - Mobile and wireless convergence
+    educational_resources:
+    - https://www.cablelabs.com/specifications
+  sources: [cablelabs]
+  related:
+  - segment:cable
+  - technology:hybrid-fiber-coax
+  - org:ncta
+  - facility:cable-headends-and-hubs
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Industry associations and information sharing
+# ---------------------------------------------------------------------------------------------
+- slug: comms-isac
+  name: Communications ISAC (Comms-ISAC)
+  category: Industry associations and information sharing
+  summary: The information sharing and analysis center for the Communications Sector. It operates within CISA's National Coordinating Center for Communications (NCC), where industry and government partners share information and coordinate response to incidents affecting communications.
+  website: https://www.cisa.gov/national-coordinating-center-communications
+  hq_country: United States
+  org_type: Information sharing organization
+  parent: cisa
+  details:
+    industry_categories:
+    - Information sharing and analysis
+    - Incident coordination
+    services_or_products:
+    - Information sharing among communications companies and government partners
+    - Coordination support for restoration of communications during disasters and incidents
+    role_in_sector: Comms-ISAC brings carriers, equipment makers and government together through the NCC to share threat and incident information and to coordinate restoration of NS/EP communications.
+    security_and_resilience_commitments: Supports voluntary, trusted information sharing; shared information is protected and not published.
+    educational_resources:
+    - https://www.cisa.gov/national-coordinating-center-communications
+  sources: [cisa-ncc, cisa-communications-sector]
+  related:
+  - org:cisa
+  - control:information-sharing
+  - guidance:interdependency-planning
+  - sector:communications
+  last_verified: '2026-12-14'
+
+- slug: ctia
+  name: CTIA
+  category: Industry associations and information sharing
+  summary: U.S. trade association representing the wireless communications industry, including carriers, equipment makers and suppliers.
+  website: https://www.ctia.org/
+  hq_country: United States
+  org_type: Industry association
+  parent: null
+  details:
+    industry_categories:
+    - Wireless industry association
+    services_or_products:
+    - Industry policy advocacy
+    - Device and IoT cybersecurity certification programs
+    - Consumer education on wireless topics
+    role_in_sector: CTIA represents the wireless industry in policy discussions on spectrum, infrastructure and security, and runs certification programs for devices.
+    educational_resources:
+    - https://www.ctia.org/
+  sources: [applied-insight-editorial]
+  related:
+  - segment:wireless
+  - industry:517112
+  - material:radio-spectrum
+  last_verified: '2026-12-14'
+
+- slug: ncta
+  name: NCTA – The Internet & Television Association
+  category: Industry associations and information sharing
+  summary: U.S. trade association representing cable broadband and video providers and programming networks.
+  website: https://www.ncta.com/
+  hq_country: United States
+  org_type: Industry association
+  parent: null
+  details:
+    industry_categories:
+    - Cable and broadband industry association
+    services_or_products:
+    - Industry policy advocacy
+    - Public information on broadband and cable technology
+    role_in_sector: NCTA represents cable operators, whose hybrid fiber-coax networks provide a large share of U.S. wired broadband connections.
+    educational_resources:
+    - https://www.ncta.com/
+  sources: [applied-insight-editorial]
+  related:
+  - segment:cable
+  - org:cablelabs
+  - technology:hybrid-fiber-coax
+  last_verified: '2026-12-14'
+
+- slug: ntca
+  name: NTCA – The Rural Broadband Association
+  category: Industry associations and information sharing
+  summary: U.S. association representing community-based, rural broadband and telecommunications providers, many of them small companies and cooperatives.
+  website: https://www.ntca.org/
+  hq_country: United States
+  org_type: Industry association
+  parent: null
+  details:
+    industry_categories:
+    - Rural telecommunications association
+    services_or_products:
+    - Policy advocacy for rural providers
+    - Training and educational programs for member companies
+    role_in_sector: Represents the small providers that serve many sparsely populated areas and whose resilience depends on limited staff and budgets.
+    educational_resources:
+    - https://www.ntca.org/
+  sources: [applied-insight-editorial]
+  related:
+  - segment:wireline
+  - course:broadband-and-the-digital-divide
+  - regulation:bead-program
+  last_verified: '2026-12-14'
+
+- slug: wireless-infrastructure-association
+  name: Wireless Infrastructure Association (WIA)
+  category: Industry associations and information sharing
+  summary: U.S. trade association for companies that build, own and operate wireless infrastructure such as towers, small cells and distributed antenna systems.
+  website: https://wia.org/
+  hq_country: United States
+  org_type: Industry association
+  parent: null
+  details:
+    industry_categories:
+    - Wireless infrastructure association
+    - Workforce development
+    services_or_products:
+    - Policy advocacy on siting and deployment
+    - Workforce training and apprenticeship programs for telecom technicians
+    role_in_sector: Represents the tower and infrastructure companies whose structures host carrier equipment, and supports development of the skilled workforce that builds and maintains it.
+    educational_resources:
+    - https://wia.org/
+  sources: [applied-insight-editorial]
+  related:
+  - category:tower-and-infrastructure-companies
+  - material:skilled-workforce
+  - facility:cell-sites
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Internet governance and routing
+# ---------------------------------------------------------------------------------------------
+- slug: icann
+  name: Internet Corporation for Assigned Names and Numbers (ICANN)
+  category: Internet governance and routing
+  summary: Non-profit organization that coordinates the Internet's unique identifiers, including the domain name system root zone management functions and the top-level allocation of IP address and protocol parameters.
+  website: https://www.icann.org/
+  hq_country: United States
+  org_type: Non-profit organization
+  parent: null
+  details:
+    industry_categories:
+    - Internet identifier coordination
+    - Domain name policy
+    services_or_products:
+    - Coordination of the IANA functions
+    - Multistakeholder policy development for generic top-level domains
+    - Operation of one of the root server identities
+    role_in_sector: ICANN's coordination keeps the global DNS and IP address system consistent, which communications networks and every Internet service rely on.
+    research_areas:
+    - DNS security, stability and resiliency
+    security_and_resilience_commitments: Publishes DNS security and stability reports through its advisory committees.
+    educational_resources:
+    - https://www.icann.org/
+  sources: [applied-insight-editorial, ietf]
+  related:
+  - technology:dns-infrastructure
+  - threat:dns-attacks
+  - control:dnssec-and-resolver-protection
+  - segment:internet-core
+  last_verified: '2026-12-14'
+
+- slug: arin
+  name: American Registry for Internet Numbers (ARIN)
+  category: Internet governance and routing
+  summary: Non-profit regional Internet registry that manages the distribution of IP addresses and autonomous system numbers for the United States, Canada and parts of the Caribbean.
+  website: https://www.arin.net/
+  hq_country: United States
+  org_type: Non-profit organization
+  parent: null
+  details:
+    industry_categories:
+    - Internet number resource registry
+    services_or_products:
+    - IPv4 and IPv6 address and autonomous system number registration
+    - Resource Public Key Infrastructure (RPKI) services for number holders in its region
+    - Registration data services
+    role_in_sector: Network operators obtain and register their IP address space through ARIN, and can create RPKI route origin authorizations that help others validate their routes.
+    security_and_resilience_commitments: Offers RPKI and publishes guidance encouraging adoption of routing security practices.
+    educational_resources:
+    - https://www.arin.net/
+  sources: [applied-insight-editorial, nist-sp-800-189]
+  related:
+  - control:rpki-route-origin-validation
+  - technology:bgp-interdomain-routing
+  - course:routing-security-rpki
+  - segment:internet-core
+  last_verified: '2026-12-14'
+
+- slug: manrs-initiative
+  name: Mutually Agreed Norms for Routing Security (MANRS)
+  category: Internet governance and routing
+  summary: Global initiative in which network operators, Internet exchange points, content providers and equipment vendors commit to concrete actions that reduce common routing threats such as route hijacks and leaks.
+  website: https://manrs.org/
+  hq_country: International
+  org_type: Industry initiative
+  parent: null
+  details:
+    industry_categories:
+    - Routing security
+    services_or_products:
+    - Action sets for network operators, IXPs, CDN and cloud providers, and vendors
+    - Public observatory of routing security measurements
+    role_in_sector: MANRS turns routing-security best practices such as route filtering, anti-spoofing, coordination and global validation into a public commitment program.
+    security_and_resilience_commitments: Participants publicly commit to filtering, anti-spoofing, coordination and validation actions. Current stewardship of the initiative should be re-verified on its website.
+    educational_resources:
+    - https://manrs.org/
+  sources: [manrs]
+  related:
+  - threat:bgp-hijacking-and-route-leaks
+  - control:bgp-route-filtering
+  - control:rpki-route-origin-validation
+  - org:internet-society
+  - regulation:nist-sp-800-189
+  last_verified: '2026-12-14'
+
+- slug: icpc
+  name: International Cable Protection Committee (ICPC)
+  category: Internet governance and routing
+  summary: International association of submarine cable owners, operators, suppliers and governments that promotes the protection of undersea cables against human-made and natural hazards.
+  website: https://www.iscpc.org/
+  hq_country: United Kingdom
+  org_type: Industry association
+  parent: null
+  details:
+    industry_categories:
+    - Submarine cable protection
+    services_or_products:
+    - Recommendations on cable installation, maintenance and protection
+    - Outreach to fishing, shipping and other marine industries
+    role_in_sector: Undersea cables carry most intercontinental data traffic, and ICPC work focuses on preventing damage from anchors, fishing and other activities and on speeding repair.
+    research_areas:
+    - Causes of cable faults
+    - Cable and marine environment interaction
+    educational_resources:
+    - https://www.iscpc.org/
+  sources: [icpc]
+  related:
+  - segment:undersea-cables
+  - technology:submarine-cable-systems
+  - threat:physical-attacks-and-cable-damage
+  - course:undersea-cables-and-global-connectivity
+  last_verified: '2026-12-14'
+
+- slug: internet-society
+  name: Internet Society
+  category: Internet governance and routing
+  summary: Global non-profit organization that promotes an open, globally connected and secure Internet. It is the organizational home of the IETF.
+  website: https://www.internetsociety.org/
+  hq_country: United States
+  org_type: Non-profit organization
+  parent: null
+  details:
+    industry_categories:
+    - Internet policy and development
+    services_or_products:
+    - Policy research and advocacy
+    - Community networks and Internet resilience programs
+    - Organizational support for the IETF
+    role_in_sector: Supports open Internet standards development and publishes research on Internet resilience and routing security.
+    research_areas:
+    - Internet resilience
+    - Routing security
+    educational_resources:
+    - https://www.internetsociety.org/
+  sources: [applied-insight-editorial, manrs]
+  related:
+  - org:ietf
+  - org:manrs-initiative
+  - segment:internet-core
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Research organizations
+# ---------------------------------------------------------------------------------------------
+- slug: nsf
+  name: U.S. National Science Foundation (NSF)
+  category: Research organizations
+  summary: Independent federal agency that funds basic research and education across science and engineering, including networking, wireless and spectrum research.
+  website: https://www.nsf.gov/
+  hq_country: United States
+  org_type: Federal agency
+  parent: null
+  details:
+    industry_categories:
+    - Research funding
+    - Science and engineering education
+    services_or_products:
+    - Research grants in computer and network systems, wireless and spectrum sharing
+    - Research testbeds and infrastructure programs
+    role_in_sector: NSF-funded academic research underpins many advances in networking, wireless communications and Internet measurement that later reach commercial networks.
+    research_areas:
+    - Wireless and spectrum innovation
+    - Networking and Internet measurement
+    - Next generation networks
+    educational_resources:
+    - https://www.nsf.gov/
+  sources: [applied-insight-editorial, openalex]
+  related:
+  - technology:6g-research
+  - material:radio-spectrum
+  - course:network-science-and-resilience
+  last_verified: '2026-12-14'
+
+- slug: mitre
+  name: The MITRE Corporation
+  category: Research organizations
+  summary: Not-for-profit organization that operates federally funded research and development centers and publishes widely used security knowledge bases, including ATT&CK and FiGHT for 5G.
+  website: https://www.mitre.org/
+  hq_country: United States
+  org_type: Research organization
+  parent: null
+  details:
+    industry_categories:
+    - Federally funded research and development
+    - Cybersecurity knowledge bases
+    services_or_products:
+    - MITRE ATT&CK knowledge base of adversary behaviors
+    - MITRE FiGHT (5G Hierarchy of Threats)
+    role_in_sector: Defenders in communications organizations use ATT&CK and FiGHT as a shared vocabulary for describing threats and mapping defensive coverage.
+    research_areas:
+    - 5G security
+    - Threat-informed defense
+    educational_resources:
+    - https://attack.mitre.org/
+    - https://fight.mitre.org/
+  sources: [mitre-attack, mitre-fight]
+  related:
+  - technology:5g-new-radio
+  - threat:state-sponsored-intrusion
+  - control:security-operations
+  - course:signaling-and-core-network-security
+  last_verified: '2026-12-14'
+
+- slug: idaho-national-laboratory
+  name: Idaho National Laboratory (INL)
+  category: Research organizations
+  summary: U.S. Department of Energy national laboratory whose research portfolio includes critical infrastructure security and wireless communications and spectrum research.
+  website: https://inl.gov/
+  hq_country: United States
+  org_type: Research organization
+  parent: null
+  details:
+    industry_categories:
+    - National laboratory research
+    - Critical infrastructure security
+    services_or_products:
+    - Research and testing in wireless communications and spectrum
+    - Critical infrastructure and control system security research
+    role_in_sector: Conducts publicly described research on wireless and 5G security and on interdependencies between energy, communications and other infrastructure.
+    research_areas:
+    - Wireless and 5G security
+    - Infrastructure interdependency
+    educational_resources:
+    - https://inl.gov/
+  sources: [applied-insight-editorial]
+  related:
+  - sector:energy
+  - technology:5g-new-radio
+  - course:cross-sector-dependencies
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Communications service providers
+# ---------------------------------------------------------------------------------------------
+- slug: att
+  name: AT&T Inc.
+  category: Communications service providers
+  summary: U.S. communications company providing wireless, fiber and other wired broadband, and business network services. It is the contracted partner that builds and operates the FirstNet public safety network.
+  website: https://www.att.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Wireless telecommunications carrier
+    - Wired telecommunications carrier
+    services_or_products:
+    - Mobile voice and data services
+    - Fiber and other home and business broadband
+    - Business networking and enterprise communications services
+    - FirstNet public safety broadband service
+    role_in_sector: One of the largest U.S. wireless and wireline carriers, operating national mobile and fiber networks.
+    security_and_resilience_commitments: Publicly describes participation in industry and government partnerships for disaster response and network security; see the company's public filings and website.
+    educational_resources:
+    - https://www.att.com/
+  sources: [sec-edgar, firstnet-authority]
+  related:
+  - segment:wireless
+  - segment:wireline
+  - industry:517111
+  - org:firstnet-authority
+  - incident:att-wireless-outage-2024
+  last_verified: '2026-12-14'
+
+- slug: verizon
+  name: Verizon Communications Inc.
+  category: Communications service providers
+  summary: U.S. communications company providing wireless, fiber broadband and business network services.
+  website: https://www.verizon.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Wireless telecommunications carrier
+    - Wired telecommunications carrier
+    services_or_products:
+    - Mobile voice and data services
+    - Fiber and fixed wireless home broadband
+    - Business and government networking services
+    role_in_sector: One of the largest U.S. wireless and wireline carriers.
+    security_and_resilience_commitments: Publishes public reports on security topics and describes disaster response programs on its website.
+    educational_resources:
+    - https://www.verizon.com/
+  sources: [sec-edgar]
+  related:
+  - segment:wireless
+  - segment:wireline
+  - industry:517112
+  - technology:fixed-wireless-access
+  last_verified: '2026-12-14'
+
+- slug: t-mobile-us
+  name: T-Mobile US, Inc.
+  category: Communications service providers
+  summary: U.S. wireless carrier providing mobile voice and data services and fixed wireless home internet.
+  website: https://www.t-mobile.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Wireless telecommunications carrier
+    services_or_products:
+    - Mobile voice and data services
+    - Fixed wireless home internet
+    - Business wireless services
+    role_in_sector: One of the three national U.S. mobile network operators.
+    security_and_resilience_commitments: Describes security and privacy programs on its public website and in public filings.
+    educational_resources:
+    - https://www.t-mobile.com/
+  sources: [sec-edgar]
+  related:
+  - segment:wireless
+  - industry:517112
+  - technology:5g-new-radio
+  - technology:fixed-wireless-access
+  last_verified: '2026-12-14'
+
+- slug: comcast
+  name: Comcast Corporation
+  category: Communications service providers
+  summary: U.S. media and technology company whose connectivity business provides cable broadband, video, voice and mobile services, and which also owns media and entertainment businesses.
+  website: https://corporate.comcast.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Cable operator
+    - Media and entertainment
+    services_or_products:
+    - Residential and business broadband over hybrid fiber-coax and fiber
+    - Video and voice services
+    - Mobile service using a mobile virtual network arrangement
+    - Television broadcasting and programming networks
+    role_in_sector: One of the largest U.S. cable broadband providers, also active in broadcasting through its media businesses.
+    educational_resources:
+    - https://corporate.comcast.com/
+  sources: [sec-edgar]
+  related:
+  - segment:cable
+  - segment:broadcasting
+  - technology:hybrid-fiber-coax
+  - org:ncta
+  last_verified: '2026-12-14'
+
+- slug: charter-communications
+  name: Charter Communications, Inc.
+  category: Communications service providers
+  summary: U.S. cable operator providing broadband, video, voice and mobile services under the Spectrum brand.
+  website: https://corporate.charter.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Cable operator
+    services_or_products:
+    - Residential and business broadband
+    - Video and voice services
+    - Mobile service using a mobile virtual network arrangement
+    role_in_sector: One of the largest U.S. cable broadband providers. Corporate transactions involving the company should be re-verified in current public filings.
+    educational_resources:
+    - https://corporate.charter.com/
+  sources: [sec-edgar]
+  related:
+  - segment:cable
+  - technology:hybrid-fiber-coax
+  - industry:517111
+  - org:cablelabs
+  last_verified: '2026-12-14'
+
+- slug: lumen-technologies
+  name: Lumen Technologies, Inc.
+  category: Communications service providers
+  summary: U.S. communications company focused on enterprise networking, fiber transport and Internet backbone services.
+  website: https://www.lumen.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Wired telecommunications carrier
+    - Internet backbone and transport
+    services_or_products:
+    - Enterprise networking and connectivity services
+    - Long-haul and metro fiber transport
+    - Internet transit and security services
+    role_in_sector: Operates a large fiber and Internet backbone network serving enterprises, carriers and cloud providers. The company was formerly named CenturyLink, the operator involved in the 2018 outage case study in this Atlas.
+    educational_resources:
+    - https://www.lumen.com/
+  sources: [sec-edgar]
+  related:
+  - segment:wireline
+  - segment:internet-core
+  - technology:optical-transport-dwdm
+  - incident:centurylink-outage-2018
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Infrastructure companies
+# ---------------------------------------------------------------------------------------------
+- slug: american-tower
+  name: American Tower Corporation
+  category: Infrastructure companies
+  summary: Real estate investment trust that owns and leases space on wireless towers and other communications sites to carriers and other tenants, and also operates data centers.
+  website: https://www.americantower.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Tower and wireless infrastructure
+    - Data centers
+    services_or_products:
+    - Leasing of space on towers and rooftop sites
+    - Distributed antenna systems and small cell sites
+    - Data center colocation
+    role_in_sector: Neutral-host infrastructure lets several carriers share one structure, reducing the number of towers needed.
+    educational_resources:
+    - https://www.americantower.com/
+  sources: [sec-edgar]
+  related:
+  - category:tower-and-infrastructure-companies
+  - facility:cell-sites
+  - industry:237130
+  - org:wireless-infrastructure-association
+  last_verified: '2026-12-14'
+
+- slug: crown-castle
+  name: Crown Castle Inc.
+  category: Infrastructure companies
+  summary: Real estate investment trust that owns and leases wireless towers to carriers in the United States.
+  website: https://www.crowncastle.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Tower and wireless infrastructure
+    services_or_products:
+    - Leasing of space on wireless towers
+    role_in_sector: Provides shared tower infrastructure for wireless carriers. The company announced the sale of its fiber and small cell businesses; the status of that transaction should be re-verified in current filings.
+    educational_resources:
+    - https://www.crowncastle.com/
+  sources: [sec-edgar]
+  related:
+  - category:tower-and-infrastructure-companies
+  - facility:cell-sites
+  - segment:wireless
+  last_verified: '2026-12-14'
+
+- slug: sba-communications
+  name: SBA Communications Corporation
+  category: Infrastructure companies
+  summary: Real estate investment trust that owns and leases wireless communications infrastructure, primarily towers, in the United States and other countries.
+  website: https://www.sbasite.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Tower and wireless infrastructure
+    services_or_products:
+    - Leasing of space on towers
+    - Site development services
+    role_in_sector: Provides shared tower infrastructure that hosts carrier radio equipment.
+    educational_resources:
+    - https://www.sbasite.com/
+  sources: [sec-edgar]
+  related:
+  - category:tower-and-infrastructure-companies
+  - facility:cell-sites
+  - guidance:tower-and-remote-site-protection
+  last_verified: '2026-12-14'
+
+- slug: equinix
+  name: Equinix, Inc.
+  category: Infrastructure companies
+  summary: Real estate investment trust that operates data centers and interconnection services, where networks, cloud providers and enterprises exchange traffic.
+  website: https://www.equinix.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Data centers and colocation
+    - Interconnection and Internet exchange services
+    services_or_products:
+    - Colocation space and power
+    - Cross-connects and interconnection platforms
+    - Internet exchange services
+    role_in_sector: Carrier-neutral data centers are meeting points where many networks interconnect, making them important nodes in the Internet's structure.
+    educational_resources:
+    - https://www.equinix.com/
+  sources: [sec-edgar]
+  related:
+  - category:data-centers-and-colocation
+  - category:internet-exchange-and-peering
+  - facility:carrier-hotels
+  - industry:518210
+  last_verified: '2026-12-14'
+
+- slug: digital-realty
+  name: Digital Realty Trust, Inc.
+  category: Infrastructure companies
+  summary: Real estate investment trust that owns and operates data centers and provides colocation and interconnection services.
+  website: https://www.digitalrealty.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Data centers and colocation
+    - Interconnection services
+    services_or_products:
+    - Data center space, power and cooling
+    - Colocation and interconnection
+    role_in_sector: Provides the facilities in which carriers, cloud providers and enterprises place network and computing equipment.
+    educational_resources:
+    - https://www.digitalrealty.com/
+  sources: [sec-edgar]
+  related:
+  - category:data-centers-and-colocation
+  - facility:data-centers
+  - industry:518210
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Equipment and technology companies
+# ---------------------------------------------------------------------------------------------
+- slug: cisco
+  name: Cisco Systems, Inc.
+  category: Equipment and technology companies
+  summary: U.S. technology company that makes networking equipment, software and security products used by carriers, enterprises and governments.
+  website: https://www.cisco.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Communications equipment manufacturing
+    - Network and security software
+    services_or_products:
+    - Routers and switches
+    - Network security products
+    - Collaboration and network management software
+    role_in_sector: Its routing and switching equipment is widely deployed in carrier and enterprise networks.
+    security_and_resilience_commitments: Publishes security advisories for its products through a public vulnerability disclosure process.
+    educational_resources:
+    - https://www.cisco.com/
+  sources: [sec-edgar]
+  related:
+  - category:communications-equipment-manufacturing
+  - industry:334220
+  - technology:mpls-and-segment-routing
+  - control:risk-based-patch-management
+  last_verified: '2026-12-14'
+
+- slug: ericsson
+  name: Telefonaktiebolaget LM Ericsson
+  category: Equipment and technology companies
+  summary: Swedish company that supplies mobile network equipment, software and services to communications service providers worldwide.
+  website: https://www.ericsson.com/
+  hq_country: Sweden
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Communications equipment manufacturing
+    - Network software and services
+    services_or_products:
+    - Radio access network equipment for LTE and 5G
+    - Mobile core network software
+    - Network management and managed services
+    role_in_sector: One of the major suppliers of radio access and core network equipment to U.S. mobile carriers.
+    security_and_resilience_commitments: Publishes product security information and participates in 3GPP security standardization.
+    educational_resources:
+    - https://www.ericsson.com/
+  sources: [sec-edgar, 3gpp]
+  related:
+  - category:communications-equipment-manufacturing
+  - technology:5g-new-radio
+  - technology:mobile-packet-core
+  - org:3gpp
+  last_verified: '2026-12-14'
+
+- slug: nokia
+  name: Nokia Corporation
+  category: Equipment and technology companies
+  summary: Finnish company that supplies mobile, fixed, optical and IP network equipment and software to service providers and enterprises.
+  website: https://www.nokia.com/
+  hq_country: Finland
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Communications equipment manufacturing
+    - Optical and IP networking
+    services_or_products:
+    - Radio access network equipment
+    - Fixed access (fiber) equipment
+    - IP routing and optical transport
+    role_in_sector: A major supplier of mobile, fiber access and transport equipment to U.S. operators.
+    educational_resources:
+    - https://www.nokia.com/
+  sources: [sec-edgar]
+  related:
+  - category:communications-equipment-manufacturing
+  - technology:5g-new-radio
+  - technology:fiber-to-the-premises
+  - technology:optical-transport-dwdm
+  last_verified: '2026-12-14'
+
+- slug: juniper-networks
+  name: Juniper Networks
+  category: Equipment and technology companies
+  summary: U.S. networking company that makes routers, switches and network security products used by service providers, cloud operators and enterprises. It was acquired by Hewlett Packard Enterprise in 2025; corporate status should be re-verified.
+  website: https://www.juniper.net/
+  hq_country: United States
+  org_type: Company (subsidiary)
+  parent: null
+  details:
+    industry_categories:
+    - Communications equipment manufacturing
+    - Network software
+    services_or_products:
+    - Service provider and data center routers
+    - Switches and network security products
+    - AI-driven network management software
+    role_in_sector: Its routers are used in service provider and backbone networks.
+    security_and_resilience_commitments: Publishes product security advisories through a public disclosure process.
+    educational_resources:
+    - https://www.juniper.net/
+  sources: [sec-edgar, applied-insight-editorial]
+  related:
+  - category:communications-equipment-manufacturing
+  - technology:bgp-interdomain-routing
+  - technology:ai-network-automation
+  last_verified: '2026-12-14'
+
+- slug: ciena
+  name: Ciena Corporation
+  category: Equipment and technology companies
+  summary: U.S. company that makes optical networking equipment, routing and switching systems, and network automation software.
+  website: https://www.ciena.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Optical networking equipment
+    - Network software
+    services_or_products:
+    - Coherent optical transport (DWDM) systems
+    - Submarine line terminal equipment
+    - Network automation software
+    role_in_sector: Its optical systems carry high-capacity traffic over terrestrial and undersea fiber networks.
+    educational_resources:
+    - https://www.ciena.com/
+  sources: [sec-edgar]
+  related:
+  - technology:optical-transport-dwdm
+  - technology:submarine-cable-systems
+  - category:communications-equipment-manufacturing
+  - material:indium-phosphide-photonics
+  last_verified: '2026-12-14'
+
+- slug: corning
+  name: Corning Incorporated
+  category: Equipment and technology companies
+  summary: U.S. materials science company whose optical communications business makes optical fiber, cable and connectivity products.
+  website: https://www.corning.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Optical fiber and cable manufacturing
+    - Specialty glass and materials
+    services_or_products:
+    - Optical fiber and fiber-optic cable
+    - Fiber connectivity and passive network products
+    role_in_sector: A major manufacturer of the optical fiber that underlies wireline, cable, wireless backhaul and data center networks.
+    educational_resources:
+    - https://www.corning.com/
+  sources: [sec-edgar]
+  related:
+  - category:optical-fiber-and-cable-manufacturing
+  - material:optical-fiber-glass
+  - industry:335921
+  - technology:fiber-to-the-premises
+  last_verified: '2026-12-14'
+
+- slug: commscope
+  name: CommScope Holding Company, Inc.
+  category: Equipment and technology companies
+  summary: U.S. company that makes network infrastructure products such as fiber and copper cable and connectivity, antennas, and broadband access equipment. Announced divestitures have changed its business mix; re-verify current segments in public filings.
+  website: https://www.commscope.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Communications equipment manufacturing
+    - Fiber and cable connectivity
+    services_or_products:
+    - Fiber and copper connectivity products
+    - Base station antennas
+    - Cable broadband access equipment
+    role_in_sector: Supplies passive and active infrastructure used by wireline, cable and wireless operators.
+    educational_resources:
+    - https://www.commscope.com/
+  sources: [sec-edgar]
+  related:
+  - category:communications-equipment-manufacturing
+  - category:optical-fiber-and-cable-manufacturing
+  - segment:cable
+  last_verified: '2026-12-14'
+
+- slug: qualcomm
+  name: Qualcomm Incorporated
+  category: Equipment and technology companies
+  summary: U.S. semiconductor and wireless technology company that designs chips and licenses technologies used in mobile devices and network equipment.
+  website: https://www.qualcomm.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Semiconductors
+    - Wireless technology licensing
+    services_or_products:
+    - Mobile processors and modems
+    - Radio-frequency front-end components
+    - Wi-Fi and connectivity chips
+    role_in_sector: Its modems and wireless technologies are inside many devices that connect to LTE, 5G and Wi-Fi networks, and it contributes to 3GPP standards.
+    research_areas:
+    - 5G-Advanced and 6G
+    - Wireless AI
+    educational_resources:
+    - https://www.qualcomm.com/
+  sources: [sec-edgar]
+  related:
+  - material:semiconductors
+  - technology:5g-new-radio
+  - technology:6g-research
+  - org:3gpp
+  last_verified: '2026-12-14'
+
+# ---------------------------------------------------------------------------------------------
+# Satellite operators
+# ---------------------------------------------------------------------------------------------
+- slug: iridium
+  name: Iridium Communications Inc.
+  category: Satellite operators
+  summary: U.S. company that operates a low Earth orbit satellite constellation providing voice and data services with global coverage, including over oceans and polar regions.
+  website: https://www.iridium.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Satellite telecommunications
+    services_or_products:
+    - Satellite voice and data services
+    - Maritime, aviation and government communications
+    - Positioning, navigation and timing services
+    role_in_sector: Provides communications where terrestrial networks are unavailable, which is valuable for disaster response and remote operations.
+    educational_resources:
+    - https://www.iridium.com/
+  sources: [sec-edgar]
+  related:
+  - segment:satellite
+  - technology:leo-satellite-constellations
+  - band:satellite-l-and-s-band
+  - industry:517410
+  last_verified: '2026-12-14'
+
+- slug: viasat
+  name: Viasat, Inc.
+  category: Satellite operators
+  summary: U.S. satellite communications company providing broadband, mobility (aviation and maritime) and government communications services, including through the Inmarsat business it acquired.
+  website: https://www.viasat.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Satellite telecommunications
+    - Defense and government communications
+    services_or_products:
+    - Satellite broadband
+    - In-flight and maritime connectivity
+    - Government and defense communications systems
+    role_in_sector: Operates geostationary satellite systems. A 2022 cyberattack affecting the KA-SAT network in Europe is a public case study in this Atlas.
+    educational_resources:
+    - https://www.viasat.com/
+  sources: [sec-edgar, nist-ir-8401]
+  related:
+  - segment:satellite
+  - technology:geostationary-satellite-systems
+  - band:satellite-ka-band
+  - incident:viasat-ka-sat-2022
+  last_verified: '2026-12-14'
+
+- slug: ses
+  name: SES S.A.
+  category: Satellite operators
+  summary: Luxembourg-based satellite operator providing video distribution and data connectivity from geostationary and medium Earth orbit satellites. It acquired Intelsat in 2025; re-verify current structure in public filings.
+  website: https://www.ses.com/
+  hq_country: Luxembourg
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Satellite telecommunications
+    - Video distribution
+    services_or_products:
+    - Satellite video distribution to broadcasters and cable operators
+    - Data connectivity for networks, mobility and government users
+    role_in_sector: Satellite capacity distributes television programming to U.S. broadcasters and cable headends and supports remote connectivity.
+    educational_resources:
+    - https://www.ses.com/
+  sources: [applied-insight-editorial]
+  related:
+  - segment:satellite
+  - technology:geostationary-satellite-systems
+  - band:satellite-c-band
+  - facility:satellite-earth-stations
+  last_verified: '2026-12-14'
+
+- slug: echostar
+  name: EchoStar Corporation
+  category: Satellite operators
+  summary: U.S. company providing satellite television, satellite broadband and wireless services, including the Hughes satellite broadband business and DISH satellite TV. Announced spectrum transactions may change its business; re-verify in public filings.
+  website: https://www.echostar.com/
+  hq_country: United States
+  org_type: Public company
+  parent: null
+  details:
+    industry_categories:
+    - Satellite television and broadband
+    - Wireless services
+    services_or_products:
+    - Direct-broadcast satellite television
+    - Satellite broadband (Hughes)
+    - Retail wireless service
+    role_in_sector: Operates satellite systems for television and broadband, particularly serving rural users.
+    educational_resources:
+    - https://www.echostar.com/
+  sources: [sec-edgar]
+  related:
+  - segment:satellite
+  - band:satellite-ku-band
+  - segment:wireless
+  - industry:517410
+  last_verified: '2026-12-14'
+
+- slug: spacex-starlink
+  name: SpaceX (Starlink)
+  category: Satellite operators
+  summary: Starlink is the low Earth orbit satellite broadband service of Space Exploration Technologies Corp. (SpaceX), a U.S. company that also provides launch services. SpaceX was privately held at last verification; re-verify.
+  website: https://www.starlink.com/
+  hq_country: United States
+  org_type: Private company
+  parent: null
+  details:
+    industry_categories:
+    - Satellite telecommunications
+    - Space launch
+    services_or_products:
+    - Low Earth orbit satellite broadband
+    - Direct-to-cell satellite messaging in partnership with mobile carriers
+    - Launch services
+    role_in_sector: Operates a large LEO broadband constellation used by households, businesses, mobility users and emergency responders, especially where terrestrial broadband is limited.
+    educational_resources:
+    - https://www.starlink.com/
+  sources: [applied-insight-editorial]
+  related:
+  - segment:satellite
+  - technology:leo-satellite-constellations
+  - technology:direct-to-device-satellite
+  - material:orbital-slots-and-launch
+  last_verified: '2026-12-14'

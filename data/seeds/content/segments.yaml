@@ -1,0 +1,304 @@
+# Segment profiles for the Communications Sector (Sector 03). The first five segments are the
+# subsectors CISA and the Communications Sector-Specific Plan use (wireline, wireless, satellite,
+# cable, broadcasting); undersea cables, Internet core and public safety communications are
+# cross-cutting segments added by Applied Insight for analysis.
+# Educational, industry-level descriptions only. No statistics, market shares, subscriber counts or
+# named sites are stated here: quantitative figures are served from statistical_observations with
+# provenance. Nothing here describes the topology or security posture of any real network.
+table: segments
+items:
+  - slug: wireline
+    name: Wireline Intelligence
+    category: CISA Communications subsector
+    naics: ["517111", "517311"]
+    summary: Wireline networks carry voice, data and video over physical cables - copper telephone lines and, increasingly, optical fiber. They are the backbone that most other networks, including wireless and Internet services, ultimately ride on.
+    details:
+      what_it_is: The part of the Communications Sector that delivers services over wires and fiber strung on poles, buried in conduit or run through buildings. It includes incumbent local exchange carriers that grew out of the traditional telephone network, competitive carriers, fiber-to-the-premises providers, and long-haul and metro transport carriers that sell capacity to other networks. In NAICS 2022 these businesses are classified as Wired Telecommunications Carriers (517111), with resellers that buy and repackage capacity classified separately.
+      why_it_matters: Almost every call, text and data session spends part of its journey on a wire or fiber. Cell sites connect to the network over fiber or microwave backhaul, Internet traffic crosses fiber backbones, and businesses, hospitals, banks and government offices rely on dedicated wireline circuits. Because so many other services sit on top of it, a cut fiber route or a damaged central office can affect wireless, Internet, 911 and enterprise services at the same time.
+      major_services:
+        - Traditional voice telephone service and its Internet Protocol replacements
+        - "Broadband Internet access over fiber (FTTP) and copper (DSL)"
+        - "Business data services: dedicated private lines, Ethernet and wavelength services"
+        - Long-haul and metro transport capacity sold to other carriers
+        - Backhaul for cell sites and fronthaul for radio networks
+        - 911 network trunks and connections to public safety answering points
+      value_chain:
+        - "Inputs: optical fiber and copper cable, rights-of-way and pole attachments, electronics, electric power, skilled field technicians"
+        - "Outside plant: aerial and underground cable, conduit, splice cases, cabinets and fiber huts"
+        - "Central offices and aggregation sites that house switching, routing and transport equipment"
+        - "Transport networks linking cities and regions, often over dense wavelength division multiplexing (DWDM)"
+        - "Retail and wholesale services to homes, businesses, other carriers and government"
+      key_technologies: [Fiber to the premises, DSL over copper, Optical transport and DWDM, Carrier Ethernet, MPLS and segment routing, IP voice and IMS, Timing and synchronization]
+      trends:
+        - Retirement of legacy copper and circuit-switched voice in favour of fiber and IP-based services
+        - Large public and private investment in fiber broadband for unserved and underserved areas
+        - Higher-speed passive optical networks and coherent optics in metro and long-haul transport
+        - Software-defined networking and automation in transport and edge networks
+        - Growing demand from data centers and wireless densification for fiber connectivity
+      resilience_considerations: Wireline networks are physical and long, so the main hazards are cable cuts from construction digging, vehicle strikes on poles, storms, wildfires and flooding, and loss of commercial power at central offices and cabinets. Carriers manage these risks with route diversity, ring architectures that reroute traffic around a break, backup batteries and generators, and coordinated outage reporting to the FCC. The transition from copper to IP equipment changes the power picture, because traditional copper lines were powered from the central office while fiber service needs backup power at the customer premises.
+      sections:
+        - "Copper to fiber :: For most of the twentieth century telephone service used twisted pairs of copper wire, powered from the central office so phones worked during household power outages. Fiber carries light instead of electricity, offers vastly more capacity over longer distances and is less affected by electrical interference. Retiring copper is a gradual process governed by FCC network change and discontinuance rules, and carriers must manage customer notice, backup power and service continuity for alarm and medical devices that depended on copper lines."
+        - "The outside plant :: The outside plant is everything between the central office and the customer: poles, conduits, manholes, cables, splice cases and street cabinets. It is the largest and most exposed part of a wireline network. Utility locate programs, such as the national 811 call-before-you-dig number, help reduce accidental cuts, and pole attachment rules govern how communications providers share poles owned by electric utilities and others."
+        - "Wholesale and transport :: Many networks do not own every route they use. Wireline carriers sell transport capacity, dark fiber and wavelengths to wireless carriers, cable operators, content providers and enterprises. This wholesale layer means that several apparently separate networks can share the same physical conduit or right-of-way, a hidden shared dependency that resilience planners look for when they design diverse routes."
+        - "Why wireline matters to other sectors :: Financial trading, hospital systems, electric grid control, pipeline monitoring and government continuity all depend on dedicated wireline circuits. CISA's cross-sector dependency analysis treats the Communications Sector as a lifeline function, and wireline transport is the layer most of those dependencies rest on."
+    sources: [cisa-communications-sector, dhs-communications-ssp, census-naics, fcc, fcc-bdc, fcc-part4-nors, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "CLASSIFIED_AS industry:517111", "DEPENDS_ON_CATEGORY material:optical-fiber-glass", "DEPENDS_ON_CATEGORY material:rights-of-way-and-pole-attachments", "DEPENDS_ON_CATEGORY material:electric-power", "technology:fiber-to-the-premises", "technology:optical-transport-dwdm", "facility:central-offices"]
+    last_verified: 2026-12-14
+
+  - slug: wireless
+    name: Wireless Intelligence
+    category: CISA Communications subsector
+    naics: ["517112", "517312"]
+    summary: Wireless networks connect phones, tablets, sensors and vehicles by radio. A cellular network is a mix of radio sites, fiber backhaul and a core network that keeps track of every device as it moves.
+    details:
+      what_it_is: The segment that provides mobile and fixed wireless service using licensed and unlicensed radio spectrum. It includes nationwide and regional mobile network operators, mobile virtual network operators that resell capacity, fixed wireless Internet providers, paging and specialised mobile radio services, and the tower and small cell infrastructure they rely on. In NAICS 2022, facilities-based operators are classified as Wireless Telecommunications Carriers (except Satellite) (517112) and resellers separately.
+      why_it_matters: The mobile phone is the main way many people reach 911, receive emergency alerts, bank, work and stay in touch. Wireless networks also carry growing machine traffic from utility meters, connected vehicles, logistics trackers and industrial sensors. Because coverage depends on powered radio sites and backhaul, storms and power outages often show up first as wireless outages, which is why the FCC collects disaster information from wireless providers when its Disaster Information Reporting System is activated.
+      major_services:
+        - Mobile voice, text messaging and mobile broadband
+        - Fixed wireless Internet access for homes and businesses
+        - "Machine-to-machine and Internet of Things connectivity"
+        - Wireless Emergency Alerts delivered to compatible phones
+        - Wireless 911 calls with location information
+        - Private wireless networks for enterprises, campuses and utilities
+      value_chain:
+        - "Inputs: licensed radio spectrum, radio equipment and semiconductors, tower and rooftop space, fiber or microwave backhaul, electric power"
+        - "Radio access network: macro cell sites, small cells, distributed antenna systems"
+        - "Transport: backhaul and fronthaul connecting radio sites to aggregation points"
+        - "Mobile core: subscriber databases, session management, voice and messaging platforms, interconnection with other networks"
+        - "Retail, wholesale and enterprise services, plus roaming arrangements with other carriers"
+      key_technologies: [LTE radio access, 5G New Radio, Mobile packet core, IMS and Voice over LTE, Diameter and SS7 signaling, Microwave backhaul, Open RAN, Network slicing]
+      trends:
+        - 5G standalone cores and cloud-native network functions
+        - Mid-band spectrum such as C-band and CBRS deployed for capacity
+        - Open and virtualised radio access networks with multi-vendor interfaces
+        - Satellite direct-to-device services that extend coverage to ordinary phones
+        - Shutdown of older 2G and 3G networks and their replacement with LTE and 5G
+        - Private LTE and 5G networks for industry and public safety
+      resilience_considerations: Each cell site needs commercial power, backhaul and functioning core connections. Backup batteries cover short outages, while generators, portable cells and roaming agreements bridge longer ones. The FCC's Mandatory Disaster Response Initiative requires facilities-based mobile providers to support reasonable roaming during disasters and to coordinate on mutual aid. Core network failures or software and configuration errors can affect service across very large areas at once, so change management and staged rollouts are central reliability practices.
+      sections:
+        - "How a cellular call works :: A phone connects by radio to the nearest cell site. The site sends traffic over backhaul to the operator's core network, which authenticates the device using the SIM credentials, assigns resources and routes the call or data session onward to another network or the Internet. As the user moves, the network hands the session from one cell to the next. Signaling protocols such as SS7, Diameter and the 5G service-based interfaces carry the control messages that make roaming and handovers work between networks."
+        - "Spectrum is the raw material :: Wireless capacity depends on radio spectrum. Lower bands travel farther and penetrate buildings better; higher bands carry more data over shorter distances. In the United States the FCC licenses commercial spectrum, often through auctions, while NTIA manages federal use. The spectrum explorer in this Atlas explains the major bands and what they are used for."
+        - "Core network and signaling security :: Interconnection between operators worldwide was built on trust between a relatively small number of carriers. Today that trust can be abused to track devices or intercept messages, so CISA, the FCC and industry groups encourage signaling firewalls, monitoring and the security features built into 5G standards. These are defensive topics covered in the cyber modules."
+        - "Wireless and public safety :: Most 911 calls in the United States come from wireless phones, and wireless location accuracy rules require carriers to deliver caller location to 911 centers. FirstNet, the nationwide public safety broadband network, is built on dedicated Band 14 spectrum and operated under a public-private partnership overseen by the First Responder Network Authority."
+    sources: [cisa-communications-sector, dhs-communications-ssp, census-naics, fcc, fcc-dirs, fcc-wea, cisa-5g-security, 3gpp, firstnet-authority, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "CLASSIFIED_AS industry:517112", "DEPENDS_ON_CATEGORY material:radio-spectrum", "DEPENDS_ON_CATEGORY material:semiconductors", "technology:5g-new-radio", "technology:mobile-packet-core", "facility:cell-sites", "REGULATED_BY regulation:mandatory-disaster-response-initiative"]
+    last_verified: 2026-12-14
+
+  - slug: satellite
+    name: Satellite Intelligence
+    category: CISA Communications subsector
+    naics: ["517410"]
+    summary: Satellite communications relay signals through spacecraft in orbit, reaching ships, aircraft, remote communities and disaster zones where ground networks do not reach or have been damaged.
+    details:
+      what_it_is: The segment that operates communications satellites and the ground systems that control them and connect them to terrestrial networks. It includes geostationary satellite operators, low Earth orbit and medium Earth orbit constellations, mobile satellite services for handheld and maritime terminals, and satellite broadband providers. In NAICS 2022, these businesses are classified as Satellite Telecommunications (517410). The satellite segment depends on launch services, orbital and spectrum coordination through the ITU and national regulators, and ground stations.
+      why_it_matters: Satellites provide coverage that does not depend on local terrestrial infrastructure, which makes them essential for aviation, maritime, remote and rural users, broadcast distribution, government and military communications, and emergency response when ground networks fail. Television and radio networks have long used satellites to distribute programming to local stations and cable headends.
+      major_services:
+        - Satellite broadband for homes, businesses, ships and aircraft
+        - Mobile satellite voice and data for handheld and maritime terminals
+        - Video distribution to broadcasters and cable headends
+        - Backhaul for remote cell sites and island networks
+        - Government, emergency and disaster-response connectivity
+        - Direct-to-device messaging and connectivity for ordinary mobile phones (emerging)
+      value_chain:
+        - "Inputs: spacecraft manufacturing, launch services, spectrum and orbital rights, ground equipment, semiconductors"
+        - "Space segment: satellites in geostationary, medium or low Earth orbit"
+        - "Ground segment: gateways, teleports, telemetry tracking and command stations, network operations centers"
+        - "User segment: dishes, flat-panel terminals, handheld satellite phones and, increasingly, standard mobile phones"
+        - "Retail, wholesale and government service contracts"
+      key_technologies: [Geostationary satellite systems, LEO satellite constellations, Direct-to-device satellite, Satellite earth stations, Ka-band and Ku-band links, Optical inter-satellite links]
+      trends:
+        - Large low Earth orbit broadband constellations with many satellites and lower latency
+        - Direct-to-device partnerships between satellite and mobile operators
+        - Software-defined satellites whose coverage and capacity can be reconfigured in orbit
+        - Growing attention to space traffic management and orbital debris
+        - Integration of satellite into 5G standards as non-terrestrial networks
+      resilience_considerations: Satellite systems face risks on the ground, in the radio path and in space. Gateways and control stations need power, physical protection and secure networks; links can suffer from rain fade, radio interference and jamming; and spacecraft face space weather and debris. The 2022 cyberattack that disrupted a satellite broadband network's user terminals in Europe showed that ground and terminal management systems are part of the attack surface. CISA has published guidance on securing satellite communications that operators and users can apply.
+      sections:
+        - "Orbits explained :: Geostationary satellites orbit about 36,000 kilometres above the equator and appear fixed in the sky, so a dish can point at one spot and a few satellites can cover most of the Earth. The long distance adds noticeable delay. Low Earth orbit satellites fly a few hundred to a couple of thousand kilometres up, with much lower delay, but each satellite passes overhead in minutes, so large constellations and tracking antennas are needed. Medium Earth orbit sits between the two."
+        - "Spectrum and orbital coordination :: Satellite operators must coordinate frequencies and orbital positions internationally through the ITU Radio Regulations, and obtain U.S. licenses from the FCC. Satellite services use bands such as L-band, S-band, C-band, Ku-band and Ka-band, each with different trade-offs between capacity, antenna size and sensitivity to rain."
+        - "Satellite in emergencies :: When hurricanes, wildfires or earthquakes damage terrestrial networks, satellite terminals and satellite-backhauled portable cell sites are often among the first communications restored. Emergency managers include satellite phones and broadband terminals in deployable communications kits and exercise them regularly."
+    sources: [cisa-communications-sector, dhs-communications-ssp, census-naics, fcc, itu-rr, fcc-allocations, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "CLASSIFIED_AS industry:517410", "DEPENDS_ON_CATEGORY material:orbital-slots-and-launch", "DEPENDS_ON_CATEGORY material:radio-spectrum", "technology:leo-satellite-constellations", "technology:geostationary-satellite-systems", "facility:satellite-earth-stations", "incident:viasat-ka-sat-2022"]
+    last_verified: 2026-12-14
+
+  - slug: cable
+    name: Cable Intelligence
+    category: CISA Communications subsector
+    naics: ["517111", "516"]
+    summary: Cable operators deliver broadband Internet, television and voice over hybrid fiber-coaxial networks that reach a large share of American homes, and increasingly over all-fiber connections.
+    details:
+      what_it_is: The segment made up of cable television system operators and their networks, which began by distributing broadcast television signals and grew into major broadband and voice providers. Modern cable networks combine fiber from headends and hubs to neighbourhood nodes with coaxial cable into the home, using DOCSIS standards developed through CableLabs for data. In NAICS 2022 cable system operators are classified within Wired Telecommunications Carriers (517111), while cable programming networks fall under NAICS 516.
+      why_it_matters: Cable broadband is one of the main ways U.S. households and small businesses connect to the Internet, and cable operators also provide business services, mobile backhaul and Wi-Fi networks. Cable systems participate in the Emergency Alert System, carrying alerts to television viewers, and provide voice services that must support 911.
+      major_services:
+        - Residential and business broadband Internet
+        - Video service, including linear channels and on-demand content
+        - Voice over IP telephone service
+        - Business Ethernet, fiber and managed network services
+        - Mobile service through MVNO arrangements and Wi-Fi networks
+        - Emergency Alert System participation
+      value_chain:
+        - "Inputs: content and programming, coaxial and fiber cable, network equipment, pole attachments and rights-of-way"
+        - "Headends and hubs that receive, process and distribute video and data"
+        - "Hybrid fiber-coax distribution plant with optical nodes and amplifiers"
+        - "Customer premises equipment: cable modems, gateways and set-top boxes"
+        - "Retail and business services, with interconnection to Internet backbones"
+      key_technologies: [Hybrid fiber-coax, DOCSIS, Fiber to the premises, Distributed access architecture, Wi-Fi, Content delivery networks]
+      trends:
+        - DOCSIS 4.0 and other upgrades that raise upstream and downstream speeds
+        - Distributed access architectures that move electronics from the headend into nodes
+        - Fiber-deep and fiber-to-the-premises builds in new areas
+        - Shift from traditional video to streaming and broadband-led bundles
+        - Convergence with mobile through Wi-Fi and wholesale wireless agreements
+      resilience_considerations: Cable plant shares many of the hazards of wireline networks - cable cuts, pole damage, storms and power loss - with the added need to power amplifiers and nodes along the coaxial plant. Operators use standby power supplies in the outside plant, generators at headends and hubs, and redundant fiber rings between hubs. Cable systems file outage reports under FCC Part 4 rules where the thresholds apply.
+      sections:
+        - "From antenna to broadband :: Cable began as community antenna television: a shared antenna on a hill, connected by coaxial cable to homes that could not receive broadcast signals clearly. Over decades, operators added satellite-delivered channels, two-way digital capability, cable modems and voice. The coaxial plant that once carried only video now carries mostly Internet traffic."
+        - "How hybrid fiber-coax works :: A headend gathers video and connects to the Internet. Fiber runs from the headend and hubs to optical nodes in neighbourhoods, where light is converted to radio-frequency signals carried over coaxial cable to homes. Customers in a node share capacity, so operators split nodes and push fiber deeper as demand grows."
+        - "CableLabs and DOCSIS :: CableLabs is the research and development consortium of the cable industry. Its DOCSIS specifications define how cable modems and network equipment exchange data over coax, and it also publishes security and interoperability work used across the industry."
+    sources: [cisa-communications-sector, dhs-communications-ssp, census-naics, cablelabs, fcc, fcc-eas, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "CLASSIFIED_AS industry:517111", "RELATED_TO industry:516", "technology:hybrid-fiber-coax", "facility:cable-headends-and-hubs", "DEPENDS_ON_CATEGORY material:rights-of-way-and-pole-attachments", "org:cablelabs", "org:ncta"]
+    last_verified: 2026-12-14
+
+  - slug: broadcasting
+    name: Broadcasting Intelligence
+    category: CISA Communications subsector
+    naics: ["516", "515"]
+    summary: Broadcasters send radio and television signals over the air from transmitter sites to anyone with a receiver. Broadcasting remains a key channel for news and for emergency warnings, because it keeps working when other networks are congested.
+    details:
+      what_it_is: The segment made up of AM and FM radio stations, full-power and low-power television stations, and the networks and groups that supply their programming. Broadcasters use spectrum licensed by the FCC and transmit from tower sites, often with studios elsewhere linked by microwave, fiber or satellite. In NAICS 2022, the former Broadcasting (515) subsector was combined with other content distribution into Broadcasting and Content Providers (516); older data may use 515.
+      why_it_matters: Over-the-air broadcasting is one-to-many, so it does not slow down when millions of people tune in at once. Radio receivers run on batteries and in cars, which makes broadcast stations critical during disasters. Broadcasters form the backbone of the Emergency Alert System, and designated primary entry point radio stations are hardened to relay presidential and national-level alerts.
+      major_services:
+        - AM and FM radio, including HD Radio digital broadcasts
+        - Over-the-air television, including ATSC 1.0 and ATSC 3.0 (NextGen TV)
+        - Emergency Alert System messages to the public
+        - Local news, weather and public affairs programming
+        - Datacasting services that deliver data over broadcast signals
+      value_chain:
+        - "Inputs: FCC licenses and spectrum, programming and news, transmitter equipment, tower space, electric power"
+        - "Studios and production facilities"
+        - "Studio-to-transmitter links over microwave, fiber or IP"
+        - "Transmitter sites with transmitters, antennas and backup power"
+        - "Audiences receiving signals directly, plus retransmission by cable and satellite providers"
+      key_technologies: [Broadcast transmission systems, Emergency alerting systems, ATSC 3.0, HD Radio, Microwave links, IP audio and video contribution]
+      trends:
+        - Voluntary transition to ATSC 3.0 television with improved alerting and datacasting
+        - Consolidation and shared services among station groups
+        - Streaming and digital distribution alongside over-the-air signals
+        - Modernisation of studio and transmitter links to IP
+        - Continued emphasis on emergency information and local news
+      resilience_considerations: Broadcast stations are relatively simple networks with single points of failure at the transmitter site, the studio and the link between them. Backup generators, fuel supplies, alternate studio locations and redundant links are core resilience practices. Cybersecurity matters because alerting equipment and station automation systems are connected to networks; FEMA and the FCC have urged broadcasters to keep EAS devices patched, change default credentials and keep them off the open Internet.
+      sections:
+        - "How broadcasting works :: A station converts audio or video into a signal that modulates a radio carrier, and a transmitter sends it from an antenna high on a tower. AM radio uses the medium-frequency band and can travel long distances at night; FM and television use VHF and UHF frequencies with more line-of-sight coverage. Digital television packs one or more channels and data into each 6 MHz channel."
+        - "The Emergency Alert System :: EAS is a national public warning system that requires broadcasters, cable operators, satellite providers and wireline video providers to provide the President the ability to address the public during a national emergency, and is also used by state and local authorities for weather and other alerts. Alerts originate through FEMA's Integrated Public Alert and Warning System (IPAWS) or are relayed station to station. FCC Part 11 rules govern participation and testing."
+        - "Broadcasting in disasters :: When power and cellular networks fail, a battery radio may be the only source of information. Many state broadcaster associations work with emergency managers on fuel access, credentials for engineers to reach transmitter sites, and shared facilities if a station is damaged."
+    sources: [cisa-communications-sector, dhs-communications-ssp, census-naics, fcc, fcc-eas, fema-ipaws, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "CLASSIFIED_AS industry:516", "RELATED_TO industry:515", "technology:broadcast-transmission-systems", "technology:emergency-alerting-systems", "facility:broadcast-transmitter-sites", "REGULATED_BY regulation:fcc-part-11-eas", "DEPENDS_ON_CATEGORY material:radio-spectrum"]
+    last_verified: 2026-12-14
+
+  - slug: undersea-cables
+    name: Undersea Cable Intelligence
+    category: Cross-cutting segment
+    summary: Submarine fiber-optic cables carry the great majority of intercontinental Internet and voice traffic across the ocean floor, linking the United States to the rest of the world.
+    details:
+      what_it_is: Systems of fiber-optic cables laid on or under the seabed, with powered repeaters that amplify the light signal at intervals, connecting cable landing stations on different shores. They are built and owned by consortia of carriers, by single carriers and, increasingly, by large content and cloud providers. In the United States, landing a submarine cable requires an FCC cable landing license, and applications are reviewed by executive branch agencies for national security concerns. Undersea cable businesses are classified within telecommunications NAICS codes rather than having a code of their own.
+      why_it_matters: Satellites carry only a small share of intercontinental traffic; cables carry the rest. Financial markets, cloud services, international voice and government communications all depend on them. Because a few cables serve some routes and islands, damage to one or two can significantly reduce capacity to a region until repairs are completed.
+      major_services:
+        - Intercontinental Internet and data transport
+        - International voice carriage
+        - Wholesale capacity and spectrum on cable fiber pairs
+        - Connectivity for islands, territories and coastal regions
+        - Private capacity for cloud and content networks
+      value_chain:
+        - "Inputs: optical fiber, repeaters and branching units, marine survey and cable ships, permits and landing licenses"
+        - "Wet plant: cable and repeaters on the seabed"
+        - "Cable landing stations that power the cable and connect it to terrestrial networks"
+        - "Backhaul from landing stations to data centers and carrier hotels inland"
+        - "Maintenance agreements and repair ships that respond to faults"
+      key_technologies: [Submarine cable systems, Optical transport and DWDM, Coherent optics, Spatial division multiplexing, Power feed equipment]
+      trends:
+        - Content and cloud providers funding and owning a growing share of new cables
+        - Higher fiber-pair counts and spatial division multiplexing to raise capacity
+        - Diversification of routes and landing points to reduce concentration risk
+        - Increased government attention to security, permitting and repair capacity
+        - Sensing research that uses cables to detect earthquakes and other phenomena
+      resilience_considerations: Most cable faults are caused accidentally by fishing gear and ship anchors, with natural hazards such as undersea landslides and earthquakes also responsible. Recent incidents in the Red Sea and the Baltic Sea drew attention to deliberate or negligent damage and to the limited number of repair ships. Resilience depends on route diversity, multiple landing points, rapid repair agreements, cable protection zones and international cooperation. The International Cable Protection Committee publishes recommendations on cable protection and coexistence with other seabed users.
+      sections:
+        - "How a submarine cable works :: A submarine cable has only a few pairs of very pure optical fibers at its core, surrounded by a copper conductor that powers repeaters, insulation and, near shore, steel armor. Repeaters amplify the light at regular intervals. At each end, a landing station supplies high-voltage direct current to the cable and converts the signal for terrestrial networks."
+        - "Repair and maintenance :: When a cable breaks, operators locate the fault from the shore, and a specialised cable ship travels to the site, grapples the cable from the seabed, splices in a new section and relays it. Repairs can take days to weeks depending on depth, weather, permits and ship availability, which is why spare capacity on alternative routes matters."
+        - "Policy and security :: The FCC licenses U.S. cable landings and reviews them with executive branch agencies for national security risks. Governments and international bodies increasingly discuss cable security, repair capacity and protection of seabed infrastructure. Applied Insight does not map individual cables or landing stations; for public cable route information users should consult operators' own published maps."
+    sources: [fcc, icpc, cisa-communications-sector, dhs-communications-ssp, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "technology:submarine-cable-systems", "facility:cable-landing-stations", "incident:red-sea-cable-cuts-2024", "incident:baltic-sea-cable-damage-2024", "org:icpc", "DEPENDS_ON_CATEGORY material:optical-fiber-glass", "threat:physical-attacks-and-cable-damage"]
+    last_verified: 2026-12-14
+
+  - slug: internet-core
+    name: Internet Core Intelligence
+    category: Cross-cutting segment
+    naics: ["518", "518210"]
+    summary: The Internet core is the set of backbone networks, exchange points, routing systems and name services that let tens of thousands of independent networks reach one another.
+    details:
+      what_it_is: The shared infrastructure that turns separate networks into one Internet. It includes backbone and transit providers, Internet exchange points where networks interconnect, the Border Gateway Protocol (BGP) that networks use to announce reachable addresses, the Domain Name System (DNS) that maps names to addresses, the Regional Internet Registries such as ARIN that allocate address space, and the data centers and carrier hotels where networks meet. Hosting and data processing businesses fall in NAICS 518 (518210 Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services), while transit carriers sit in NAICS 517.
+      why_it_matters: Almost every digital service - from banking to health records to government websites - depends on routing and DNS working correctly. Because the Internet was designed around trust between operators, a mistaken or malicious route announcement or a DNS outage can make services unreachable far beyond the network where the problem started.
+      major_services:
+        - IP transit and peering
+        - Internet exchange and interconnection services
+        - Authoritative and recursive DNS services
+        - Colocation and carrier-neutral interconnection
+        - Content delivery and cloud networking
+        - IP address allocation and registry services
+      value_chain:
+        - "Inputs: fiber transport, data center space and power, routers and switches, IP address space, skilled network engineers"
+        - "Interconnection points: Internet exchanges, carrier hotels and private interconnects"
+        - "Backbone and transit networks carrying traffic between regions"
+        - "Routing and naming systems: BGP, RPKI, DNS root and top-level domain services"
+        - "Content, cloud and access networks delivering services to end users"
+      key_technologies: [BGP interdomain routing, RPKI route origin validation, DNS infrastructure, DNSSEC, Internet exchange peering, Content delivery networks, MPLS and segment routing]
+      trends:
+        - Rapid adoption of RPKI route origin validation and filtering
+        - Growth of content and cloud provider networks that carry their own traffic
+        - Encrypted DNS and wider DNSSEC deployment
+        - IPv6 adoption alongside IPv4
+        - Policy attention to routing security, including FCC and NTIA inquiries
+      resilience_considerations: The Internet core is resilient to the loss of any single link because routing finds alternative paths, but it is vulnerable to configuration errors and to control-plane failures that spread automatically. The 2021 outage at a large social media company, caused by a configuration change that withdrew its routes, showed how a routing problem can also take down internal tools needed to fix it. Good practice includes route filtering, RPKI, the MANRS actions, diverse DNS providers, out-of-band management and careful change control.
+      sections:
+        - "A network of networks :: The Internet is made of autonomous systems - networks run by carriers, universities, companies and governments - each identified by a number. They exchange routes with BGP, either buying transit from larger networks or peering directly with networks of similar size. Internet exchange points let many networks peer at one location, keeping local traffic local and reducing cost."
+        - "Routing security :: BGP was designed without built-in checks on whether a network is authorised to announce a given address block. Resource Public Key Infrastructure (RPKI) lets address holders publish signed statements about who may originate their prefixes, and networks can drop announcements that do not match. NIST SP 800-189 and the MANRS initiative describe these and related practices."
+        - "DNS as critical infrastructure :: DNS translates human-readable names into IP addresses. A hierarchy of root, top-level domain and authoritative servers is backed by recursive resolvers run by carriers, enterprises and public providers. DNSSEC adds cryptographic signatures, and diverse, well-protected resolvers reduce the impact of attacks such as large distributed denial-of-service floods."
+        - "Interconnection hubs :: A limited number of carrier-neutral buildings in each metropolitan area host a large share of interconnections. They are efficient, but their concentration is something resilience planners consider when designing diverse paths."
+    sources: [ietf, nist-sp-800-189, nist-sp-800-81, manrs, census-naics, cisa-communications-sector, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "CLASSIFIED_AS industry:518210", "technology:bgp-interdomain-routing", "technology:dns-infrastructure", "facility:internet-exchange-points", "PROTECTED_BY control:rpki-route-origin-validation", "incident:facebook-bgp-outage-2021", "RELATED_TO sector:information-technology"]
+    last_verified: 2026-12-14
+
+  - slug: public-safety-communications
+    name: Public Safety Communications Intelligence
+    category: Cross-cutting segment
+    summary: Public safety communications connect the public to emergency help and connect first responders to each other - 911 systems, land mobile radio, FirstNet broadband and public alerting.
+    details:
+      what_it_is: The networks and services that support emergency response. They include 911 and Next Generation 911 (NG911) systems that route calls, texts and data to public safety answering points; land mobile radio systems operated by police, fire, EMS and other agencies; the FirstNet nationwide public safety broadband network; and public alerting through IPAWS, the Emergency Alert System and Wireless Emergency Alerts. Ownership is mixed - state and local governments run answering points and many radio systems, while carriers provide 911 networks and commercial services. This segment overlaps with the Emergency Services Sector.
+      why_it_matters: When someone calls 911, several networks - the caller's carrier, the 911 routing network and the answering point - must all work. First responders depend on radio and broadband to coordinate. Failures in this segment can cost lives, which is why 911 reliability, outage notification and interoperability are the subject of specific FCC rules and national programs.
+      major_services:
+        - 911 call delivery with caller location information
+        - Text-to-911 and, under NG911, multimedia data
+        - Land mobile radio voice for first responders
+        - Public safety broadband through FirstNet and other networks
+        - Public alerts through EAS, Wireless Emergency Alerts and IPAWS
+        - Priority services such as GETS, WPS and TSP for national security and emergency preparedness users
+      value_chain:
+        - "Originating service providers: wireline, wireless, cable and VoIP carriers"
+        - "911 routing networks and Emergency Services IP Networks (ESInets)"
+        - "Public safety answering points and dispatch systems"
+        - "Land mobile radio and broadband networks for responders"
+        - "Alert originators, IPAWS aggregation and distribution networks"
+      key_technologies: [NG911 and ESInets, Land mobile radio, FirstNet Band 14, Emergency alerting systems, IMS and VoIP, Location technologies]
+      trends:
+        - Transition from legacy analog 911 to IP-based NG911
+        - Expansion of public safety broadband and mission-critical push-to-talk
+        - Improved wireless location accuracy, including vertical location
+        - Interoperability between radio systems across jurisdictions
+        - Cybersecurity of 911 centers and NG911 networks, including ransomware preparedness
+      resilience_considerations: 911 systems depend on carrier networks and on answering points that need power, staffing and secure IT. FCC Part 9 rules set reliability requirements for covered 911 service providers and require notification of 911 outages to answering points. CISA's Emergency Communications Division and SAFECOM publish guidance on interoperability and NG911 cybersecurity, and many states run backup answering points and call-rerouting plans.
+      sections:
+        - "The path of a 911 call :: A caller's service provider recognises the 911 digits and routes the call, with the number and location information, to the correct answering point based on location. In legacy systems this uses dedicated trunks and selective routers; in NG911 the call travels over an ESInet using Internet Protocol and location-based routing. The call-taker sees the caller's number and location and dispatches responders."
+        - "Land mobile radio and FirstNet :: Land mobile radio provides reliable push-to-talk voice that works without commercial networks, using VHF, UHF, 700 MHz and 800 MHz channels and standards such as Project 25. FirstNet adds broadband data, video and mission-critical push-to-talk over a dedicated network, complementing rather than immediately replacing radio."
+        - "Public alerting :: IPAWS lets authorised federal, state, local, tribal and territorial alerting authorities send one message that is distributed through EAS to broadcasters and cable, through Wireless Emergency Alerts to phones, and to other channels. FCC rules in Parts 10 and 11 govern how communications providers deliver these alerts."
+    sources: [fcc-911, fcc-pshsb, national-911-program, firstnet-authority, fema-ipaws, cisa-ecd, nena, applied-insight-editorial]
+    related: ["BELONGS_TO sector:communications", "RELATED_TO sector:emergency-services", "technology:ng911-esinet", "technology:land-mobile-radio", "facility:public-safety-answering-points", "REGULATED_BY regulation:fcc-part-9-911", "band:firstnet-band-14", "org:firstnet-authority"]
+    last_verified: 2026-12-14

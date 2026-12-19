@@ -1,0 +1,402 @@
+table: safety_controls
+# Network Reliability Engineering topics (route /network-reliability). In the Communications sector
+# the "safety" table holds reliability engineering: the discipline of keeping voice, data, 911 and
+# alerting services available through equipment failure, human error, power loss and disasters.
+# Educational only: this content does not replace qualified network, power or reliability engineers,
+# and it does not describe the design or posture of any real network. Regulatory references are
+# plain-language summaries verified 2026-12-14; check current rules at the eCFR before relying on them.
+items:
+  # ---------------------------------------------------------------- Reliability foundations
+  - slug: network-reliability-engineering
+    name: Network reliability engineering
+    category: Reliability foundations
+    summary: The discipline of designing, operating and improving communications networks so that services such as calls, internet access and 911 keep working when parts of the network fail.
+    details:
+      what_it_is: A management and engineering approach that treats outages as preventable or containable events. It combines resilient design (redundancy, diversity, protected power), disciplined operations (change control, monitoring, alarm handling) and organizational learning (outage reporting, root cause analysis and continuous improvement).
+      why_it_matters: Communications networks underpin every other critical infrastructure sector, emergency services and the economy. Large outages usually arise from several weaknesses lining up, such as a software change, a hidden shared dependency and slow detection, so reliability has to be managed as a system rather than component by component.
+      key_elements:
+        - Clear service objectives for availability, restoration time and 911 performance
+        - Redundant and physically diverse design for critical paths and functions
+        - Protected power, environmental control and equipment that meets recognized physical-protection requirements
+        - Controlled changes, maintenance windows and tested rollback plans
+        - Monitoring, alarm management and a staffed network operations center
+        - Outage reporting, root cause analysis and tracked corrective actions
+      common_pitfalls:
+        - Measuring reliability only by equipment availability instead of what customers and 911 callers experience
+        - Assuming redundancy exists because it appears on a diagram, without verifying physical separation
+        - Treating reliability as a project rather than a continuous program with leadership ownership
+        - Letting lessons from past outages go unimplemented
+      related_requirements:
+        - FCC 47 CFR Part 4 outage reporting
+        - FCC 47 CFR Part 9 911 reliability certification (covered 911 service providers)
+        - CSRIC best practices
+        - TL 9000 telecommunications quality management system (voluntary)
+    sources: [fcc-csric-best-practices, fcc-part4-nors, csric, cisa-communications-sector]
+    related: ["GUIDED_BY regulation:csric-best-practices", "GUIDED_BY regulation:fcc-part-4-outage-reporting", "safety:redundancy-and-diversity", "safety:outage-reporting-and-analysis", "safety:continuous-improvement", "course:network-reliability-engineering", "sector:communications"]
+    last_verified: 2026-12-14
+
+  - slug: reliability-metrics
+    name: Reliability metrics
+    category: Reliability foundations
+    summary: The numbers engineers use to describe how dependable a service is, such as availability expressed in "nines", mean time between failures and mean time to restore.
+    details:
+      what_it_is: "Availability is the fraction of time a service works as intended, often written as a number of nines: 99.9 percent (three nines) allows roughly 8.8 hours of downtime a year, 99.99 percent about 53 minutes and 99.999 percent (five nines) about 5 minutes. Mean time between failures (MTBF) describes how often something fails; mean time to repair or restore (MTTR) describes how long recovery takes. Availability can be approximated as MTBF divided by (MTBF + MTTR), so cutting restoration time improves availability as much as preventing failures."
+      why_it_matters: Metrics turn reliability from opinion into something that can be designed for, compared and improved. They also reveal trade-offs, for example whether money is better spent on redundant equipment or on faster detection, spares and trained staff.
+      key_elements:
+        - Service-level measures from the customer's point of view (calls completed, sessions established, 911 calls delivered)
+        - Component measures such as MTBF and MTTR for equipment, links and power systems
+        - Outage counts weighted by duration and number of users affected (user-minutes)
+        - Separate tracking of planned and unplanned downtime
+        - Trend analysis over time and by cause category (hardware, software, procedural, external)
+      common_pitfalls:
+        - Multiplying component availabilities as if failures were independent when they share power, conduit or software
+        - Excluding maintenance-related outages from the numbers
+        - Averaging away rare but severe events that matter most to the public
+        - Reporting a single headline figure without the underlying cause data
+      related_requirements:
+        - FCC 47 CFR Part 4 outage reporting (duration and user-minute thresholds)
+        - TL 9000 telecommunications quality management system measurements (voluntary)
+        - CSRIC best practices
+    sources: [fcc-part4-nors, fcc-csric-best-practices, applied-insight-editorial]
+    related: ["safety:network-reliability-engineering", "safety:outage-reporting-and-analysis", "safety:redundancy-and-diversity", "course:network-science-and-resilience", "course:communications-data-analytics"]
+    last_verified: 2026-12-14
+
+  - slug: single-points-of-failure-analysis
+    name: Single points of failure analysis
+    category: Reliability foundations
+    summary: A structured search for any one component, path, site, person or supplier whose failure would take down a service on its own.
+    details:
+      what_it_is: A systematic review of a service end to end, from customer access through transport, core, signaling, databases, timing, power and management systems, asking what happens if each element fails. Methods include dependency mapping, failure modes and effects analysis (FMEA) and fault-tree analysis. The review covers hidden shared dependencies such as a common conduit, a shared power plant, a single database, one software release running everywhere or a single vendor support channel.
+      why_it_matters: Many major outages trace back to a dependency nobody realized was shared. A network may look fully redundant at the logical level while both paths run through the same building, duct or software process.
+      key_elements:
+        - Up-to-date inventories and service dependency maps
+        - Physical route and facility data, not only logical topology
+        - Review of shared software, configuration and control-plane functions
+        - Inclusion of people, processes and suppliers as possible single points
+        - Prioritized remediation with owners and due dates, or documented risk acceptance
+      common_pitfalls:
+        - Stopping the analysis at the equipment level and missing power, timing and management dependencies
+        - Overlooking common-mode failures such as the same defect in redundant units
+        - Not repeating the analysis after network changes, mergers or vendor swaps
+        - Treating accepted risks as resolved
+      related_requirements:
+        - FCC 47 CFR Part 9 911 reliability certification (circuit diversity for covered 911 service providers)
+        - CSRIC best practices
+    sources: [fcc-csric-best-practices, fcc-911, cisa-communications-sector]
+    related: ["safety:redundancy-and-diversity", "safety:geographic-route-diversity", "control:asset-inventory", "threat:misconfiguration", "incident:nashville-bombing-2020", "GUIDED_BY regulation:fcc-part-9-911"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Design for resilience
+  - slug: redundancy-and-diversity
+    name: Redundancy and diversity
+    category: Design for resilience
+    summary: Building spare capacity and alternative paths into a network so that one failure does not interrupt service, and making sure those alternatives do not fail for the same reason.
+    details:
+      what_it_is: "Redundancy means having more than the minimum needed: N+1 provides one spare beyond what the load requires, 2N duplicates the entire system, and geographic redundancy places duplicate functions at separate sites. Diversity means the redundant elements differ in ways that prevent a single cause from defeating both: physical diversity (separate routes, buildings and power), logical diversity (separate network paths, protocols or control planes) and, where practical, diversity of software or suppliers."
+      why_it_matters: Redundancy without diversity can give false confidence. Two fibres in the same cable, two routers running the same faulty release or two sites on the same flood plain can all fail together.
+      key_elements:
+        - Redundancy levels chosen by service criticality (for example 911 and core signaling first)
+        - Automatic failover with tested switchover times
+        - Physical separation of primary and backup paths, equipment and power
+        - Load sharing so that standby capacity can actually carry the traffic
+        - Periodic verification that diversity still exists after changes
+      common_pitfalls:
+        - Redundant systems that share a single power source, timing source or management network
+        - Standby capacity that is too small or has been consumed by growth
+        - Failover that has never been exercised under realistic load
+        - Simultaneous upgrades of both halves of a redundant pair
+      related_requirements:
+        - FCC 47 CFR Part 9 911 reliability certification (covered 911 service providers)
+        - CSRIC best practices
+        - Telcordia GR-63 NEBS (physical protection of equipment)
+    sources: [fcc-csric-best-practices, fcc-911, telcordia-gr-63]
+    related: ["safety:geographic-route-diversity", "safety:backup-power", "safety:single-points-of-failure-analysis", "technology:optical-transport-dwdm", "technology:mpls-and-segment-routing", "incident:centurylink-outage-2018"]
+    last_verified: 2026-12-14
+
+  - slug: geographic-route-diversity
+    name: Geographic and route diversity
+    category: Design for resilience
+    summary: Placing primary and backup fibre routes, facilities and functions far enough apart that a single cable cut, fire, flood or storm cannot disable both.
+    details:
+      what_it_is: Route diversity separates the physical paths that cables follow, including conduits, bridges, rights-of-way and building entrances. Geographic diversity places critical functions such as switching, databases, data centers and network operations centers in separate locations exposed to different hazards. For international traffic it extends to multiple undersea cable systems and landing points.
+      why_it_matters: Construction accidents, vehicle strikes on poles, wildfires, floods and deliberate damage are common outage causes. When two paths share a trench or a bridge crossing, one event breaks both.
+      key_elements:
+        - Route records that show where each fibre physically runs, kept current
+        - Separate building entrances and risers for diverse paths
+        - Hazard-aware siting that considers flood, wildfire, seismic and storm exposure
+        - Contracts with transport suppliers that specify and verify route separation
+        - Periodic audits, since routes converge over time through grooming and rerouting
+      common_pitfalls:
+        - Buying "diverse" circuits from different carriers that share the same underlying fibre or conduit
+        - Diverse routes that rejoin at a single bridge, river crossing or building
+        - Losing diversity after a repair reroutes traffic onto the surviving path permanently
+        - Keeping route records in a form nobody checks when changes are made
+      related_requirements:
+        - FCC 47 CFR Part 9 911 reliability certification (circuit diversity audits for covered 911 service providers)
+        - CSRIC best practices
+    sources: [fcc-csric-best-practices, fcc-911, cisa-communications-sector]
+    related: ["safety:redundancy-and-diversity", "threat:physical-attacks-and-cable-damage", "material:rights-of-way-and-pole-attachments", "segment:undersea-cables", "technology:submarine-cable-systems", "incident:red-sea-cable-cuts-2024", "facility:fiber-huts-and-regeneration-sites"]
+    last_verified: 2026-12-14
+
+  - slug: backup-power
+    name: Backup power
+    category: Design for resilience
+    summary: Batteries, generators and fuel arrangements that keep network equipment running when commercial electricity fails, sized for how long an outage could realistically last.
+    details:
+      what_it_is: Telecom facilities typically run equipment on DC power plants with battery strings that carry the load instantly when utility power drops, while standby generators start and take over for longer outages. Remote sites such as cell sites and cabinets may rely on batteries alone, portable generators or permanent generators. Backup power autonomy is how long a site can run without utility power, which depends on battery capacity, generator fuel storage and the ability to refuel.
+      why_it_matters: Power loss is one of the most common causes of communications outages during storms and wildfires. When batteries run out at thousands of remote sites, networks fail even if no equipment is damaged, and customer equipment that is not line-powered also needs its own backup to reach 911.
+      key_elements:
+        - Autonomy targets by site criticality, reviewed against local hazard history
+        - Battery monitoring, testing and replacement before end of life
+        - Regular generator testing under load and fuel quality management
+        - Fuel resupply agreements and plans for access when roads are closed
+        - Transfer switch maintenance and portable generator connection points
+        - Customer education about backup for voice service that is not powered by the line
+      common_pitfalls:
+        - Batteries that have aged and no longer deliver their rated runtime
+        - Generators that start in tests but fail under sustained load or with stale fuel
+        - Refuelling plans that assume roads, trucks and fuel suppliers will be available in a regional disaster
+        - Adding equipment that increases load without revisiting autonomy
+      related_requirements:
+        - FCC 47 CFR Part 9 911 reliability certification (central-office backup power for covered 911 service providers)
+        - FCC rules requiring certain providers of fixed voice service that is not line-powered to offer customers a backup power option (Part 9)
+        - NFPA 110 standard for emergency and standby power systems
+        - CSRIC best practices
+    sources: [fcc-911, fcc-csric-best-practices, ecfr]
+    related: ["material:electric-power", "material:backup-fuel-and-batteries", "threat:power-dependency-failures", "technology:power-and-environmental-systems", "sector:energy", "facility:cell-sites", "incident:hurricane-maria-2017"]
+    last_verified: 2026-12-14
+
+  - slug: capacity-and-congestion-management
+    name: Capacity and congestion management
+    category: Design for resilience
+    summary: Planning enough network capacity for normal growth and sudden surges, and controlling traffic gracefully when demand exceeds what the network can carry.
+    details:
+      what_it_is: Capacity planning forecasts traffic and adds links, radio capacity and processing before they run out. Congestion management covers what happens when demand spikes, for example after a disaster, during a major public event or when traffic fails over from a damaged part of the network. Techniques include overload controls in signaling and core systems, traffic prioritization, rate limiting and priority treatment for authorized emergency users.
+      why_it_matters: Emergencies create the highest demand exactly when parts of the network may be damaged. Without overload controls, a surge can cause cascading failures in which systems repeatedly restart under load.
+      key_elements:
+        - Utilization thresholds that trigger capacity additions with lead time
+        - Headroom to absorb failover traffic from a failed path or site
+        - Overload protection and graceful degradation in core and signaling functions
+        - Support for priority services such as GETS and WPS during congestion
+        - Monitoring of registration storms and reconnection surges after outages end
+      common_pitfalls:
+        - Planning only for average growth and not for failover or surge scenarios
+        - Overload controls that are configured but never tested
+        - Recovery procedures that bring all devices back at once and trigger a second overload
+        - Not coordinating capacity with interconnection and peering partners
+      related_requirements:
+        - CISA priority telecommunications services (GETS, WPS)
+        - CSRIC best practices
+        - 3GPP specifications for access barring and overload control (summarised only)
+    sources: [fcc-csric-best-practices, cisa-priority-services, 3gpp]
+    related: ["guidance:priority-telecommunications-services", "technology:mobile-packet-core", "threat:ddos-attacks", "control:ddos-mitigation", "incident:att-wireless-outage-2024", "safety:redundancy-and-diversity"]
+    last_verified: 2026-12-14
+
+  - slug: environmental-protection-of-equipment
+    name: Environmental protection of equipment
+    category: Design for resilience
+    summary: Keeping network equipment within safe operating conditions for temperature, humidity, fire, dust, flooding and earthquakes.
+    details:
+      what_it_is: Network facilities need cooling, humidity control, fire detection and suppression suited to electronics, seismic bracing of racks and protection from water. Equipment intended for carrier facilities is commonly tested against Network Equipment-Building System (NEBS) requirements, such as Telcordia GR-63 for physical protection and GR-1089 for electromagnetic compatibility and electrical safety. Outside-plant cabinets and huts need protection from heat, cold, moisture and pests.
+      why_it_matters: Cooling failures, water intrusion and fires can disable entire facilities. Hardened equipment and environmental monitoring buy time for staff to respond before damage occurs.
+      key_elements:
+        - Redundant cooling with alarms for high temperature and humidity
+        - Early warning fire detection and suppression suitable for occupied electronic spaces
+        - Seismic bracing where earthquake risk is significant
+        - Flood risk assessment and elevation of critical equipment and power
+        - Equipment selection that considers NEBS testing results
+        - Environmental sensors reporting to the network operations center
+      common_pitfalls:
+        - Adding high-density equipment beyond the cooling design
+        - Locating power or switching equipment in basements in flood-prone areas
+        - Ignoring alarms from remote huts and cabinets until equipment fails
+        - Assuming equipment meets carrier requirements without checking test documentation
+      related_requirements:
+        - Telcordia GR-63 NEBS physical protection requirements
+        - Telcordia GR-1089 electromagnetic compatibility and electrical safety requirements
+        - NFPA 76 fire protection of telecommunications facilities
+        - CSRIC best practices
+    sources: [telcordia-gr-63, fcc-csric-best-practices]
+    related: ["technology:power-and-environmental-systems", "facility:central-offices", "facility:data-centers", "threat:severe-weather-and-natural-hazards", "safety:alarm-and-event-management", "incident:nashville-bombing-2020"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Operations
+  - slug: change-management-and-maintenance-windows
+    name: Change management and maintenance windows
+    category: Operations
+    summary: A controlled process for planning, reviewing, testing, scheduling and reversing changes to network equipment, software and configuration so that updates do not cause outages.
+    details:
+      what_it_is: Every change, from a software upgrade to a single configuration line, is described, risk-assessed, peer-reviewed, tested where possible and scheduled. Higher-risk work is done during maintenance windows, usually overnight when traffic is lowest, with a documented rollback plan. Large changes are rolled out in stages, starting with a small part of the network and watching for problems before going further.
+      why_it_matters: Configuration and software changes are a leading cause of large network outages. A change applied everywhere at once can turn a single error into a nationwide failure.
+      key_elements:
+        - Written method of procedure with steps, verification checks and rollback
+        - Peer review and approval scaled to risk
+        - Testing in a lab or staging environment that resembles production
+        - Staged or canary rollouts with stop criteria
+        - Automated pre-checks and post-checks of service health
+        - Coordination with 911 authorities and other affected parties for work on critical services
+      common_pitfalls:
+        - Emergency changes that skip review and become routine
+        - Rollback plans that were never tested
+        - Lab environments too different from production to catch real problems
+        - Pushing the same change to redundant systems at the same time
+      related_requirements:
+        - CSRIC best practices
+        - FCC 47 CFR Part 4 outage reporting (outages caused by maintenance are still reportable when thresholds are met)
+    sources: [fcc-csric-best-practices, fcc-part4-nors]
+    related: ["control:configuration-management", "control:secure-configuration-management", "threat:misconfiguration", "incident:att-wireless-outage-2024", "incident:rogers-outage-2022", "incident:facebook-bgp-outage-2021", "safety:human-factors-in-operations"]
+    last_verified: 2026-12-14
+
+  - slug: alarm-and-event-management
+    name: Alarm and event management
+    category: Operations
+    summary: Turning the flood of alarms and events from network equipment into a manageable set of prioritized, actionable signals for operations staff.
+    details:
+      what_it_is: Network elements, power systems and environmental sensors generate alarms, logs and performance data. Network operations centers use fault management and correlation tools to suppress duplicates, group related symptoms, identify likely root causes and route issues to the right team, with priorities linked to customer and 911 impact.
+      why_it_matters: During a major failure, operators can be overwhelmed by thousands of alarms. Poor alarm management delays detection and diagnosis, extending outages, while well-tuned alarms let small teams respond quickly.
+      key_elements:
+        - Alarm severity definitions tied to service impact
+        - Correlation and suppression to reduce noise
+        - Monitoring of the monitoring system itself, including out-of-band visibility
+        - Escalation procedures and on-call coverage for every alarm class
+        - Regular review of nuisance, standing and missing alarms
+      common_pitfalls:
+        - Standing alarms that staff learn to ignore
+        - Monitoring that depends on the same network it is supposed to watch
+        - Silent failures where no alarm is generated at all
+        - Alarm thresholds left at vendor defaults
+      related_requirements:
+        - FCC 47 CFR Part 9 911 reliability certification (diverse network monitoring for covered 911 service providers)
+        - CSRIC best practices
+    sources: [fcc-csric-best-practices, fcc-911]
+    related: ["technology:network-operations-tooling", "facility:network-operations-centers", "control:out-of-band-management", "control:centralized-security-logging", "safety:human-factors-in-operations", "incident:centurylink-outage-2018"]
+    last_verified: 2026-12-14
+
+  - slug: human-factors-in-operations
+    name: Human factors in operations
+    category: Operations
+    summary: Designing procedures, tools, workloads and training around how people actually work, so that inevitable human errors are less likely and less harmful.
+    details:
+      what_it_is: Human factors engineering looks at fatigue, workload, interface design, procedure clarity, communication at shift handover, training and team culture. In network operations it covers technicians in the field, engineers making changes and operations center staff responding to incidents.
+      why_it_matters: Procedural errors are a recurring cause of outages. Blaming individuals does not prevent recurrence; changing tools, procedures and conditions does.
+      key_elements:
+        - Clear, tested procedures written for the people who use them
+        - Automation and guard rails for repetitive or high-risk tasks
+        - Fatigue management for overnight maintenance and long incidents
+        - Structured shift handovers and incident communication
+        - Training, simulation and drills for rare but critical tasks
+        - A just culture that encourages reporting of errors and near misses
+      common_pitfalls:
+        - Attributing outages to "human error" and stopping the investigation there
+        - Interfaces that make destructive commands as easy as routine ones
+        - Relying on memory for infrequent procedures
+        - Staffing levels that leave no slack during incidents
+      related_requirements:
+        - CSRIC best practices
+    sources: [fcc-csric-best-practices, applied-insight-editorial]
+    related: ["safety:change-management-and-maintenance-windows", "safety:root-cause-analysis", "material:skilled-workforce", "control:security-training", "guidance:workforce-resilience"]
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Learning from failure
+  - slug: outage-reporting-and-analysis
+    name: Outage reporting and analysis
+    category: Learning from failure
+    summary: Reporting significant outages to regulators and analyzing outage data across the industry to find patterns and prevent repeats.
+    details:
+      what_it_is: "Under 47 CFR Part 4, covered providers (including wireline, wireless, cable, satellite, interconnected VoIP and others) must file reports through the FCC's Network Outage Reporting System when an outage meets defined thresholds. For wireline service the widely cited general threshold is an outage of at least 30 minutes that potentially affects at least 900,000 user-minutes; other thresholds apply to outages affecting 911 special facilities, certain government and aviation facilities and other services. Reports follow a notification, initial report and final report sequence, and individual reports are presumed confidential. The FCC also analyzes aggregate data and issues public reports and lessons learned after major events."
+      why_it_matters: Reporting gives regulators visibility of how reliable networks are, helps identify industry-wide weaknesses and requires providers to analyze causes. Prompt notification of outages affecting 911 lets public safety agencies warn the public and arrange alternatives.
+      key_elements:
+        - Internal processes to recognize reportable outages quickly
+        - Timely notification to affected 911 authorities as required
+        - Accurate root cause and restoration information in final reports
+        - Internal outage databases that also capture events below reporting thresholds
+        - Trend analysis that feeds design and operations improvements
+      common_pitfalls:
+        - Underestimating affected users and missing reporting thresholds
+        - Late notification to 911 call centers during outages that affect them
+        - Final reports that name a symptom rather than the underlying cause
+        - Analyzing only reportable outages and missing smaller recurring problems
+      related_requirements:
+        - FCC 47 CFR Part 4 outage reporting
+        - FCC 911 outage notification requirements for PSAPs (Part 4 and Part 9)
+        - CSRIC best practices
+    sources: [fcc-part4-nors, ecfr, fcc-pshsb]
+    related: ["REGULATED_BY regulation:fcc-part-4-outage-reporting", "REPORTED_BY org:fcc", "facility:public-safety-answering-points", "safety:root-cause-analysis", "incident:att-wireless-outage-2024", "DOCUMENTED_IN source:fcc-part4-nors"]
+    last_verified: 2026-12-14
+
+  - slug: root-cause-analysis
+    name: Root cause analysis
+    category: Learning from failure
+    summary: A disciplined investigation into why an outage happened, looking beyond the immediate trigger to the design, process and organizational conditions that allowed it.
+    details:
+      what_it_is: After a significant outage or near miss, a team reconstructs the timeline, gathers logs and interviews, and uses methods such as the "five whys", fishbone diagrams, fault trees or causal factor charts. The goal is to identify direct causes, contributing factors and underlying root causes, and to produce corrective actions that change conditions rather than only fixing the broken part.
+      why_it_matters: Without a real root cause analysis, the same failure modes recur. Public post-incident reviews of large outages often show that technical triggers were made worse by missing safeguards, slow detection or unclear decision-making.
+      key_elements:
+        - A blameless, fact-based review held soon after restoration
+        - Preserved logs, configuration history and alarm records
+        - Analysis of detection, escalation and restoration as well as the initial failure
+        - Corrective actions with owners, due dates and verification of effectiveness
+        - Sharing of lessons across teams and, where appropriate, with industry
+      common_pitfalls:
+        - Stopping at "human error" or "vendor defect"
+        - Corrective actions that are vague or never verified
+        - Reviews that ignore near misses
+        - Not checking whether the same weakness exists elsewhere in the network
+      related_requirements:
+        - FCC 47 CFR Part 4 final outage reports (root cause information)
+        - CSRIC best practices
+    sources: [fcc-part4-nors, fcc-csric-best-practices]
+    related: ["safety:outage-reporting-and-analysis", "safety:continuous-improvement", "safety:human-factors-in-operations", "incident:rogers-outage-2022", "incident:optus-outage-2023", "incident:centurylink-outage-2018"]
+    last_verified: 2026-12-14
+
+  - slug: continuous-improvement
+    name: Continuous improvement
+    category: Learning from failure
+    summary: Using outage data, exercises, audits and industry lessons to steadily raise network reliability over time rather than reacting only after major failures.
+    details:
+      what_it_is: A plan-do-check-act cycle applied to reliability. Organizations set objectives, track metrics and corrective actions, review performance with leadership, compare practices against industry guidance such as CSRIC best practices, and invest in the weaknesses that matter most.
+      why_it_matters: Networks, traffic and threats change constantly. Reliability that is not actively maintained erodes as routes converge, equipment ages, staff turn over and new software is introduced.
+      key_elements:
+        - Leadership review of reliability metrics and open corrective actions
+        - Periodic self-assessment against CSRIC best practices
+        - Lessons learned from other providers' public outage reviews and FCC reports
+        - Exercises and audits that test assumptions
+        - Investment prioritization based on risk to customers and 911
+      common_pitfalls:
+        - Improvement programs that lose momentum once a crisis passes
+        - Tracking activity (number of actions closed) rather than outcomes
+        - Not sharing lessons between engineering, operations and suppliers
+      related_requirements:
+        - CSRIC best practices
+        - ISO 22301 business continuity management systems (voluntary)
+        - TL 9000 telecommunications quality management system (voluntary)
+    sources: [fcc-csric-best-practices, iso-22301, csric]
+    related: ["safety:root-cause-analysis", "safety:reliability-metrics", "GUIDED_BY regulation:csric-best-practices", "GUIDED_BY regulation:iso-22301", "control:cyber-risk-management", "org:csric"]
+    last_verified: 2026-12-14
+
+  - slug: disaster-recovery-engineering
+    name: Disaster recovery engineering
+    category: Learning from failure
+    summary: Engineering the ability to restore network services after the loss of a facility, region or major system, using pre-planned capacity, deployable equipment and rehearsed procedures.
+    details:
+      what_it_is: Disaster recovery engineering prepares for events that redundancy cannot absorb, such as destruction of a central office, a regional hurricane or a nationwide software failure. It includes geographically separate backup sites, restorable configurations, spare equipment, deployable assets such as portable cell sites and generators, and documented restoration priorities, including 911 and circuits with Telecommunications Service Priority.
+      why_it_matters: Recovery time after a catastrophic event depends largely on preparation done beforehand. Public reviews of hurricane and bombing-related outages highlight the value of pre-staged equipment, fuel and restoration plans.
+      key_elements:
+        - Recovery time and recovery point objectives for critical services
+        - Backups of configurations and software images stored off-network
+        - Pre-positioned spares and deployable equipment
+        - Restoration priority lists aligned with TSP and 911 obligations
+        - Regular recovery exercises, including loss-of-site scenarios
+      common_pitfalls:
+        - Recovery plans that assume the network management system is still reachable
+        - Backups stored only in the facility they protect
+        - Deployable assets that are not maintained or whose staff are not trained
+        - Plans that do not account for staff safety and access during regional disasters
+      related_requirements:
+        - CISA Telecommunications Service Priority program
+        - FCC Mandatory Disaster Response Initiative (facilities-based mobile wireless providers)
+        - ISO 22301 business continuity management systems (voluntary)
+        - CSRIC best practices
+    sources: [cisa-priority-services, fcc-csric-best-practices, iso-22301, fcc-dirs]
+    related: ["guidance:deployable-communications-assets", "guidance:recovery-objectives", "control:restoration-testing", "control:offline-backups", "GUIDED_BY regulation:mandatory-disaster-response-initiative", "incident:hurricane-maria-2017", "incident:nashville-bombing-2020"]
+    last_verified: 2026-12-14

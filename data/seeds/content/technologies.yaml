@@ -1,0 +1,1547 @@
+table: technologies
+items:
+  - slug: fiber-to-the-premises
+    name: Fiber to the premises (FTTP)
+    category: Access networks
+    summary: Fiber to the premises runs optical fibre all the way to a home or business instead of stopping at a cabinet and finishing on copper or coax. It offers very high, symmetrical speeds and is the long-term target technology for most broadband programmes.
+    details:
+      layer: access
+      what_it_does: Carries data as pulses of light over glass fibre from a provider's central office or hub to an optical network terminal at the customer location. Most deployments use passive optical networks (PON), where unpowered splitters share one fibre from the provider among many customers.
+      why_it_matters: Fibre supports far more capacity than copper or coax, has low latency, is not affected by electrical interference and can be upgraded by changing the electronics at each end rather than the cable in the ground.
+      role_in_networks: Forms the last-mile connection for fibre broadband and increasingly also serves as the transport for cell sites, enterprises and Wi-Fi access points. Federal broadband programmes such as BEAD prioritise fibre for end-to-end deployments.
+      related_systems:
+        - Optical line terminals (OLT) in central offices or hubs
+        - Optical network terminals (ONT) at customer premises
+        - Passive splitters and fibre distribution cabinets
+        - Gigabit PON (GPON) and XGS-PON standards from ITU-T
+      reliability_considerations: Fibre itself is durable, but buried and aerial cables are vulnerable to construction dig-ins, storms, fires and vehicle strikes. Customer equipment needs local power, so voice and broadband stop during power outages unless the customer has battery backup; FCC rules require providers to offer backup power options for fixed voice.
+      defensive_practices:
+        - Keep accurate records of fibre routes and participate in one-call (811) damage-prevention programmes
+        - Build geographically diverse paths for critical customers and aggregation points
+        - Harden and segment management access to OLTs and ONTs and keep firmware current
+        - Protect remote cabinets and huts against tampering and theft
+      standards_and_resources:
+        - ITU-T G.984 (GPON) and G.9807 (XGS-PON) series
+        - NTIA BEAD programme guidance
+        - FCC Broadband Data Collection
+    sources: [itu-t, ntia-bead, fcc-bdc]
+    related:
+      - "USED_IN segment:wireline"
+      - material:optical-fiber-glass
+      - "GUIDED_BY regulation:bead-program"
+      - facility:central-offices
+      - threat:physical-attacks-and-cable-damage
+      - safety:geographic-route-diversity
+      - course:wireline-and-fiber-networks
+    last_verified: 2026-12-14
+
+  - slug: dsl-copper-access
+    name: DSL and copper access networks
+    category: Access networks
+    summary: Digital subscriber line (DSL) technologies send broadband over the same copper telephone pairs that carry traditional landline phone service. Copper networks are being retired in many areas as providers move to fibre and wireless.
+    details:
+      layer: access
+      what_it_does: Uses higher frequencies on twisted-pair copper to carry data alongside or instead of voice. Speeds fall quickly with distance, so providers often push fibre closer to customers and use copper only for the last stretch (fibre to the node or curb).
+      why_it_matters: Copper reaches nearly every older home and business, so DSL brought early broadband to many communities and still serves some rural areas. Copper also carries legacy services such as alarm circuits, elevator lines and fax that need migration planning.
+      role_in_networks: Provides last-mile access from central offices and remote terminals. The copper network historically supported line-powered telephone service that worked during power outages.
+      related_systems:
+        - DSL access multiplexers (DSLAMs) in central offices and remote cabinets
+        - Public switched telephone network (PSTN) voice switching
+        - Copper retirement and technology transition processes
+      reliability_considerations: Ageing copper is susceptible to moisture, corrosion and theft. Copper retirement must be managed so that customers and critical services, such as alarm and 911 lines, are migrated without loss of service; FCC rules govern notice for network changes and service discontinuance.
+      defensive_practices:
+        - Inventory legacy services that depend on copper before retirement
+        - Protect cable vaults and cabinets against theft and vandalism
+        - Coordinate migration of critical lines with customers and public safety
+        - Secure and update DSLAM and modem management interfaces
+      standards_and_resources:
+        - ITU-T G.992 (ADSL) and G.993 (VDSL) series
+        - FCC technology transitions resources
+        - FCC Broadband Data Collection
+    sources: [itu-t, fcc, fcc-bdc]
+    related:
+      - "USED_IN segment:wireline"
+      - material:copper
+      - guidance:copper-and-equipment-theft
+      - facility:central-offices
+      - "REGULATED_BY regulation:communications-act-1934"
+      - technology:fiber-to-the-premises
+    last_verified: 2026-12-14
+
+  - slug: hybrid-fiber-coax
+    name: Hybrid fiber-coax (HFC)
+    category: Access networks
+    summary: Hybrid fiber-coax networks, built by cable operators, use fibre to reach neighbourhood nodes and coaxial cable for the final connection to homes. DOCSIS technology turns these networks into high-speed broadband systems.
+    details:
+      layer: access
+      what_it_does: Carries video and data from a cable headend over fibre to optical nodes, which convert signals for distribution over coaxial cable, amplifiers and taps to customer modems. DOCSIS standards define how cable modems share capacity.
+      why_it_matters: HFC networks pass a very large share of U.S. homes and deliver multi-gigabit downstream speeds with DOCSIS 3.1 and DOCSIS 4.0 upgrades, without rebuilding the entire plant.
+      role_in_networks: Provides residential and business broadband, video and voice, and backhaul for small cells and Wi-Fi. Distributed access architectures move some headend functions into the field.
+      related_systems:
+        - Cable modem termination systems (CMTS) and virtual CMTS
+        - Optical nodes, amplifiers and taps
+        - Cable headends and hubs
+        - DOCSIS 3.1 and 4.0 specifications
+      reliability_considerations: Amplifiers and nodes in the field require power, typically from utility power with battery or generator backup. Storms, power outages and physical damage to aerial plant are leading causes of outages.
+      defensive_practices:
+        - Provision backup power at nodes and hubs and monitor battery health
+        - Use DOCSIS security features and secure modem provisioning
+        - Segment and protect management networks for CMTS and field devices
+        - Monitor plant health proactively to detect faults and tampering
+      standards_and_resources:
+        - CableLabs DOCSIS specifications
+        - FCC Broadband Data Collection
+        - CISA Communications Sector resources
+    sources: [cablelabs, fcc-bdc, cisa-communications-sector]
+    related:
+      - "USED_IN segment:cable"
+      - facility:cable-headends-and-hubs
+      - org:cablelabs
+      - material:electric-power
+      - "PROTECTED_BY control:management-plane-hardening"
+      - safety:backup-power
+    last_verified: 2026-12-14
+
+  - slug: lte-radio-access
+    name: LTE radio access network
+    category: Access networks
+    summary: LTE (Long Term Evolution) is the 4G mobile radio technology standardised by 3GPP. It remains the foundation of nationwide mobile coverage, voice over LTE, and the FirstNet public safety network.
+    details:
+      layer: access
+      what_it_does: Connects phones and devices to base stations (eNodeBs) at cell sites using OFDMA radio technology, then carries traffic to the mobile packet core. It supports data, voice over LTE (VoLTE) and IoT variants such as LTE-M and NB-IoT.
+      why_it_matters: LTE provides the coverage layer that most mobile users and many IoT devices depend on, and it anchors some 5G deployments (non-standalone 5G).
+      role_in_networks: Operates across low- and mid-band spectrum to provide wide-area coverage. It is the radio technology of FirstNet's Band 14 and supports mission-critical push-to-talk.
+      related_systems:
+        - eNodeB base stations at cell sites
+        - Evolved Packet Core (EPC)
+        - IMS for voice over LTE
+        - Backhaul over fibre or microwave
+      reliability_considerations: Cell sites depend on commercial power, backup batteries or generators, and backhaul. Widespread power outages and backhaul cuts are leading causes of wireless outages reported to the FCC during disasters.
+      defensive_practices:
+        - Provide backup power at cell sites proportionate to their criticality
+        - Build diverse backhaul paths for critical sites
+        - Protect base station management interfaces and apply security updates
+        - Monitor for rogue base station and interference indicators using provider tools
+      standards_and_resources:
+        - 3GPP LTE specifications (Release 8 onward)
+        - CSRIC best practices for wireless network reliability
+        - FCC Disaster Information Reporting System
+    sources: [3gpp, fcc-csric-best-practices, fcc-dirs]
+    related:
+      - "USED_IN segment:wireless"
+      - facility:cell-sites
+      - band:700-mhz-band
+      - technology:mobile-packet-core
+      - safety:backup-power
+      - "GUIDED_BY regulation:mandatory-disaster-response-initiative"
+      - course:wireless-and-5g-networks
+    last_verified: 2026-12-14
+
+  - slug: 5g-new-radio
+    name: 5G New Radio (5G NR)
+    category: Access networks
+    summary: 5G New Radio is the fifth-generation mobile radio standard from 3GPP. It works across low, mid and millimetre-wave bands and is designed for higher capacity, lower latency and support for many connected devices.
+    details:
+      layer: access
+      what_it_does: Connects devices to 5G base stations (gNodeBs) with flexible channel sizes, massive MIMO beamforming and new numerologies. It can run alongside LTE (non-standalone) or with a 5G core (standalone).
+      why_it_matters: 5G adds capacity for mobile broadband, enables fixed wireless home internet and supports features such as network slicing and low-latency services used by enterprises and critical infrastructure.
+      role_in_networks: Provides the capacity layer for mobile networks and fixed wireless access, supported by mid-band spectrum such as C-band and 2.5 GHz.
+      related_systems:
+        - gNodeB base stations, including split central/distributed units
+        - 5G core network (service-based architecture)
+        - Open RAN interfaces in some deployments
+        - Fibre and microwave backhaul and fronthaul
+      reliability_considerations: Dense networks and virtualised functions add many software components, so configuration and software update processes become critical to reliability. Tight timing requirements for TDD spectrum make synchronisation essential.
+      defensive_practices:
+        - Follow CISA and NSA 5G security guidance for virtualised and cloud infrastructure
+        - Use 5G security features such as subscriber identifier concealment
+        - Apply supply chain risk management to radio and core vendors
+        - Monitor timing sources and maintain holdover capability
+      standards_and_resources:
+        - 3GPP 5G specifications (Release 15 onward) and TS 33.501 security architecture
+        - CISA 5G security resources
+        - NIST SP 1800-33 5G Cybersecurity
+    sources: [3gpp, cisa-5g-security, nist-sp-1800-33]
+    related:
+      - "USED_IN segment:wireless"
+      - band:c-band-3-7-ghz
+      - band:mmwave-24-47-ghz
+      - technology:open-ran
+      - technology:network-slicing
+      - "PROTECTED_BY control:supply-chain-risk-management"
+      - course:wireless-and-5g-networks
+    last_verified: 2026-12-14
+
+  - slug: wifi-wireless-lan
+    name: Wi-Fi and wireless LANs
+    category: Access networks
+    summary: Wi-Fi is the family of IEEE 802.11 wireless LAN technologies that connect devices to a local network using unlicensed spectrum. Most broadband traffic in homes and offices travels its final metres over Wi-Fi.
+    details:
+      layer: access
+      what_it_does: Links laptops, phones and IoT devices to an access point, which connects to a wired network or broadband service. Recent generations (Wi-Fi 6, 6E and 7) add efficiency and use the 6 GHz band.
+      why_it_matters: Wi-Fi extends broadband to devices cheaply and offloads traffic from mobile networks. Many building systems and enterprise operations depend on it.
+      role_in_networks: Acts as the customer-side access layer for fibre, cable, DSL and fixed wireless broadband, and as enterprise and public hotspot access.
+      related_systems:
+        - Access points, controllers and cloud management platforms
+        - 2.4 GHz, 5 GHz and 6 GHz unlicensed bands
+        - Authentication systems (WPA3, 802.1X)
+      reliability_considerations: Unlicensed spectrum offers no interference protection, so performance varies. Access points need local power; they stop working in outages unless backed up.
+      defensive_practices:
+        - Use WPA3 or enterprise authentication and retire legacy security modes
+        - Change default credentials and keep access point firmware current
+        - Segment guest, IoT and corporate traffic
+        - Look for products with security labelling such as the FCC Cyber Trust Mark where applicable
+      standards_and_resources:
+        - IEEE 802.11 standards
+        - Wi-Fi Alliance certification programmes (WPA3)
+        - CISA guidance on home and small business network security
+    sources: [ieee-802, cisa-cpg, fcc]
+    related:
+      - band:wifi-2-4-ghz
+      - band:six-ghz-unlicensed
+      - technology:wifi-7
+      - "PROTECTED_BY control:secure-configuration-management"
+      - "GUIDED_BY regulation:fcc-cyber-trust-mark"
+      - threat:edge-device-exploitation
+    last_verified: 2026-12-14
+
+  - slug: fixed-wireless-access
+    name: Fixed wireless access (FWA)
+    category: Access networks
+    summary: Fixed wireless access delivers home or business broadband over radio links to a fixed receiver instead of a cable. It ranges from rural wireless ISPs using unlicensed and CBRS spectrum to 5G home internet from mobile carriers.
+    details:
+      layer: access
+      what_it_does: A base station on a tower or rooftop connects to an outdoor or indoor receiver at the customer site, which provides Wi-Fi or Ethernet inside the building.
+      why_it_matters: FWA can be deployed faster and more cheaply than wired networks in many places, helping close coverage gaps in rural and hard-to-reach areas and adding competition.
+      role_in_networks: Provides last-mile broadband using licensed (5G mid-band and mmWave), lightly licensed (CBRS) and unlicensed spectrum, backhauled by fibre or microwave.
+      related_systems:
+        - 5G NR and LTE base stations
+        - Point-to-multipoint radio systems used by wireless ISPs
+        - Customer premises equipment
+        - Microwave and fibre backhaul
+      reliability_considerations: Performance depends on line of sight, foliage, weather and sector load. Towers and customer equipment need power during outages.
+      defensive_practices:
+        - Secure and update customer premises equipment remotely
+        - Plan sector capacity to avoid congestion
+        - Provide backup power at towers serving critical users
+        - Coordinate spectrum use to manage interference
+      standards_and_resources:
+        - 3GPP 5G and LTE specifications
+        - FCC Broadband Data Collection
+        - NTIA BEAD programme guidance
+    sources: [3gpp, fcc-bdc, ntia-bead]
+    related:
+      - "USED_IN segment:wireless"
+      - band:cbrs-3-5-ghz
+      - band:brs-ebs-2-5-ghz
+      - technology:5g-new-radio
+      - "GUIDED_BY regulation:bead-program"
+      - course:broadband-and-the-digital-divide
+    last_verified: 2026-12-14
+
+  - slug: geostationary-satellite-systems
+    name: Geostationary satellite systems
+    category: Access networks
+    summary: Geostationary (GEO) satellites orbit about 35,786 km above the equator, matching the Earth's rotation so they appear fixed in the sky. A few satellites can cover large regions, supporting television, broadband, maritime and government services.
+    details:
+      layer: access
+      what_it_does: Relays signals between ground terminals and gateway earth stations using C-, Ku- and Ka-band spectrum. High-throughput satellites use many spot beams to reuse frequencies.
+      why_it_matters: GEO satellites deliver services anywhere within their footprint, including remote, maritime and disaster areas where terrestrial networks are absent or damaged.
+      role_in_networks: Provides direct-to-home television, programme distribution to headends, enterprise VSAT, aeronautical and maritime broadband, and backup connectivity.
+      related_systems:
+        - Satellite earth stations and gateways
+        - Network operations and satellite control centres
+        - User terminals (VSAT and consumer dishes)
+        - Terrestrial fibre linking gateways to the Internet
+      reliability_considerations: Round-trip latency of roughly half a second limits interactive applications. Rain fade affects higher bands. Ground segments, including gateways and management systems, are critical dependencies.
+      defensive_practices:
+        - Secure ground segment management networks and remote access
+        - Maintain gateway and terminal firmware recovery plans
+        - Encrypt traffic end to end where possible
+        - Follow CISA guidance for satellite communications security
+      standards_and_resources:
+        - ITU Radio Regulations (space services)
+        - CISA satellite communications security guidance
+        - FCC satellite licensing resources
+    sources: [itu-rr, cisa-communications-sector, fcc]
+    related:
+      - "USED_IN segment:satellite"
+      - band:satellite-c-band
+      - band:satellite-ka-band
+      - facility:satellite-earth-stations
+      - incident:viasat-ka-sat-2022
+      - material:orbital-slots-and-launch
+      - course:satellite-communications
+    last_verified: 2026-12-14
+
+  - slug: leo-satellite-constellations
+    name: Low Earth orbit (LEO) satellite constellations
+    category: Access networks
+    summary: LEO constellations use hundreds to thousands of satellites orbiting a few hundred to about 2,000 km up to provide broadband with much lower latency than geostationary systems. They have rapidly expanded broadband options in rural and remote areas.
+    details:
+      layer: access
+      what_it_does: User terminals with electronically steered antennas track fast-moving satellites, which relay traffic to ground gateways or across inter-satellite laser links.
+      why_it_matters: Lower altitude reduces latency to levels suitable for video calls and most applications, enabling satellite broadband to compete with terrestrial service in hard-to-reach areas and to serve as rapid disaster backup.
+      role_in_networks: Provides residential, enterprise, maritime, aviation and government broadband and backhaul for remote cell sites.
+      related_systems:
+        - Ground gateways and points of presence
+        - Inter-satellite optical links
+        - Phased-array user terminals
+        - Satellite operations and network control systems
+      reliability_considerations: Capacity is shared within each cell, and terminals need power and a clear sky view. Space weather, orbital debris and launch cadence affect constellation health. Many satellites operated by one company create concentration risk.
+      defensive_practices:
+        - Inventory satellite terminals as network edge devices and keep them updated
+        - Plan for diversity across satellite and terrestrial providers for critical sites
+        - Secure terminal management accounts with multifactor authentication
+        - Include satellite services in continuity exercises
+      standards_and_resources:
+        - ITU Radio Regulations (non-geostationary systems)
+        - FCC satellite licensing resources
+        - CISA satellite communications security guidance
+    sources: [itu-rr, fcc, cisa-communications-sector]
+    related:
+      - "USED_IN segment:satellite"
+      - band:satellite-ku-band
+      - technology:direct-to-device-satellite
+      - org:spacex-starlink
+      - material:orbital-slots-and-launch
+      - guidance:deployable-communications-assets
+      - course:satellite-communications
+    last_verified: 2026-12-14
+
+  - slug: land-mobile-radio
+    name: Land mobile radio (LMR)
+    category: Access networks
+    summary: Land mobile radio systems provide push-to-talk voice for police, fire, EMS, utilities and transit. They are built for mission-critical reliability, including the ability for radios to talk directly to each other without any network.
+    details:
+      layer: access
+      what_it_does: Handheld and vehicle radios communicate through repeaters and trunked radio sites, or directly radio-to-radio, on VHF, UHF, 700 MHz and 800 MHz channels. Project 25 (P25) is the main U.S. public safety digital standard.
+      why_it_matters: First responders need voice that works instantly, in buildings and during disasters when commercial networks may be congested or down.
+      role_in_networks: Operates as a dedicated public safety and enterprise network, increasingly interconnected with broadband (FirstNet) through LMR-LTE interworking.
+      related_systems:
+        - Trunked radio sites and repeaters
+        - Dispatch consoles at public safety answering points
+        - Interoperability gateways
+        - IP backhaul and P25 inter-subsystem interfaces
+      reliability_considerations: Systems use redundant sites, backup power and site trunking fallback modes. IP-connected cores and consoles add cybersecurity dependencies to traditionally isolated systems.
+      defensive_practices:
+        - Use encryption with sound key management for sensitive traffic
+        - Segment radio system networks and secure console and system management access
+        - Exercise interoperability plans regularly
+        - Harden tower sites, power and backhaul
+      standards_and_resources:
+        - TIA-102 Project 25 standards
+        - CISA SAFECOM and National Emergency Communications Plan
+        - FCC Part 90 rules
+    sources: [cisa-necp, cisa-ecd, fcc-pshsb]
+    related:
+      - band:land-mobile-vhf-uhf
+      - "USED_IN segment:public-safety-communications"
+      - sector:emergency-services
+      - guidance:emergency-communications-interoperability
+      - facility:public-safety-answering-points
+      - "PROTECTED_BY control:encryption-in-transit"
+      - course:emergency-communications-and-911
+    last_verified: 2026-12-14
+
+  - slug: broadcast-transmission-systems
+    name: Broadcast transmission systems
+    category: Access networks
+    summary: Broadcast transmission systems send radio and television programming from studios to transmitters and over the air to receivers. Because one signal reaches everyone in range, broadcasting is a resilient channel for public warning.
+    details:
+      layer: access
+      what_it_does: Studio-to-transmitter links, exciters, transmitters and antennas convert programming into AM, FM or digital TV signals. EAS equipment at each station receives and relays emergency alerts.
+      why_it_matters: Broadcasting does not congest when demand peaks and works with inexpensive, battery-powered receivers, which makes it essential during disasters.
+      role_in_networks: Delivers news, information and emergency alerts; next-generation TV (ATSC 3.0) adds IP-based datacasting capabilities.
+      related_systems:
+        - Studio-to-transmitter links (microwave, fibre, IP)
+        - Emergency Alert System encoders/decoders
+        - Satellite and IP programme distribution
+        - Transmitter site power and generators
+      reliability_considerations: Transmitter sites are often remote and rely on generators and fuel. Loss of studio links or programme feeds can silence a station even when the transmitter works.
+      defensive_practices:
+        - Change default passwords and restrict network access to EAS devices
+        - Maintain backup power, fuel and alternate studio paths
+        - Protect transmitter sites physically
+        - Test EAS equipment and participate in national tests
+      standards_and_resources:
+        - FCC Emergency Alert System (47 CFR Part 11)
+        - FEMA IPAWS resources
+        - ATSC television standards
+    sources: [fcc-eas, fema-ipaws, fcc]
+    related:
+      - "USED_IN segment:broadcasting"
+      - facility:broadcast-transmitter-sites
+      - band:fm-broadcast-band
+      - band:vhf-uhf-television
+      - technology:emergency-alerting-systems
+      - "REGULATED_BY regulation:fcc-part-11-eas"
+      - course:broadcasting-and-emergency-alerting
+    last_verified: 2026-12-14
+
+  - slug: optical-transport-dwdm
+    name: Optical transport and DWDM
+    category: Transport networks
+    summary: Dense wavelength division multiplexing (DWDM) sends many separate beams of light, each a different wavelength, down a single fibre. It is how long-haul, metro and data centre networks move enormous amounts of traffic.
+    details:
+      layer: transport
+      what_it_does: Coherent optical transceivers place data onto individual wavelengths, multiplexers combine them, and amplifiers boost the signal along the route. Reconfigurable optical add-drop multiplexers (ROADMs) route wavelengths between paths.
+      why_it_matters: A single fibre pair can carry many terabits per second with DWDM, making it the backbone for Internet, mobile and enterprise traffic.
+      role_in_networks: Connects cities, data centres, cable landing stations and carrier hotels, and carries backhaul for mobile and broadband networks.
+      related_systems:
+        - Coherent transponders and pluggable optics
+        - ROADMs and optical amplifiers
+        - In-line amplifier and regeneration huts
+        - Optical network management systems
+      reliability_considerations: Many services share each fibre, so a single cut can affect large numbers of customers. Route diversity and protection switching are essential, and diverse routes must be truly separate, not sharing the same conduit or bridge.
+      defensive_practices:
+        - Verify physical diversity of protected paths, not just logical diversity
+        - Secure optical management systems and restrict remote access
+        - Protect regeneration and amplifier sites against intrusion and environmental hazards
+        - Consider encryption at the optical or packet layer for sensitive traffic
+      standards_and_resources:
+        - ITU-T G.694.1 DWDM frequency grid and optical transport network (OTN) recommendations
+        - CSRIC best practices
+        - Telcordia GR-63 equipment environmental requirements
+    sources: [itu-t, fcc-csric-best-practices, telcordia-gr-63]
+    related:
+      - "USED_IN segment:wireline"
+      - material:optical-fiber-glass
+      - material:indium-phosphide-photonics
+      - facility:fiber-huts-and-regeneration-sites
+      - safety:geographic-route-diversity
+      - threat:physical-attacks-and-cable-damage
+      - org:ciena
+    last_verified: 2026-12-14
+
+  - slug: submarine-cable-systems
+    name: Submarine cable systems
+    category: Transport networks
+    summary: Undersea fibre optic cables carry the vast majority of intercontinental Internet and voice traffic. Each system links cable landing stations across oceans using powered repeaters on the seabed.
+    details:
+      layer: transport
+      what_it_does: Fibre pairs inside armoured cables carry DWDM signals, with repeaters every several tens of kilometres powered by high-voltage current fed from shore. Landing stations connect the cable to terrestrial networks.
+      why_it_matters: Global commerce, cloud services and communications between continents depend on these cables; satellites provide only a small fraction of the needed capacity.
+      role_in_networks: Provides international connectivity and links U.S. states and territories such as Hawaii, Alaska, Puerto Rico and Guam to the mainland and the world.
+      related_systems:
+        - Cable landing stations and power feed equipment
+        - Terrestrial backhaul to data centres and carrier hotels
+        - Cable repair ships and marine maintenance agreements
+        - Network management systems
+      reliability_considerations: Most cable faults are caused by fishing and ship anchors; seismic events and seabed currents also cause damage. Repairs require specialised ships and can take days to weeks. Concentration of landings and routes creates shared risk.
+      defensive_practices:
+        - Plan for diverse cable systems and landing points
+        - Protect landing stations physically and secure management networks
+        - Coordinate with authorities and marine users to reduce accidental damage
+        - Maintain restoration agreements and spare cable inventory
+      standards_and_resources:
+        - International Cable Protection Committee (ICPC) recommendations
+        - FCC submarine cable licensing resources
+        - CISA Communications Sector resources
+    sources: [icpc, fcc, cisa-communications-sector]
+    related:
+      - "USED_IN segment:undersea-cables"
+      - facility:cable-landing-stations
+      - incident:red-sea-cable-cuts-2024
+      - incident:baltic-sea-cable-damage-2024
+      - threat:physical-attacks-and-cable-damage
+      - org:icpc
+      - course:undersea-cables-and-global-connectivity
+    last_verified: 2026-12-14
+
+  - slug: microwave-backhaul
+    name: Microwave backhaul
+    category: Transport networks
+    summary: Microwave backhaul uses point-to-point radio links between antennas on towers or rooftops to carry network traffic where fibre is unavailable or as a diverse backup. Links are licensed or unlicensed and can carry gigabits per second.
+    details:
+      layer: transport
+      what_it_does: Highly directional dish antennas transmit across line-of-sight paths of a few to tens of kilometres, chained together for longer routes. Higher bands such as E-band carry more capacity over shorter hops.
+      why_it_matters: Microwave can be deployed quickly, avoids rights-of-way and dig-ins, and provides physically diverse routes that keep sites connected when fibre is cut.
+      role_in_networks: Connects cell sites, remote communities, utility substations, public safety networks and broadcast studios to transmitters.
+      related_systems:
+        - Licensed fixed microwave bands (including 6, 11, 18 and 23 GHz)
+        - E-band (70/80 GHz) high-capacity links
+        - Tower structures and alignment
+        - Network management systems
+      reliability_considerations: Links can fade in heavy rain (especially at high frequencies) and must stay aligned in high winds. New buildings can block paths. Interference from new services must be managed, for example through the 6 GHz AFC framework.
+      defensive_practices:
+        - Engineer link margins and adaptive modulation for local weather
+        - Maintain accurate licence records so incumbents are protected
+        - Secure radio management interfaces
+        - Use microwave as diverse protection for critical fibre routes
+      standards_and_resources:
+        - FCC Part 101 fixed microwave rules
+        - ITU-R fixed service recommendations
+        - CSRIC best practices
+    sources: [fcc-allocations, itu-rr, fcc-csric-best-practices]
+    related:
+      - band:six-ghz-unlicensed
+      - band:shf
+      - "USED_IN segment:wireless"
+      - safety:redundancy-and-diversity
+      - facility:cell-sites
+      - category:tower-and-infrastructure-companies
+    last_verified: 2026-12-14
+
+  - slug: mpls-and-segment-routing
+    name: MPLS and segment routing
+    category: Transport networks
+    summary: Multiprotocol Label Switching (MPLS) and its successor approach, segment routing, let carriers steer traffic along engineered paths across their IP networks. They underpin business VPNs, mobile backhaul and traffic engineering.
+    details:
+      layer: transport
+      what_it_does: Attaches labels or segment identifiers to packets so routers forward them along predetermined paths, supporting virtual private networks, fast reroute and quality-of-service classes.
+      why_it_matters: Carriers can keep different customers' traffic separate, recover quickly from link failures and use capacity efficiently.
+      role_in_networks: Forms the packet transport layer of most carrier backbones and metro networks, carrying enterprise, mobile and Internet traffic.
+      related_systems:
+        - Provider edge and core routers
+        - Routing protocols (IS-IS, OSPF, BGP)
+        - Path computation and SDN controllers
+        - Carrier Ethernet services
+      reliability_considerations: Configuration errors can propagate across the network quickly. Fast reroute protects against link failures but depends on correct planning of backup paths.
+      defensive_practices:
+        - Apply change management and pre-deployment validation to routing configurations
+        - Harden router control and management planes
+        - Filter at network edges to prevent customers injecting labels or routes
+        - Monitor routing state for unexpected changes
+      standards_and_resources:
+        - IETF MPLS and segment routing RFCs
+        - CSRIC best practices
+        - NIST SP 800-53 configuration management controls
+    sources: [ietf, fcc-csric-best-practices, nist-sp-800-53]
+    related:
+      - "USED_IN segment:internet-core"
+      - technology:carrier-ethernet
+      - technology:sdn-and-nfv
+      - threat:misconfiguration
+      - safety:change-management-and-maintenance-windows
+      - "PROTECTED_BY control:management-plane-hardening"
+    last_verified: 2026-12-14
+
+  - slug: carrier-ethernet
+    name: Carrier Ethernet
+    category: Transport networks
+    summary: Carrier Ethernet extends familiar Ethernet networking over provider networks, giving businesses and mobile operators standardised point-to-point and multipoint connections with defined performance.
+    details:
+      layer: transport
+      what_it_does: Delivers Ethernet services such as private lines, virtual private LANs and access to cloud and data centres, with service-level parameters for bandwidth, latency and availability.
+      why_it_matters: It is a common way to connect offices, data centres and cell sites, replacing older TDM circuits such as T1 lines.
+      role_in_networks: Provides business connectivity and mobile backhaul, usually carried over fibre and MPLS transport.
+      related_systems:
+        - Network interface devices at customer sites
+        - MPLS and optical transport
+        - Service orchestration and OSS
+      reliability_considerations: Customers relying on single-provider, single-path circuits face outages from one fibre cut. Ethernet operations, administration and maintenance tools help detect faults quickly.
+      defensive_practices:
+        - Request route diversity information for critical circuits
+        - Encrypt sensitive traffic over provider services
+        - Secure customer-edge devices and management access
+        - Monitor service performance against agreed levels
+      standards_and_resources:
+        - MEF Carrier Ethernet service definitions
+        - IEEE 802.1 and 802.3 standards
+        - CSRIC best practices
+    sources: [ieee-802, fcc-csric-best-practices]
+    related:
+      - "USED_IN segment:wireline"
+      - technology:mpls-and-segment-routing
+      - technology:optical-transport-dwdm
+      - "PROTECTED_BY control:encryption-in-transit"
+      - safety:redundancy-and-diversity
+      - category:data-centers-and-colocation
+    last_verified: 2026-12-14
+
+  - slug: mobile-packet-core
+    name: Mobile packet core (EPC and 5G core)
+    category: Core and signaling
+    summary: The mobile packet core is the central part of a mobile network that authenticates subscribers, manages mobility and sessions, and connects devices to the Internet and voice services. 5G introduces a cloud-native, service-based core.
+    details:
+      layer: core
+      what_it_does: Authenticates devices against subscriber databases, tracks where they are, sets up data sessions and enforces policies and charging. The 4G Evolved Packet Core and the 5G Core (5GC) perform these roles with different architectures.
+      why_it_matters: If the core fails or is misconfigured, large numbers of users can lose service at once, even if radio sites are working.
+      role_in_networks: Sits between radio access networks and external networks, IMS voice and roaming partners.
+      related_systems:
+        - Subscriber databases (HSS/UDM) and authentication functions
+        - Session management and user plane functions
+        - Policy and charging functions
+        - Signaling interworking with SS7 and Diameter for roaming
+      reliability_considerations: Cores are designed with geographic redundancy, but software or configuration changes can affect all sites. The FCC's report on the February 2024 nationwide wireless outage attributed it to a network configuration error during expansion work.
+      defensive_practices:
+        - Validate changes in test environments and stage rollouts with rollback plans
+        - Segment core networks and protect interfaces to partners
+        - Apply 3GPP security features and vendor hardening guidance
+        - Monitor signaling and subscriber data access for anomalies
+      standards_and_resources:
+        - 3GPP 4G and 5G core specifications
+        - NIST SP 1800-33 5G Cybersecurity
+        - CISA 5G security resources
+    sources: [3gpp, nist-sp-1800-33, cisa-5g-security]
+    related:
+      - "USED_IN segment:wireless"
+      - facility:mobile-switching-centers
+      - incident:att-wireless-outage-2024
+      - technology:cloud-native-network-functions
+      - safety:change-management-and-maintenance-windows
+      - threat:misconfiguration
+      - course:signaling-and-core-network-security
+    last_verified: 2026-12-14
+
+  - slug: ims-and-voip
+    name: IMS and voice over IP
+    category: Core and signaling
+    summary: Voice calls today are mostly carried as IP packets. The IP Multimedia Subsystem (IMS) is the standard framework carriers use to deliver voice over LTE, voice over 5G, Wi-Fi calling and interconnected VoIP.
+    details:
+      layer: core
+      what_it_does: Uses the Session Initiation Protocol (SIP) to set up, manage and end calls and other real-time sessions, and connects to legacy telephone networks through gateways.
+      why_it_matters: As copper telephone networks retire, IMS and VoIP carry most voice traffic, including calls to 911. Caller ID authentication with STIR/SHAKEN depends on IP-based calling.
+      role_in_networks: Provides voice and messaging services for mobile, cable and fibre providers and interconnects them with each other.
+      related_systems:
+        - SIP servers and session border controllers
+        - STIR/SHAKEN authentication and verification services
+        - Media gateways to the legacy telephone network
+        - Emergency call routing to 911 systems
+      reliability_considerations: VoIP depends on power at the customer premises and on IP networks; 911 call delivery and location must be maintained through transitions. FCC rules require backup power options for some fixed voice services.
+      defensive_practices:
+        - Deploy session border controllers with strict access controls
+        - Implement STIR/SHAKEN and robocall mitigation programmes
+        - Encrypt signaling and media where supported
+        - Monitor for toll fraud and abnormal call patterns
+      standards_and_resources:
+        - 3GPP IMS specifications
+        - IETF SIP (RFC 3261) and STIR RFCs
+        - ATIS SHAKEN specifications
+    sources: [3gpp, ietf, atis, fcc-stir-shaken]
+    related:
+      - technology:mobile-packet-core
+      - "PROTECTED_BY control:stir-shaken-call-authentication"
+      - "REGULATED_BY regulation:stir-shaken-traced-act"
+      - threat:robocalls-and-caller-id-spoofing
+      - technology:ng911-esinet
+      - "USED_IN segment:wireless"
+      - "USED_IN segment:cable"
+    last_verified: 2026-12-14
+
+  - slug: ss7-signaling
+    name: SS7 signaling
+    category: Core and signaling
+    summary: Signaling System No. 7 (SS7) is the decades-old protocol suite telephone and mobile networks use to set up calls, route text messages and support roaming. It was designed for a small, closed community of trusted operators and lacks strong built-in authentication.
+    details:
+      layer: core
+      what_it_does: Exchanges control messages between switches and databases to route calls, translate numbers, deliver SMS and let roaming subscribers use partner networks.
+      why_it_matters: SS7 still links many networks worldwide, especially for 2G/3G roaming and interconnection. Because it assumes every connected party is trustworthy, unauthorised or misused access to the signaling network can expose subscriber location, intercept messages or disrupt service.
+      role_in_networks: Provides interconnection and roaming signaling among carriers, increasingly alongside or replaced by Diameter and 5G signaling.
+      related_systems:
+        - Signal transfer points and interconnect gateways
+        - Home location registers and subscriber databases
+        - SMS centres
+        - Signaling firewalls and monitoring systems
+      reliability_considerations: Signaling overload or misconfiguration can disrupt call and message delivery across networks. Legacy equipment may be difficult to update.
+      defensive_practices:
+        - Deploy signaling firewalls and filter messages by category, following GSMA guidance
+        - Monitor signaling traffic for anomalous patterns and share information with industry
+        - Restrict and review interconnection agreements and access
+        - Avoid relying on SMS for high-value authentication where stronger options exist
+      standards_and_resources:
+        - GSMA signaling security guidelines (FS series)
+        - FCC CSRIC reports on SS7 and signaling security
+        - ITU-T Q.700 series (SS7)
+    sources: [gsma, csric, itu-t]
+    related:
+      - threat:signaling-protocol-abuse
+      - "PROTECTED_BY control:signaling-firewalls"
+      - "PROTECTED_BY control:signaling-monitoring"
+      - technology:diameter-signaling
+      - "GUIDED_BY regulation:csric-best-practices"
+      - org:gsma
+      - course:signaling-and-core-network-security
+    last_verified: 2026-12-14
+
+  - slug: diameter-signaling
+    name: Diameter signaling
+    category: Core and signaling
+    summary: Diameter is the signaling protocol used in 4G LTE networks for authentication, policy and roaming between operators. It improved on SS7 but still relies on trust between interconnected networks, so filtering and monitoring remain important.
+    details:
+      layer: core
+      what_it_does: Carries authentication, authorisation, mobility and charging messages between core network elements and between home and visited networks.
+      why_it_matters: LTE roaming, policy and billing depend on Diameter. Interconnect security is often weaker than within an operator's own network, so misused interconnect access can expose subscriber data or disrupt service.
+      role_in_networks: Supports LTE core functions and the IP exchange (IPX) networks that link carriers for roaming.
+      related_systems:
+        - Diameter edge agents and routing agents
+        - Subscriber databases (HSS)
+        - Policy and charging rules functions
+        - IPX roaming exchanges
+      reliability_considerations: Signaling storms or misrouted messages can overload core elements. Edge agents provide control points for capacity and filtering.
+      defensive_practices:
+        - Use Diameter edge agents with filtering rules aligned to GSMA guidance
+        - Use transport security (such as TLS or IPsec) on interconnects where supported
+        - Monitor for abnormal message types and volumes
+        - Plan migration toward 5G security edge protection
+      standards_and_resources:
+        - IETF Diameter base protocol (RFC 6733)
+        - 3GPP Diameter interface specifications
+        - GSMA interconnect signaling security guidelines
+    sources: [ietf, 3gpp, gsma]
+    related:
+      - technology:ss7-signaling
+      - technology:mobile-packet-core
+      - threat:signaling-protocol-abuse
+      - "PROTECTED_BY control:signaling-firewalls"
+      - "PROTECTED_BY control:signaling-monitoring"
+      - course:signaling-and-core-network-security
+    last_verified: 2026-12-14
+
+  - slug: bgp-interdomain-routing
+    name: BGP interdomain routing
+    category: Core and signaling
+    summary: The Border Gateway Protocol (BGP) is how the tens of thousands of independent networks that make up the Internet tell each other which addresses they can reach. It was built on trust, so mistakes or malicious announcements can misdirect traffic.
+    details:
+      layer: core
+      what_it_does: Exchanges reachability information between autonomous systems and selects paths for traffic based on policy. Each network announces the address blocks it originates and passes on routes learned from others.
+      why_it_matters: Every Internet connection depends on BGP. Route leaks and hijacks can send traffic to the wrong place or make services unreachable; the 2021 Facebook outage showed how a BGP withdrawal can take large services offline.
+      role_in_networks: Connects carriers, content providers, cloud platforms and enterprises at peering points and transit links.
+      related_systems:
+        - Border routers at network edges
+        - Internet exchange points and route servers
+        - Resource Public Key Infrastructure (RPKI)
+        - Internet routing registries
+      reliability_considerations: Misconfiguration is the most common cause of BGP incidents. Filtering, maximum-prefix limits and careful change management reduce risk.
+      defensive_practices:
+        - Publish Route Origin Authorizations and perform RPKI route origin validation
+        - Filter customer and peer announcements and follow MANRS actions
+        - Monitor routing for unexpected announcements of your address space
+        - Follow NIST SP 800-189 recommendations
+      standards_and_resources:
+        - IETF BGP-4 (RFC 4271) and RPKI RFCs
+        - NIST SP 800-189 Resilient Interdomain Traffic Exchange
+        - MANRS (Mutually Agreed Norms for Routing Security)
+    sources: [ietf, nist-sp-800-189, manrs]
+    related:
+      - threat:bgp-hijacking-and-route-leaks
+      - "PROTECTED_BY control:rpki-route-origin-validation"
+      - "PROTECTED_BY control:bgp-route-filtering"
+      - "PROTECTED_BY control:routing-monitoring"
+      - "GUIDED_BY regulation:nist-sp-800-189"
+      - incident:facebook-bgp-outage-2021
+      - course:routing-security-rpki
+    last_verified: 2026-12-14
+
+  - slug: dns-infrastructure
+    name: DNS infrastructure
+    category: Core and signaling
+    summary: The Domain Name System translates names like example.gov into the numeric addresses computers use. Nearly every online action begins with a DNS lookup, so DNS outages or tampering have wide effects.
+    details:
+      layer: core
+      what_it_does: Recursive resolvers query a hierarchy of authoritative servers, from the root zone through top-level domains to individual domains, and cache answers for efficiency.
+      why_it_matters: When DNS fails, services appear to be down even if they are running. The 2016 attack on a major DNS provider disrupted access to many popular websites.
+      role_in_networks: Providers operate resolvers for customers; organisations and DNS service providers operate authoritative servers for their domains.
+      related_systems:
+        - Recursive resolvers and caches
+        - Authoritative name servers and registries
+        - DNSSEC signing and validation
+        - Anycast networks
+      reliability_considerations: Single-provider authoritative DNS creates concentration risk. Anycast, multiple providers and appropriate caching improve resilience.
+      defensive_practices:
+        - Sign zones with DNSSEC and validate on resolvers
+        - Use multiple, diverse authoritative providers for critical domains
+        - Protect registrar accounts with multifactor authentication and registry locks
+        - Follow NIST SP 800-81 secure DNS deployment guidance
+      standards_and_resources:
+        - IETF DNS and DNSSEC RFCs
+        - NIST SP 800-81 Secure Domain Name System Deployment Guide
+        - CISA DNS security guidance
+    sources: [ietf, nist-sp-800-81, cisa-communications-sector]
+    related:
+      - threat:dns-attacks
+      - "PROTECTED_BY control:dnssec-and-resolver-protection"
+      - incident:dyn-ddos-2016
+      - threat:ddos-attacks
+      - "USED_IN segment:internet-core"
+      - org:icann
+      - course:internet-routing-and-dns
+    last_verified: 2026-12-14
+
+  - slug: internet-exchange-peering
+    name: Internet exchange and peering
+    category: Core and signaling
+    summary: Internet exchange points (IXPs) are shared facilities where many networks connect to swap traffic directly. Peering keeps traffic local, lowers cost and latency, and adds resilience by reducing dependence on any single transit provider.
+    details:
+      layer: core
+      what_it_does: Provides a shared switching fabric, usually in a carrier-neutral data centre, where networks exchange traffic under bilateral or multilateral peering arrangements, often through route servers.
+      why_it_matters: Peering shortens paths between users and content and keeps regional traffic in-region. Concentration of interconnection in a few facilities is also a resilience consideration.
+      role_in_networks: Links access providers, content and cloud platforms, CDNs and transit carriers.
+      related_systems:
+        - Carrier hotels and colocation data centres
+        - Route servers and BGP
+        - Private network interconnects
+        - CDN caches
+      reliability_considerations: An outage at a major exchange or carrier hotel can affect many networks at once. Networks should peer at multiple locations.
+      defensive_practices:
+        - Apply RPKI validation and filtering on route servers and peering sessions
+        - Connect at diverse exchanges and facilities
+        - Protect exchange fabrics against traffic misuse with port security
+        - Coordinate incident response among exchange participants
+      standards_and_resources:
+        - MANRS for IXPs
+        - NIST SP 800-189
+        - IETF route server RFCs
+    sources: [manrs, nist-sp-800-189, ietf]
+    related:
+      - facility:internet-exchange-points
+      - facility:carrier-hotels
+      - category:internet-exchange-and-peering
+      - technology:bgp-interdomain-routing
+      - "USED_IN segment:internet-core"
+      - safety:single-points-of-failure-analysis
+    last_verified: 2026-12-14
+
+  - slug: timing-and-synchronization
+    name: Timing and synchronization
+    category: Core and signaling
+    summary: Communications networks need precise time and frequency so that radios, transport equipment and services stay in step. Most networks take time from GPS, distributed over the network using protocols such as PTP and NTP.
+    details:
+      layer: core
+      what_it_does: Grandmaster clocks receive time from GNSS or other references and distribute it with Precision Time Protocol (IEEE 1588) and Synchronous Ethernet, while servers use Network Time Protocol.
+      why_it_matters: TDD cellular networks, mobile handovers, financial timestamps and logging depend on accurate time. Loss of timing can degrade or disrupt services across sectors.
+      role_in_networks: Underpins radio access (especially 5G TDD), transport, core networks and security logging.
+      related_systems:
+        - GNSS receivers and grandmaster clocks
+        - Holdover oscillators (rubidium, quartz)
+        - PTP-aware switches and routers
+        - NTP servers
+      reliability_considerations: Dependence on a single GNSS source is a known risk. Holdover clocks keep time for a period during GNSS loss; terrestrial and multi-source timing improves resilience.
+      defensive_practices:
+        - Use multiple timing sources and holdover oscillators
+        - Monitor for timing anomalies and GNSS interference
+        - Apply the NIST Foundational PNT Profile
+        - Secure time protocols and management interfaces
+      standards_and_resources:
+        - IEEE 1588 Precision Time Protocol
+        - ITU-T G.8271/G.8275 synchronisation recommendations
+        - NIST IR 8323 Foundational PNT Profile
+    sources: [nist-ir-8323, itu-t, gps-gov]
+    related:
+      - material:timing-signals-gnss
+      - band:gnss-l-band
+      - threat:gnss-jamming-and-spoofing
+      - "PROTECTED_BY control:timing-resilience"
+      - sector:financial-services
+      - sector:energy
+    last_verified: 2026-12-14
+
+  - slug: content-delivery-networks
+    name: Content delivery networks (CDNs)
+    category: Core and signaling
+    summary: Content delivery networks store copies of websites, video and software updates on servers close to users. They make the Internet faster and absorb traffic spikes, including many denial-of-service attacks.
+    details:
+      layer: core
+      what_it_does: Distributes and caches content at many edge locations and directs each user to a nearby, healthy server using DNS or anycast routing.
+      why_it_matters: A large share of Internet traffic is served by CDNs. Their capacity helps protect origin servers, but outages at a large CDN can affect many websites at once.
+      role_in_networks: CDNs place caches inside access provider networks and at exchange points, reducing backbone traffic.
+      related_systems:
+        - Edge caches and embedded servers
+        - DNS and anycast routing
+        - DDoS mitigation services
+        - Origin servers and cloud platforms
+      reliability_considerations: Configuration pushes that reach the whole CDN at once have caused widespread outages; staged deployment limits the impact.
+      defensive_practices:
+        - Stage configuration changes and keep rapid rollback paths
+        - Use multi-CDN strategies for critical services
+        - Integrate DDoS mitigation and web application protection
+        - Protect CDN account access with strong authentication
+      standards_and_resources:
+        - IETF CDN interconnection RFCs
+        - CISA DDoS guidance
+        - NIST SP 800-53 controls
+    sources: [ietf, cisa-cpg, nist-sp-800-53]
+    related:
+      - category:cloud-and-content-platforms
+      - threat:ddos-attacks
+      - "PROTECTED_BY control:ddos-mitigation"
+      - technology:dns-infrastructure
+      - "USED_IN segment:internet-core"
+      - threat:misconfiguration
+    last_verified: 2026-12-14
+
+  - slug: ng911-esinet
+    name: Next Generation 911 and ESInets
+    category: Services
+    summary: Next Generation 911 (NG911) replaces analogue 911 networks with IP-based Emergency Services IP Networks (ESInets). It enables text, multimedia and better location data to reach emergency call centres and lets calls be rerouted between centres.
+    details:
+      layer: services
+      what_it_does: Routes 911 calls and data over managed IP networks using standards-based functions that use caller location to send each call to the right public safety answering point (PSAP).
+      why_it_matters: NG911 improves resilience by allowing calls to be redirected when a PSAP is overwhelmed or offline, and supports modern communications such as text-to-911.
+      role_in_networks: Connects originating service providers to PSAPs through state, regional or local ESInets.
+      related_systems:
+        - Emergency Services IP Networks (ESInets)
+        - Location information servers and geographic information systems
+        - Call handling equipment at PSAPs
+        - Originating carrier networks
+      reliability_considerations: IP networks introduce cybersecurity exposure to PSAPs. 911 outages must be reported to the FCC, and providers are subject to 911 reliability rules.
+      defensive_practices:
+        - Follow NENA i3 and security standards for ESInets
+        - Segment PSAP networks and protect against ransomware
+        - Build diverse network paths and alternate PSAP routing plans
+        - Exercise continuity of operations for PSAPs
+      standards_and_resources:
+        - NENA i3 Standard for NG911
+        - National 911 Program resources
+        - FCC 911 rules (47 CFR Part 9)
+    sources: [nena, national-911-program, fcc-911]
+    related:
+      - facility:public-safety-answering-points
+      - "REGULATED_BY regulation:fcc-part-9-911"
+      - "REGULATED_BY regulation:kari-law-ray-baums-act"
+      - guidance:ng911-continuity
+      - threat:ransomware
+      - "USED_IN segment:public-safety-communications"
+      - course:emergency-communications-and-911
+    last_verified: 2026-12-14
+
+  - slug: emergency-alerting-systems
+    name: Emergency alerting systems (EAS, WEA and IPAWS)
+    category: Services
+    summary: The Emergency Alert System (EAS) and Wireless Emergency Alerts (WEA) deliver warnings through broadcasters, cable systems and mobile phones. FEMA's IPAWS aggregates alerts from authorised officials and distributes them.
+    details:
+      layer: services
+      what_it_does: Authorised alert originators send messages in the Common Alerting Protocol to IPAWS, which distributes them to broadcasters and cable systems (EAS) and to wireless providers that broadcast them to phones in a geographic area (WEA).
+      why_it_matters: Alerts warn people of imminent threats such as tornadoes, wildfires and child abductions. False or missing alerts erode trust and can endanger lives.
+      role_in_networks: Uses broadcast, cable, satellite and wireless networks as delivery channels, governed by FCC Part 11 (EAS) and Part 10 (WEA).
+      related_systems:
+        - FEMA IPAWS-OPEN aggregator
+        - EAS encoders/decoders at broadcast and cable facilities
+        - Wireless carrier cell broadcast systems
+        - Alert origination software used by emergency managers
+      reliability_considerations: Alerting depends on availability of the delivery networks and on correct configuration and training of originators. National tests check end-to-end performance.
+      defensive_practices:
+        - Change default passwords and patch EAS devices; restrict their network exposure
+        - Use multifactor authentication for alert origination accounts
+        - Train alert originators and use review steps before sending
+        - Participate in national and state alert tests
+      standards_and_resources:
+        - FCC Emergency Alert System rules (47 CFR Part 11)
+        - FCC Wireless Emergency Alerts rules (47 CFR Part 10)
+        - FEMA IPAWS resources and OASIS Common Alerting Protocol
+    sources: [fcc-eas, fcc-wea, fema-ipaws]
+    related:
+      - "REGULATED_BY regulation:fcc-part-11-eas"
+      - "REGULATED_BY regulation:fcc-part-10-wea"
+      - guidance:emergency-alert-and-warning
+      - technology:broadcast-transmission-systems
+      - org:fema
+      - "PROTECTED_BY control:multifactor-authentication"
+      - course:broadcasting-and-emergency-alerting
+    last_verified: 2026-12-14
+
+  - slug: oss-bss-systems
+    name: OSS and BSS systems
+    category: Operations and management
+    summary: Operations support systems (OSS) and business support systems (BSS) are the software that providers use to plan, provision, monitor and bill for their services. They hold detailed network and customer data, making them both operationally critical and sensitive.
+    details:
+      layer: operations
+      what_it_does: OSS covers inventory, provisioning, fault and performance management, and service activation. BSS covers ordering, customer accounts, billing and number porting.
+      why_it_matters: Outages in OSS/BSS can stop new service activation, repairs and billing. Because these systems hold customer proprietary network information, their compromise can enable SIM swaps, fraud and privacy harm.
+      role_in_networks: Connects business processes to the network, often through automated interfaces with network elements and partners.
+      related_systems:
+        - Network inventory and provisioning platforms
+        - Customer relationship management and billing
+        - Number portability and SIM management
+        - Orchestration and automation platforms
+      reliability_considerations: Large, interconnected software estates require careful change management. Integration with many systems makes outages and data errors spread.
+      defensive_practices:
+        - Enforce least privilege and strong authentication for staff and partner access
+        - Protect customer accounts against unauthorised SIM changes and port-outs
+        - Log and review access to customer data
+        - Manage third-party software risk
+      standards_and_resources:
+        - TM Forum frameworks (eTOM, Open APIs)
+        - FCC CPNI rules
+        - NIST SP 800-53 access control and audit controls
+    sources: [fcc, nist-sp-800-53, ecfr]
+    related:
+      - category:network-software-and-oss-vendors
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+      - "PROTECTED_BY control:sim-swap-and-port-out-protection"
+      - "PROTECTED_BY control:least-privilege"
+      - threat:sim-swapping-and-account-takeover
+      - threat:insider-threats
+    last_verified: 2026-12-14
+
+  - slug: network-operations-tooling
+    name: Network operations tooling
+    category: Operations and management
+    summary: Network operations centres use monitoring, alarm management, ticketing and automation tools to watch over networks around the clock. These tools are the eyes and hands of operations staff, so their reliability and security directly affect the network.
+    details:
+      layer: operations
+      what_it_does: Collects alarms, telemetry and logs from network elements, correlates events, opens trouble tickets, supports remote configuration and tracks outages for reporting.
+      why_it_matters: Fast detection and diagnosis shorten outages. Operators must also report qualifying outages to the FCC through NORS, which depends on accurate operational data.
+      role_in_networks: Supports network operations centres, field dispatch and outage reporting.
+      related_systems:
+        - Fault and performance management systems
+        - Ticketing and workforce management
+        - Configuration management and automation tools
+        - Security information and event management (SIEM)
+      reliability_considerations: Tools that depend on the network they monitor can go blind during outages; out-of-band access and independent monitoring paths help. Alarm floods can hide important signals.
+      defensive_practices:
+        - Provide out-of-band management networks for critical elements
+        - Harden and monitor privileged tools, which are attractive to intruders
+        - Tune alarms and practise event triage
+        - Integrate security and network operations
+      standards_and_resources:
+        - CSRIC best practices
+        - FCC Part 4 outage reporting (NORS)
+        - NIST SP 800-61 incident handling
+    sources: [fcc-csric-best-practices, fcc-part4-nors, nist-sp-800-61]
+    related:
+      - facility:network-operations-centers
+      - safety:alarm-and-event-management
+      - "PROTECTED_BY control:out-of-band-management"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "REGULATED_BY regulation:fcc-part-4-outage-reporting"
+      - safety:outage-reporting-and-analysis
+    last_verified: 2026-12-14
+
+  - slug: sdn-and-nfv
+    name: SDN and NFV
+    category: Operations and management
+    summary: Software-defined networking (SDN) separates network control from the hardware that forwards traffic, and network functions virtualisation (NFV) runs network functions as software on general-purpose servers. Together they make networks more programmable and flexible.
+    details:
+      layer: operations
+      what_it_does: Central controllers program forwarding devices through open interfaces, while functions such as firewalls, routers and mobile core components run as virtual machines or containers.
+      why_it_matters: Providers can deploy services faster and scale capacity in software, but the shared cloud infrastructure and controllers become high-value, high-impact components.
+      role_in_networks: Underpins modern mobile cores, edge computing and automated transport networks.
+      related_systems:
+        - SDN controllers and orchestrators
+        - Virtualisation and container platforms
+        - Commercial off-the-shelf servers
+        - Cloud-native network functions
+      reliability_considerations: A fault in an orchestrator, controller or shared hypervisor can affect many functions. Resilience requires redundancy at the software layer and careful update management.
+      defensive_practices:
+        - Isolate tenants and functions on shared infrastructure
+        - Protect controllers and orchestration APIs with strong authentication
+        - Follow CISA and NSA guidance on securing 5G cloud infrastructure
+        - Verify software images and supply chains
+      standards_and_resources:
+        - ETSI NFV specifications
+        - CISA and NSA 5G cloud infrastructure security guidance
+        - IETF and ONF SDN references
+    sources: [etsi, cisa-5g-security, ietf]
+    related:
+      - technology:cloud-native-network-functions
+      - technology:mobile-packet-core
+      - threat:cloud-and-virtualization-risks
+      - "PROTECTED_BY control:network-segmentation"
+      - category:network-software-and-oss-vendors
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: network-management-protocols
+    name: Network management protocols
+    category: Operations and management
+    summary: Network management protocols such as SNMP, NETCONF, gNMI, SSH and syslog let operators configure and monitor network equipment. Securing these management paths is one of the most important defensive steps for any network.
+    details:
+      layer: operations
+      what_it_does: Provide standard ways to read device status, push configuration, stream telemetry and collect logs from routers, switches, radios and servers.
+      why_it_matters: Management interfaces offer powerful control of the network. CISA guidance published after recent telecom intrusions emphasises hardening management planes and removing exposed, legacy or unencrypted management services.
+      role_in_networks: Used by NOCs, automation platforms and OSS to operate every part of the network.
+      related_systems:
+        - SNMPv3, NETCONF/YANG, gNMI and RESTCONF
+        - SSH and secure management access
+        - Syslog and telemetry collectors
+        - Authentication servers (TACACS+, RADIUS)
+      reliability_considerations: Management traffic carried in-band can fail along with the network; out-of-band networks maintain control during incidents.
+      defensive_practices:
+        - Disable unencrypted and legacy management protocols where possible
+        - Restrict management access to dedicated networks and trusted hosts
+        - Use centralised authentication with multifactor authentication and logging
+        - Follow CISA enhanced visibility and hardening guidance for communications infrastructure
+      standards_and_resources:
+        - IETF NETCONF, YANG and SNMPv3 RFCs
+        - CISA enhanced visibility and hardening guidance for communications infrastructure
+        - NIST SP 800-53 configuration and access controls
+    sources: [ietf, cisa-comms-hardening, nist-sp-800-53]
+    related:
+      - "PROTECTED_BY control:management-plane-hardening"
+      - "PROTECTED_BY control:out-of-band-management"
+      - "PROTECTED_BY control:centralized-security-logging"
+      - threat:state-sponsored-intrusion
+      - incident:salt-typhoon-2024
+      - threat:credential-compromise
+    last_verified: 2026-12-14
+
+  - slug: lawful-intercept-systems
+    name: Lawful intercept systems
+    category: Operations and management
+    summary: Lawful intercept systems let providers carry out court-authorised surveillance as required by law, such as CALEA in the United States. Because they are highly sensitive, they must be strictly protected against unauthorised access.
+    details:
+      layer: operations
+      what_it_does: Provides standardised interfaces through which providers deliver authorised communications content and call-identifying information to law enforcement, under legal process.
+      why_it_matters: Providers have legal obligations to support authorised intercepts. Public reporting on the 2024 telecommunications intrusions attributed to a state-sponsored actor indicated that systems used for lawful intercept requests were among those accessed, underscoring how sensitive these systems are.
+      role_in_networks: Integrated into voice, messaging and broadband networks to meet CALEA and related requirements.
+      related_systems:
+        - Mediation and delivery functions
+        - Network elements with intercept capabilities
+        - Administration and audit systems
+      reliability_considerations: Intercept functions must work when lawfully required and must never be accessible to unauthorised parties, which requires strong governance and auditing.
+      defensive_practices:
+        - Restrict administration to a minimum of vetted personnel with strong authentication
+        - Segment intercept systems from general networks
+        - Log and audit all access and configuration changes
+        - Review compliance with CALEA system security requirements
+      standards_and_resources:
+        - CALEA (47 U.S.C. 1001 et seq.) and FCC implementing rules
+        - ATIS and ETSI lawful intercept standards
+        - CISA enhanced visibility and hardening guidance
+    sources: [ecfr, atis, etsi, cisa-comms-hardening]
+    related:
+      - "REGULATED_BY regulation:calea"
+      - "PROTECTED_BY control:lawful-intercept-protection"
+      - "PROTECTED_BY control:privileged-access-management"
+      - incident:salt-typhoon-2024
+      - threat:state-sponsored-intrusion
+      - threat:insider-threats
+    last_verified: 2026-12-14
+
+  - slug: power-and-environmental-systems
+    name: Power and environmental systems
+    category: Operations and management
+    summary: Network sites rely on DC power plants, batteries, generators, cooling and environmental monitoring. Loss of power is one of the most common reasons networks fail during disasters.
+    details:
+      layer: operations
+      what_it_does: Rectifiers convert utility power to the DC that telecom equipment uses, batteries bridge short outages, generators provide longer backup, and HVAC keeps equipment within temperature limits. Monitoring systems report alarms to operations centres.
+      why_it_matters: Communications equipment stops without power and cooling. Long outages after hurricanes and wildfires have repeatedly exhausted batteries and fuel at cell sites and remote cabinets.
+      role_in_networks: Supports every facility type, from central offices and data centres to cell sites and fibre huts.
+      related_systems:
+        - DC power plants and batteries
+        - Standby generators and fuel supply
+        - HVAC and environmental sensors
+        - Remote monitoring and building management systems
+      reliability_considerations: Fuel logistics, generator maintenance, battery ageing and flooding are common failure points. Remote monitoring systems are network-connected and need security.
+      defensive_practices:
+        - Size backup power for site criticality and test it under load
+        - Pre-arrange fuel delivery and access during emergencies
+        - Locate equipment above flood levels and protect against heat
+        - Secure network-connected power and building management systems
+      standards_and_resources:
+        - Telcordia GR-63 (NEBS) physical protection requirements
+        - CSRIC best practices for power and backup
+        - FCC Disaster Information Reporting System
+    sources: [telcordia-gr-63, fcc-csric-best-practices, fcc-dirs]
+    related:
+      - material:electric-power
+      - material:backup-fuel-and-batteries
+      - safety:backup-power
+      - safety:environmental-protection-of-equipment
+      - threat:power-dependency-failures
+      - sector:energy
+      - incident:hurricane-maria-2017
+    last_verified: 2026-12-14
+
+  - slug: open-ran
+    name: Open RAN
+    category: Emerging technologies
+    summary: Open RAN is an approach to building mobile radio access networks from interoperable components from different vendors, connected through open, standardised interfaces. It aims to increase vendor choice and innovation.
+    details:
+      layer: access
+      what_it_does: Splits the base station into radio units, distributed units and central units that interoperate through open interfaces, with RAN intelligent controllers that host optimisation applications.
+      why_it_matters: Open interfaces can diversify the supply chain and reduce dependence on a few vendors, a goal supported by U.S. policy and funding such as NTIA's Wireless Innovation Fund.
+      role_in_networks: Used in some new mobile deployments and private networks, alongside traditional integrated RAN.
+      related_systems:
+        - O-RAN Alliance specifications
+        - Virtualised and cloud-native RAN software
+        - RAN intelligent controllers and applications
+        - Fronthaul transport
+      reliability_considerations: Multi-vendor integration increases testing and troubleshooting complexity. Clear accountability across vendors is important for operations.
+      defensive_practices:
+        - Apply supply chain risk management to every component vendor
+        - Secure open interfaces and RIC applications with authentication and encryption
+        - Test interoperability and security before deployment
+        - Follow CISA and NSA Open RAN security considerations
+      standards_and_resources:
+        - O-RAN Alliance specifications
+        - CISA and NSA Open RAN security considerations
+        - NTIA Wireless Innovation Fund
+      maturity: Early deployment
+      opportunities:
+        - Greater vendor diversity in the wireless supply chain
+        - Software-driven innovation in radio optimisation
+        - Lower barriers for private and enterprise networks
+      open_questions:
+        - Whether multi-vendor networks can match the performance and energy efficiency of integrated systems at scale
+        - How responsibility for security and incidents is shared across vendors
+        - How quickly operators will adopt open interfaces in large networks
+    sources: [o-ran-alliance, cisa-5g-security, ntia]
+    related:
+      - technology:5g-new-radio
+      - org:o-ran-alliance
+      - threat:supply-chain-compromise
+      - "PROTECTED_BY control:supply-chain-risk-management"
+      - "GUIDED_BY regulation:secure-networks-act"
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: network-slicing
+    name: Network slicing
+    category: Emerging technologies
+    summary: Network slicing lets a 5G operator run several logical networks on shared infrastructure, each tailored to different needs such as public safety, industrial control or consumer broadband.
+    details:
+      layer: core
+      what_it_does: Allocates resources across the radio, transport and core so that each slice has its own performance characteristics and isolation, managed through orchestration.
+      why_it_matters: Slicing could give critical infrastructure users dedicated performance and isolation on commercial networks without building separate networks.
+      role_in_networks: Requires a standalone 5G core and end-to-end orchestration; early commercial offerings target enterprises, events and first responders.
+      related_systems:
+        - 5G standalone core
+        - Network orchestration and service management
+        - Transport traffic engineering
+      reliability_considerations: Isolation between slices depends on correct configuration and shared infrastructure resilience; a failure in shared components can affect all slices.
+      defensive_practices:
+        - Validate slice isolation and monitor for cross-slice leakage
+        - Protect orchestration systems with strong authentication
+        - Define service-level and security requirements for each slice
+        - Follow CISA network slicing security guidance
+      standards_and_resources:
+        - 3GPP network slicing specifications
+        - CISA and NSA 5G network slicing security considerations
+        - NIST SP 1800-33 5G Cybersecurity
+      maturity: Early deployment
+      opportunities:
+        - Dedicated performance for public safety and utilities
+        - New enterprise service models
+        - Isolation of sensitive traffic
+      open_questions:
+        - How strongly slices are isolated in practice under heavy load or failure
+        - How slices are prioritised during emergencies
+        - Standard ways to verify slice security
+    sources: [3gpp, cisa-5g-security, nist-sp-1800-33]
+    related:
+      - technology:5g-new-radio
+      - technology:mobile-packet-core
+      - "PROTECTED_BY control:network-segmentation"
+      - threat:cloud-and-virtualization-risks
+      - "USED_IN segment:wireless"
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: direct-to-device-satellite
+    name: Direct-to-device satellite
+    category: Emerging technologies
+    summary: Direct-to-device (D2D) satellite services let ordinary smartphones connect to satellites for messaging and, increasingly, voice and data, without a special satellite phone. They promise coverage in places with no cell towers.
+    details:
+      layer: access
+      what_it_does: Satellites with large antennas act as cell towers in space, using mobile or mobile-satellite spectrum and 3GPP non-terrestrial network features to reach unmodified or lightly modified handsets.
+      why_it_matters: D2D could fill coverage gaps in remote areas and provide emergency connectivity when terrestrial networks fail. The FCC adopted a Supplemental Coverage from Space framework in 2024 to enable satellite-carrier partnerships.
+      role_in_networks: Complements terrestrial mobile networks rather than replacing them; early services focus on emergency messaging and text.
+      related_systems:
+        - LEO satellite constellations
+        - 3GPP non-terrestrial network (NTN) specifications
+        - Terrestrial mobile cores and spectrum
+      reliability_considerations: Capacity per satellite beam is limited, and service depends on sky view. Interference between satellite and terrestrial use of the same spectrum is managed by regulatory limits.
+      defensive_practices:
+        - Integrate D2D into emergency communication plans as a supplement, not a sole path
+        - Apply the same subscriber security protections as terrestrial service
+        - Clarify 911 and emergency alert handling with providers
+      standards_and_resources:
+        - 3GPP non-terrestrial network specifications
+        - FCC Supplemental Coverage from Space proceedings
+        - ITU Radio Regulations
+      maturity: Early deployment
+      opportunities:
+        - Coverage in remote, rural and maritime areas
+        - Emergency connectivity during disasters
+        - Satellite IoT for infrastructure monitoring
+      open_questions:
+        - How much capacity D2D can deliver per area
+        - How 911 location and routing will work over satellite
+        - How interference with terrestrial networks will be managed at scale
+    sources: [3gpp, fcc, itu-rr]
+    related:
+      - technology:leo-satellite-constellations
+      - band:satellite-l-and-s-band
+      - "USED_IN segment:satellite"
+      - guidance:mutual-aid-and-roaming
+      - "REGULATED_BY regulation:fcc-part-9-911"
+      - course:satellite-communications
+    last_verified: 2026-12-14
+
+  - slug: post-quantum-cryptography
+    name: Post-quantum cryptography
+    category: Emerging technologies
+    summary: Post-quantum cryptography uses new algorithms designed to resist attacks by future quantum computers. NIST published its first post-quantum standards in 2024, and communications networks are beginning long migrations.
+    details:
+      layer: cross
+      what_it_does: Replaces public-key algorithms such as RSA and elliptic-curve cryptography, used in TLS, VPNs, signaling and device authentication, with quantum-resistant algorithms.
+      why_it_matters: Data encrypted today could be recorded and decrypted later if large quantum computers emerge ("harvest now, decrypt later"). Telecom equipment has long lifecycles, so migration planning must start early.
+      role_in_networks: Affects every protocol and device that uses public-key cryptography, including management access, SIM authentication infrastructure and inter-carrier links.
+      related_systems:
+        - TLS, IPsec and SSH
+        - Public key infrastructure and certificates
+        - Hardware security modules
+        - Device firmware signing
+      reliability_considerations: Larger keys and signatures can affect performance and protocol limits. Crypto agility - the ability to change algorithms - reduces future disruption.
+      defensive_practices:
+        - Build a cryptographic inventory
+        - Prioritise systems protecting long-lived sensitive data
+        - Require crypto agility in procurement
+        - Follow NIST, CISA and NSA migration guidance
+      standards_and_resources:
+        - NIST FIPS 203, 204 and 205 (2024)
+        - NIST post-quantum cryptography project
+        - CISA quantum readiness resources
+      maturity: Early deployment
+      opportunities:
+        - Long-term protection of communications confidentiality
+        - Modernisation of cryptographic inventories and practices
+      open_questions:
+        - Timelines for large-scale quantum computers
+        - Performance impacts on constrained devices and signaling
+        - How quickly standards bodies integrate new algorithms into telecom protocols
+    sources: [nist-pqc, cisa-cpg, ietf]
+    related:
+      - "PROTECTED_BY control:encryption-in-transit"
+      - control:technology-lifecycle-management
+      - technology:quantum-key-distribution
+      - org:nist
+      - threat:state-sponsored-intrusion
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: ai-network-automation
+    name: AI-driven network automation
+    category: Emerging technologies
+    summary: Operators are applying machine learning and AI to forecast traffic, detect faults, optimise radio networks and automate routine operations. Done well, this can improve reliability; done poorly, it can make failures spread faster.
+    details:
+      layer: operations
+      what_it_does: Analyses telemetry and alarms to predict failures, correlate events, recommend or execute configuration changes and optimise energy use.
+      why_it_matters: Networks are too large and dynamic for purely manual operation. Automation can shorten outages and reduce human error, which is a major cause of incidents.
+      role_in_networks: Embedded in NOC tooling, RAN intelligent controllers and planning systems.
+      related_systems:
+        - Telemetry and data platforms
+        - Network operations tooling and OSS
+        - RAN intelligent controllers
+        - Intent-based orchestration
+      reliability_considerations: Automated changes need guardrails, staged rollout and human oversight. Models trained on normal conditions may behave unpredictably during unusual events.
+      defensive_practices:
+        - Keep humans in the loop for high-impact changes
+        - Validate and monitor models and protect training data integrity
+        - Apply the NIST AI Risk Management Framework
+        - Log automated decisions for review
+      standards_and_resources:
+        - NIST AI Risk Management Framework
+        - ETSI zero-touch network and service management specifications
+        - CSRIC best practices
+      maturity: Early deployment
+      opportunities:
+        - Faster fault detection and restoration
+        - Energy savings and capacity optimisation
+        - Reduced human error in routine work
+      open_questions:
+        - How to verify and explain automated decisions
+        - How to prevent automation from amplifying failures
+        - Workforce skills needed to supervise AI systems
+    sources: [etsi, nist-csf-2, fcc-csric-best-practices]
+    related:
+      - technology:network-operations-tooling
+      - safety:human-factors-in-operations
+      - safety:change-management-and-maintenance-windows
+      - threat:misconfiguration
+      - material:skilled-workforce
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: 6g-research
+    name: 6G research
+    category: Emerging technologies
+    summary: 6G is the next generation of mobile technology now in research and early standardisation, with 3GPP studies under way and commercial systems widely expected around 2030. Research themes include new spectrum, integrated sensing and AI-native networks.
+    details:
+      layer: cross
+      what_it_does: Explores new radio techniques, upper mid-band and sub-terahertz spectrum, joint communication and sensing, integration with satellites and built-in security and resilience.
+      why_it_matters: Decisions made in research and standards now will shape future networks' security, resilience and supply chains for decades.
+      role_in_networks: Not yet deployed; research is conducted by industry, universities and government programmes, and ITU's IMT-2030 framework sets high-level goals.
+      related_systems:
+        - ITU-R IMT-2030 framework
+        - 3GPP studies and future releases
+        - NSF and industry research programmes
+      reliability_considerations: Designing resilience and security in from the beginning is a stated goal of many 6G programmes.
+      defensive_practices:
+        - Participate in standards development to embed security
+        - Track spectrum studies affecting existing users
+        - Consider supply chain implications early
+      standards_and_resources:
+        - ITU-R IMT-2030 framework
+        - 3GPP 6G studies
+        - NTIA and NSF research resources
+      maturity: Research
+      opportunities:
+        - Integrated sensing and communications
+        - Seamless terrestrial and satellite coverage
+        - Security and resilience by design
+      open_questions:
+        - Which spectrum bands will be made available
+        - What new use cases justify investment
+        - How energy consumption will be managed
+    sources: [itu-rr, 3gpp, ntia]
+    related:
+      - technology:5g-new-radio
+      - org:3gpp
+      - org:nsf
+      - band:ehf
+      - material:radio-spectrum
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: quantum-key-distribution
+    name: Quantum key distribution (QKD)
+    category: Emerging technologies
+    summary: Quantum key distribution uses quantum properties of light to share encryption keys over fibre or free-space links in a way that reveals eavesdropping. U.S. security agencies currently favour post-quantum cryptography over QKD for national security systems.
+    details:
+      layer: transport
+      what_it_does: Sends single photons or weak light pulses over a dedicated link to establish shared keys, which are then used by conventional encryption.
+      why_it_matters: QKD's security rests on physics rather than mathematical hardness, but it requires special hardware, has distance limits and needs trusted relay nodes for long routes.
+      role_in_networks: Used in trials and some research and government networks; not widely deployed in U.S. commercial networks.
+      related_systems:
+        - Optical fibre and DWDM transport
+        - Trusted node infrastructure
+        - Conventional symmetric encryption
+      reliability_considerations: Distance limits, specialised equipment and trusted nodes add cost and operational complexity. NSA has published views that QKD has significant practical limitations.
+      defensive_practices:
+        - Prefer standardised post-quantum cryptography for most uses
+        - Evaluate QKD claims against independent guidance
+        - Protect trusted nodes physically and logically
+      standards_and_resources:
+        - ETSI QKD specifications
+        - ITU-T QKD network recommendations
+        - NIST post-quantum cryptography project (for comparison)
+      maturity: Research
+      opportunities:
+        - Physics-based key exchange for specialised links
+        - Research toward future quantum networks
+      open_questions:
+        - Practical security of real implementations
+        - Cost and scalability of trusted node networks
+        - Role relative to post-quantum cryptography
+    sources: [etsi, itu-t, nist-pqc]
+    related:
+      - technology:post-quantum-cryptography
+      - technology:optical-transport-dwdm
+      - "PROTECTED_BY control:encryption-in-transit"
+      - material:optical-fiber-glass
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: cloud-native-network-functions
+    name: Cloud-native network functions
+    category: Emerging technologies
+    summary: Cloud-native network functions run telecom software as microservices in containers, often on Kubernetes, sometimes on public cloud platforms. The 5G core is designed this way, bringing cloud agility and cloud security challenges.
+    details:
+      layer: core
+      what_it_does: Breaks network functions into small services that can be deployed, scaled and updated independently by automated pipelines.
+      why_it_matters: Speeds up updates and scaling, but introduces dependencies on container platforms, cloud providers and software supply chains.
+      role_in_networks: Increasingly used for 5G cores, IMS and edge computing, including hosted on hyperscale cloud infrastructure.
+      related_systems:
+        - Kubernetes and container platforms
+        - CI/CD pipelines
+        - Public and private cloud infrastructure
+        - Service mesh and observability tools
+      reliability_considerations: Shared platforms and automated pipelines mean a bad update can spread quickly. Dependence on a cloud provider's region adds a new failure domain.
+      defensive_practices:
+        - Follow CISA and NSA Kubernetes hardening guidance
+        - Sign and verify container images and use software bills of materials
+        - Isolate workloads and enforce least privilege
+        - Design for failure across cloud regions and providers
+      standards_and_resources:
+        - 3GPP service-based architecture specifications
+        - CISA and NSA 5G cloud infrastructure security guidance
+        - NIST SP 800-207 Zero Trust Architecture
+      maturity: Commercially deployed
+      opportunities:
+        - Faster feature delivery and scaling
+        - Better automation and observability
+      open_questions:
+        - Concentration risk from cloud providers
+        - Security responsibility between operators and cloud providers
+        - Maturity of telecom-grade reliability on cloud platforms
+    sources: [3gpp, cisa-5g-security, nist-sp-800-207]
+    related:
+      - technology:sdn-and-nfv
+      - technology:mobile-packet-core
+      - threat:cloud-and-virtualization-risks
+      - "PROTECTED_BY control:zero-trust-architecture"
+      - category:cloud-and-content-platforms
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
+
+  - slug: network-digital-twins
+    name: Network digital twins
+    category: Emerging technologies
+    summary: A network digital twin is a detailed software model of a real network used to test changes, plan capacity and rehearse failures without touching live systems.
+    details:
+      layer: operations
+      what_it_does: Combines inventory, topology, configuration and traffic data to simulate network behaviour under changes, failures or attack scenarios.
+      why_it_matters: Testing changes on a twin can prevent configuration errors that cause outages, and simulated disasters help planners identify single points of failure.
+      role_in_networks: Used in planning, change validation and resilience analysis; the Atlas simulation laboratory illustrates the concept with synthetic data.
+      related_systems:
+        - Network inventory and OSS
+        - Simulation and emulation tools
+        - Telemetry platforms
+      reliability_considerations: A twin is only as good as its data; outdated inventory produces misleading results. Twins also contain sensitive network detail and must be protected.
+      defensive_practices:
+        - Keep inventory accurate and synchronised
+        - Restrict access to twin data, which reveals network structure
+        - Validate twin predictions against real events
+      standards_and_resources:
+        - IETF network digital twin concepts
+        - ITU-T digital twin network recommendations
+        - CSRIC best practices
+      maturity: Early deployment
+      opportunities:
+        - Safer change validation
+        - Better disaster and capacity planning
+        - Training environments for operators
+      open_questions:
+        - Fidelity needed for reliable predictions
+        - Cost of maintaining accurate models
+        - Protecting sensitive model data
+    sources: [ietf, itu-t, applied-insight-editorial]
+    related:
+      - safety:single-points-of-failure-analysis
+      - "PROTECTED_BY control:asset-inventory"
+      - technology:ai-network-automation
+      - safety:disaster-recovery-engineering
+      - course:network-science-and-resilience
+    last_verified: 2026-12-14
+
+  - slug: wifi-7
+    name: Wi-Fi 7 (IEEE 802.11be)
+    category: Emerging technologies
+    summary: Wi-Fi 7, based on IEEE 802.11be, adds 320 MHz channels in the 6 GHz band, multi-link operation across bands and higher-order modulation for faster, more reliable wireless LANs.
+    details:
+      layer: access
+      what_it_does: Lets devices use several bands simultaneously (multi-link operation), wider channels and more efficient spectrum use.
+      why_it_matters: Supports multi-gigabit broadband inside homes and enterprises, matching faster fibre and cable services, and improves reliability for latency-sensitive applications.
+      role_in_networks: The newest generation of customer-side and enterprise wireless access.
+      related_systems:
+        - 6 GHz unlicensed spectrum and AFC
+        - Multi-gigabit broadband access
+        - WPA3 security
+      reliability_considerations: Full benefits depend on 6 GHz availability and client support. Unlicensed spectrum remains best-effort.
+      defensive_practices:
+        - Require WPA3 and keep firmware current
+        - Segment IoT devices
+        - Change default credentials on access points
+      standards_and_resources:
+        - IEEE 802.11be
+        - Wi-Fi Alliance Wi-Fi CERTIFIED 7
+        - FCC 6 GHz rules
+      maturity: Commercially deployed
+      opportunities:
+        - Multi-gigabit indoor connectivity
+        - Lower latency for real-time applications
+      open_questions:
+        - Availability of standard-power 6 GHz operation
+        - Coexistence with incumbents and other unlicensed users
+    sources: [ieee-802, fcc-allocations, fcc]
+    related:
+      - technology:wifi-wireless-lan
+      - band:six-ghz-unlicensed
+      - org:ieee
+      - "PROTECTED_BY control:secure-configuration-management"
+      - course:emerging-network-technologies
+    last_verified: 2026-12-14
