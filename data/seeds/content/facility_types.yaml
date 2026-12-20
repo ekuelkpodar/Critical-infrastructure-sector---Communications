@@ -1,0 +1,264 @@
+# Educational profiles of generic communications facility TYPES. Nothing here describes a real site.
+# No names, addresses, coordinates, layouts, equipment inventories, network topologies or security
+# postures of any real facility or organisation are included, by design.
+table: facility_types
+items:
+  - slug: central-offices
+    name: Central offices
+    category: Wireline and cable plant
+    summary: Buildings where telephone and fiber lines from a local area come together and connect to switching, routing and transport equipment. Every wireline customer is served from one.
+    details:
+      purpose: Terminate local copper and fiber lines, house the equipment that switches calls and routes data, and connect local customers to regional and national networks.
+      economic_role: Central offices are the local hubs of wireline networks. Beyond homes and businesses, they often serve cell site backhaul, 911 trunks, alarm circuits and dedicated lines for hospitals, utilities and banks, so a single office can be a shared dependency for many services in its area.
+      services_supported: [Voice telephone service, Fiber and DSL broadband, Business data and private lines, Cell site backhaul, 911 trunks to answering points, Interconnection with other carriers]
+      resource_requirements: [Commercial electric power, DC power plants with battery strings, Standby generators and fuel, Cooling and environmental control, Diverse fiber entrances, Skilled technicians]
+      workforce_roles: [Central office technicians, Outside plant engineers, Power and environmental technicians, Network operations staff, Facilities managers, Security staff]
+      network_functions: [Line termination and access aggregation, Voice switching or IP voice gateways, Routing and Ethernet aggregation, Optical transport, Main distribution frame cross-connects, Interconnection points]
+      environmental_considerations: Offices manage battery and fuel storage, generator emissions and refrigerants under applicable environmental rules. Legacy offices may contain older materials that require careful handling during retirement of copper equipment.
+      reliability_practices: [Redundant power with batteries and generators, Diverse fiber entrances and routes, Change control and maintenance windows, Fire detection and suppression suited to electronics, Alarm monitoring from a network operations center, Restoration priority planning]
+      cybersecurity_requirements: [Maintain an inventory of network elements and their software versions, Separate management networks from customer traffic, Use multifactor authentication for administrative access, Monitor and log configuration changes, Keep tested backups of device configurations, Control vendor and contractor remote access]
+      regulations: [communications-act-1934, fcc-part-4-outage-reporting, calea, fcc-cpni-rules, csric-best-practices, nist-csf-2]
+      resilience_opportunities: [Eliminate shared single points of failure in power and fiber entry, Extend generator fuel autonomy, Raise equipment above flood levels, Migrate to more energy-efficient IP equipment, Exercise restoration with local emergency managers]
+    sources: [cisa-communications-sector, fcc-part4-nors, fcc-csric-best-practices, telcordia-gr-63, applied-insight-editorial]
+    related: ["USED_IN segment:wireline", "DEPENDS_ON_CATEGORY material:electric-power", "DEPENDS_ON_CATEGORY material:backup-fuel-and-batteries", "REGULATED_BY regulation:fcc-part-4-outage-reporting", "safety:backup-power", "incident:nashville-bombing-2020"]
+    last_verified: 2026-12-14
+
+  - slug: cell-sites
+    name: Cell sites
+    category: Wireless
+    summary: Towers, rooftops, poles and indoor systems that hold the antennas and radios connecting mobile devices to a wireless network.
+    details:
+      purpose: Provide radio coverage and capacity to mobile devices in a defined area and connect that traffic to the operator's network over backhaul.
+      economic_role: Cell sites are the visible edge of wireless networks. Their number, placement and spectrum determine coverage and capacity. Sites are often owned by tower companies and shared by several carriers.
+      services_supported: [Mobile voice and data, Wireless 911 calls, Wireless Emergency Alerts, Fixed wireless access, Internet of Things connectivity, Public safety broadband]
+      resource_requirements: [Licensed or shared spectrum, Commercial electric power, Backup batteries and in some cases generators, Fiber or microwave backhaul, Structural support and site leases, Road access for maintenance]
+      workforce_roles: [Tower climbers, Radio frequency engineers, Field technicians, Site acquisition and permitting specialists, Structural engineers, Network operations staff]
+      network_functions: [Radio transmission and reception, Baseband processing, Backhaul connection, Timing and synchronization, Local alarm and environmental monitoring]
+      environmental_considerations: New sites can require environmental and historic preservation review. Operators comply with FCC radio frequency exposure limits and manage batteries and fuel responsibly.
+      reliability_practices: [Backup batteries sized for expected outages, Generators or generator hookups at critical sites, Diverse backhaul where feasible, Remote alarm monitoring, Pre-positioned portable cell sites for disasters, Structural inspections]
+      cybersecurity_requirements: [Restrict and log remote management access, Use encrypted and authenticated backhaul, Protect timing sources against interference, Secure physical access to cabinets, Apply security updates to radio and site equipment, Monitor for unauthorized devices]
+      regulations: [communications-act-1934, mandatory-disaster-response-initiative, fcc-part-4-outage-reporting, fcc-part-10-wea, fcc-part-9-911, csric-best-practices]
+      resilience_opportunities: [Longer-duration backup power, Shared generators and fuel arrangements, Satellite backhaul as a backup path, Hardening against wind and wildfire, Roaming and mutual aid agreements]
+    sources: [fcc, fcc-dirs, cisa-communications-sector, fcc-csric-best-practices, applied-insight-editorial]
+    related: ["USED_IN segment:wireless", "technology:lte-radio-access", "technology:5g-new-radio", "DEPENDS_ON_CATEGORY material:radio-spectrum", "guidance:tower-and-remote-site-protection", "category:tower-and-infrastructure-companies"]
+    last_verified: 2026-12-14
+
+  - slug: mobile-switching-centers
+    name: Mobile switching centers and core sites
+    category: Wireless
+    summary: Facilities that host the mobile core network - the systems that authenticate subscribers, manage sessions and route calls and data between cell sites and other networks.
+    details:
+      purpose: Run the core network functions that keep track of devices, authorise service, route traffic and connect the mobile network to other carriers and the Internet.
+      economic_role: A small number of core sites serve very large areas. Their reliability determines whether whole regions of a network work, so they are built with high redundancy and are managed with careful change control.
+      services_supported: [Mobile voice and messaging, Mobile data sessions, Roaming, 911 call routing from wireless, Wireless Emergency Alert distribution, Interconnection with other networks]
+      resource_requirements: [Redundant electric power, Large backup power systems, Cooling, Diverse high-capacity fiber, Skilled core network engineers, Vendor support]
+      workforce_roles: [Core network engineers, Network operations staff, Security engineers, Data center facilities staff, Vendor support engineers]
+      network_functions: [Subscriber databases and authentication, Session and mobility management, Packet gateways, IMS voice and messaging platforms, Signaling transfer and interconnection, Lawful intercept functions]
+      environmental_considerations: Core sites have data-center-like energy and cooling needs and manage fuel, batteries and refrigerants accordingly.
+      reliability_practices: [Geographic redundancy between core sites, Staged software rollouts with rollback plans, Capacity planning for peak events, Change management and peer review, Disaster recovery testing]
+      cybersecurity_requirements: [Signaling firewalls and monitoring, Strong protection of subscriber databases, Privileged access management, Network segmentation of management planes, Protection of lawful intercept systems, Centralized security logging]
+      regulations: [communications-act-1934, calea, fcc-cpni-rules, fcc-part-4-outage-reporting, fcc-part-9-911, csric-best-practices, nist-csf-2]
+      resilience_opportunities: [Cloud-native redundancy across regions, Automated configuration validation, Independent emergency call paths, Regular failover exercises]
+    sources: [3gpp, cisa-5g-security, fcc-part4-nors, fcc-csric-best-practices, applied-insight-editorial]
+    related: ["USED_IN segment:wireless", "technology:mobile-packet-core", "technology:ims-and-voip", "PROTECTED_BY control:signaling-firewalls", "threat:signaling-protocol-abuse", "incident:att-wireless-outage-2024"]
+    last_verified: 2026-12-14
+
+  - slug: cable-headends-and-hubs
+    name: Cable headends and hubs
+    category: Wireline and cable plant
+    summary: Facilities where a cable operator receives video, connects to the Internet and distributes signals over fiber to neighbourhood nodes.
+    details:
+      purpose: Collect programming and Internet connectivity, process and encode it, and distribute it over the hybrid fiber-coax network.
+      economic_role: Headends serve whole regions; hubs serve groups of neighbourhoods. Together they are the cable network's equivalent of central offices.
+      services_supported: [Cable broadband, Video channels and on-demand content, Voice over IP, Business services, Emergency Alert System insertion]
+      resource_requirements: [Commercial power with backup generators, Satellite receive antennas and fiber feeds, Cooling, Diverse fiber routes, Skilled technicians]
+      workforce_roles: [Headend technicians, Network engineers, Video engineers, Field operations staff, Facilities staff]
+      network_functions: [Video reception and processing, Cable modem termination or distributed access control, Routing and Internet connectivity, Optical distribution to nodes, Alert insertion]
+      environmental_considerations: Headends manage generator fuel, batteries and cooling systems; satellite antenna farms require attention to wind loading.
+      reliability_practices: [Redundant fiber rings between hubs, Generator and battery backup, Remote monitoring, Spare equipment on site, Change management]
+      cybersecurity_requirements: [Secure management of cable modem termination systems, Segmentation of video, data and management networks, Protection of EAS equipment, Logging and monitoring, Secure configuration baselines]
+      regulations: [communications-act-1934, fcc-part-11-eas, fcc-part-4-outage-reporting, fcc-cpni-rules, csric-best-practices]
+      resilience_opportunities: [Distributed access architectures that reduce headend concentration, Longer standby power in the outside plant, Flood-resilient siting, Geographic redundancy for video processing]
+    sources: [cablelabs, fcc-eas, cisa-communications-sector, applied-insight-editorial]
+    related: ["USED_IN segment:cable", "technology:hybrid-fiber-coax", "REGULATED_BY regulation:fcc-part-11-eas", "safety:redundancy-and-diversity", "org:cablelabs"]
+    last_verified: 2026-12-14
+
+  - slug: data-centers
+    name: Data centers
+    category: Interconnection and hosting
+    summary: Buildings designed to house servers, storage and network equipment with reliable power, cooling and connectivity.
+    details:
+      purpose: Provide a controlled environment for computing and network equipment, whether for a single enterprise, many colocation tenants or a cloud provider.
+      economic_role: Data centers host cloud services, content, enterprise applications and increasingly carrier network functions. They drive demand for fiber and power and link the Communications, Information Technology and Energy sectors.
+      services_supported: [Cloud computing, Content hosting and caching, Colocation for carriers and enterprises, Cloud-hosted network functions, Interconnection]
+      resource_requirements: [Large amounts of electric power, Backup generators and uninterruptible power supplies, Cooling and water in some designs, Diverse fiber connectivity, Skilled facilities and network staff]
+      workforce_roles: [Facilities engineers, Critical power technicians, Network engineers, Security officers, Remote hands technicians, Operations managers]
+      network_functions: [Server and storage hosting, Interconnection and cross-connects, Edge routing, Content caching]
+      environmental_considerations: Energy use, water for cooling and generator emissions are the main environmental topics. Operators pursue energy efficiency, alternative cooling and cleaner power procurement.
+      reliability_practices: [Redundant power and cooling paths, Regular generator testing, Maintenance under change control, Fire detection and suppression, Diverse carrier entrances]
+      cybersecurity_requirements: [Physical access control and visitor management, Segmentation of building management systems, Security monitoring, Tenant isolation, Secure remote management]
+      regulations: [nist-csf-2, iso-27001, iso-22301, cisa-cpg]
+      resilience_opportunities: [On-site energy storage, Diverse utility feeds, Cooling designs that reduce water dependence, Regional redundancy across facilities]
+    sources: [cisa-communications-sector, iso-27001, iso-22301, applied-insight-editorial]
+    related: ["category:data-centers-and-colocation", "segment:internet-core", "DEPENDS_ON_CATEGORY material:electric-power", "RELATED_TO sector:information-technology", "RELATED_TO sector:energy", "guidance:controlled-access"]
+    last_verified: 2026-12-14
+
+  - slug: internet-exchange-points
+    name: Internet exchange points
+    category: Interconnection and hosting
+    summary: Shared switching fabrics where many networks connect to exchange traffic directly with one another.
+    details:
+      purpose: Allow networks to peer efficiently at a common location, keeping traffic local and adding route diversity.
+      economic_role: Exchanges lower the cost of interconnection and improve performance. They are usually hosted in data centers or carrier hotels, so their resilience depends on those buildings.
+      services_supported: [Public peering, Route server services, Private interconnects, Content delivery, Local Internet traffic exchange]
+      resource_requirements: [Space in data centers or carrier hotels, Reliable power, Switching equipment, Fiber connectivity, Network engineering staff]
+      workforce_roles: [Network engineers, Operations staff, Member relations staff]
+      network_functions: [Layer 2 switching fabric, Route servers, Monitoring and statistics]
+      environmental_considerations: Exchanges share the environmental footprint of their host facilities.
+      reliability_practices: [Redundant switches and links, Multiple sites within a metro area, Maintenance coordination with members, Monitoring of traffic and errors]
+      cybersecurity_requirements: [Route filtering and RPKI validation on route servers, Protection against traffic floods, Port security on the fabric, Secure management access]
+      regulations: [nist-sp-800-189, nist-csf-2]
+      resilience_opportunities: [Geographic diversity of exchange sites, Adoption of MANRS actions, Engagement with members on diverse connectivity]
+    sources: [manrs, nist-sp-800-189, ietf, applied-insight-editorial]
+    related: ["technology:internet-exchange-peering", "segment:internet-core", "category:internet-exchange-and-peering", "PROTECTED_BY control:rpki-route-origin-validation", "PROTECTED_BY control:bgp-route-filtering", "threat:bgp-hijacking-and-route-leaks"]
+    last_verified: 2026-12-14
+
+  - slug: cable-landing-stations
+    name: Cable landing stations
+    category: Undersea and satellite
+    summary: Coastal facilities where submarine cables come ashore, receive power and connect to terrestrial networks.
+    details:
+      purpose: Terminate submarine cables, supply power to undersea repeaters, and connect cable capacity to backhaul networks leading inland.
+      economic_role: Landing stations are the gateways of international connectivity. A relatively small number of them carry a large share of a country's international traffic, which makes route and landing diversity a national resilience concern.
+      services_supported: [International Internet transport, International voice, Wholesale capacity, Connectivity for islands and territories]
+      resource_requirements: [Reliable electric power with backup, Power feed equipment, Diverse backhaul fiber, Specialised technicians, Coastal permits and licenses]
+      workforce_roles: [Landing station technicians, Submarine network engineers, Power engineers, Security staff]
+      network_functions: [Power feeding for the cable, Submarine line terminal equipment, Optical transport to inland sites, Monitoring of cable health]
+      environmental_considerations: Coastal siting raises exposure to storms, flooding and sea-level rise; cable routes near shore must respect sensitive habitats and other seabed uses.
+      reliability_practices: [Backup power and fuel, Diverse backhaul routes, Coordination with cable repair arrangements, Continuous monitoring]
+      cybersecurity_requirements: [Strong physical access controls, Secure management of line terminal equipment, Segmented management networks, Monitoring and logging, Vetting of personnel and contractors]
+      regulations: [communications-act-1934, fcc-part-4-outage-reporting, nist-csf-2, csric-best-practices]
+      resilience_opportunities: [Additional landing points and routes, Flood and storm hardening, Inland backhaul diversity, International cooperation on repair capacity]
+    sources: [fcc, icpc, cisa-communications-sector, applied-insight-editorial]
+    related: ["USED_IN segment:undersea-cables", "technology:submarine-cable-systems", "threat:physical-attacks-and-cable-damage", "safety:geographic-route-diversity", "org:icpc", "incident:red-sea-cable-cuts-2024"]
+    last_verified: 2026-12-14
+
+  - slug: satellite-earth-stations
+    name: Satellite earth stations
+    category: Undersea and satellite
+    summary: Ground facilities with large antennas that communicate with satellites, including gateways, teleports and telemetry, tracking and command stations.
+    details:
+      purpose: Link satellites to terrestrial networks, control spacecraft and distribute content via satellite.
+      economic_role: Earth stations are essential to every satellite service; without them satellites cannot connect users to the Internet, voice networks or broadcasters.
+      services_supported: [Satellite broadband gateways, Video uplink and distribution, Telemetry tracking and command, Government and maritime connectivity]
+      resource_requirements: [Licensed spectrum and FCC earth station authorisation, Large antennas and radio equipment, Reliable power, Fiber connectivity, Skilled engineers]
+      workforce_roles: [Satellite engineers, RF technicians, Network operations staff, Spacecraft controllers, Security staff]
+      network_functions: [Uplink and downlink radio, Modems and baseband processing, Gateway routing to terrestrial networks, Spacecraft command and control]
+      environmental_considerations: Sites may need clear sky views, protection from radio interference and consideration of wind and snow loads on antennas.
+      reliability_practices: [Site diversity to overcome rain fade, Redundant antennas and electronics, Backup power, Interference monitoring]
+      cybersecurity_requirements: [Protect command and control links with strong authentication and encryption, Segment management systems, Monitor for interference and jamming, Secure terminal management systems, Supply chain review of ground equipment]
+      regulations: [communications-act-1934, nist-csf-2, cisa-cpg]
+      resilience_opportunities: [Geographic diversity of gateways, Hardening against jamming, Backup command stations]
+    sources: [fcc, itu-rr, cisa-communications-sector, applied-insight-editorial]
+    related: ["USED_IN segment:satellite", "category:satellite-ground-segment-services", "threat:rf-interference-and-jamming", "incident:viasat-ka-sat-2022", "material:orbital-slots-and-launch"]
+    last_verified: 2026-12-14
+
+  - slug: broadcast-transmitter-sites
+    name: Broadcast transmitter sites
+    category: Broadcasting
+    summary: Sites with towers, antennas and transmitters that send radio and television signals over the air.
+    details:
+      purpose: Transmit broadcast signals to the public over a station's licensed coverage area.
+      economic_role: Transmitter sites are where a station's signal reaches its audience. For emergency alerts, they are the last link to battery radios and televisions.
+      services_supported: [AM and FM radio, Over-the-air television, Emergency Alert System broadcasts, Datacasting]
+      resource_requirements: [FCC license and spectrum, Tower or mountaintop space, Reliable power and backup generators, Studio-to-transmitter links, Broadcast engineers]
+      workforce_roles: [Broadcast engineers, Tower crews, IT and automation staff]
+      network_functions: [Transmitters and antennas, Studio-to-transmitter link reception, Remote control and monitoring, EAS monitoring and relay]
+      environmental_considerations: Remote and mountaintop sites face wildfire, ice and access challenges; operators comply with RF exposure limits and manage fuel storage.
+      reliability_practices: [Backup transmitters and antennas, Generators with fuel plans, Redundant links from studios, Remote monitoring]
+      cybersecurity_requirements: [Keep EAS and remote control equipment patched and off the open Internet, Change default credentials, Segment station networks, Monitor for unauthorised access]
+      regulations: [communications-act-1934, fcc-part-11-eas, nist-csf-2]
+      resilience_opportunities: [Longer fuel autonomy, Hardened sites for primary entry point stations, Shared facilities among stations, Wildfire hardening]
+    sources: [fcc-eas, fema-ipaws, cisa-communications-sector, applied-insight-editorial]
+    related: ["USED_IN segment:broadcasting", "technology:broadcast-transmission-systems", "REGULATED_BY regulation:fcc-part-11-eas", "guidance:emergency-alert-and-warning", "category:tower-and-infrastructure-companies"]
+    last_verified: 2026-12-14
+
+  - slug: network-operations-centers
+    name: Network operations centers
+    category: Operations
+    summary: Control rooms where carriers monitor network health, manage alarms, coordinate repairs and respond to outages around the clock.
+    details:
+      purpose: Provide continuous visibility of network performance and coordinate the detection, diagnosis and restoration of problems.
+      economic_role: NOCs are the nerve centers of network operations. During disasters they coordinate with emergency managers and other carriers.
+      services_supported: [Fault management, Performance monitoring, Outage coordination, Maintenance scheduling, Customer impact assessment]
+      resource_requirements: [Reliable power, Diverse connectivity, Monitoring and ticketing tools, Trained staff on shifts, Backup facilities]
+      workforce_roles: [NOC technicians and engineers, Shift supervisors, Incident managers, Security operations liaisons]
+      network_functions: [Alarm aggregation, Event correlation, Remote configuration, Trouble ticketing, Outage reporting]
+      environmental_considerations: NOCs are office-like environments that need resilient power and cooling for operations equipment.
+      reliability_practices: [Geographically separate backup NOC, Out-of-band access to network elements, Runbooks and escalation procedures, Shift handover practices]
+      cybersecurity_requirements: [Strong authentication and privileged access management, Out-of-band management, Logging of operator actions, Protection of monitoring tools as critical systems]
+      regulations: [fcc-part-4-outage-reporting, nist-csf-2, csric-best-practices]
+      resilience_opportunities: [Automation of routine responses, Network digital twins for training, Joint exercises with emergency managers]
+    sources: [fcc-csric-best-practices, fcc-part4-nors, nist-csf-2, applied-insight-editorial]
+    related: ["technology:network-operations-tooling", "safety:alarm-and-event-management", "PROTECTED_BY control:out-of-band-management", "safety:human-factors-in-operations", "incident:facebook-bgp-outage-2021"]
+    last_verified: 2026-12-14
+
+  - slug: public-safety-answering-points
+    name: Public safety answering points
+    category: Public safety
+    summary: 911 call centers where trained telecommunicators answer emergency calls and dispatch police, fire and emergency medical services.
+    details:
+      purpose: Receive 911 calls, texts and data, determine the nature and location of emergencies, and dispatch responders.
+      economic_role: Answering points are operated mainly by state and local governments and are a key junction between the Communications and Emergency Services sectors.
+      services_supported: [911 call answering, Text-to-911, Dispatch of responders, Radio communications with responders, Coordination with neighbouring centers]
+      resource_requirements: [Reliable 911 network connectivity, Backup power, Call handling and dispatch systems, Radio consoles, Trained telecommunicators, Backup facility]
+      workforce_roles: [Public safety telecommunicators, Supervisors, 911 coordinators, IT and radio technicians, GIS specialists]
+      network_functions: [Call handling, Location display, Computer-aided dispatch, Radio dispatch, Call recording]
+      environmental_considerations: Centers must remain operational during disasters and are often built to higher resilience standards.
+      reliability_practices: [Backup answering points and call rerouting, Redundant 911 trunks or ESInet connections, Backup power, Staffing plans for surges]
+      cybersecurity_requirements: [Ransomware preparedness with offline backups, Network segmentation of call handling systems, Multifactor authentication, Security awareness training, Incident response plans]
+      regulations: [fcc-part-9-911, kari-law-ray-baums-act, nist-csf-2, cisa-cpg, circia]
+      resilience_opportunities: [Transition to NG911 with interoperability, Regional backup arrangements, Cybersecurity assessments]
+    sources: [fcc-911, national-911-program, cisa-ecd, nena, applied-insight-editorial]
+    related: ["USED_IN segment:public-safety-communications", "technology:ng911-esinet", "RELATED_TO sector:emergency-services", "REGULATED_BY regulation:fcc-part-9-911", "threat:ransomware", "guidance:ng911-continuity"]
+    last_verified: 2026-12-14
+
+  - slug: fiber-huts-and-regeneration-sites
+    name: Fiber huts and regeneration sites
+    category: Wireline and cable plant
+    summary: Small shelters along long-haul fiber routes and in access networks that amplify or regenerate optical signals and house aggregation equipment.
+    details:
+      purpose: Amplify or regenerate optical signals over long distances and aggregate local fiber connections.
+      economic_role: These modest buildings make long-distance fiber transport possible and are often in remote locations along highways and railroads.
+      services_supported: [Long-haul transport, Regional backhaul, Fiber access aggregation]
+      resource_requirements: [Electric power with batteries and generators, Environmental control, Fiber connectivity, Road access]
+      workforce_roles: [Field technicians, Transport engineers, Power technicians]
+      network_functions: [Optical amplification, Signal regeneration, Add-drop multiplexing, Access aggregation]
+      environmental_considerations: Remote sites face weather exposure, wildfire and flood risk; batteries and fuel require proper handling.
+      reliability_practices: [Backup batteries and generators, Remote monitoring, Route diversity]
+      cybersecurity_requirements: [Physical security and intrusion alarms, Secure remote management, Monitoring of environmental systems]
+      regulations: [fcc-part-4-outage-reporting, csric-best-practices]
+      resilience_opportunities: [Hardened enclosures, Longer backup power, Diverse routing]
+    sources: [cisa-communications-sector, fcc-csric-best-practices, applied-insight-editorial]
+    related: ["USED_IN segment:wireline", "technology:optical-transport-dwdm", "guidance:tower-and-remote-site-protection", "threat:physical-attacks-and-cable-damage", "safety:geographic-route-diversity"]
+    last_verified: 2026-12-14
+
+  - slug: carrier-hotels
+    name: Carrier hotels
+    category: Interconnection and hosting
+    summary: Buildings where many carriers and networks colocate equipment and interconnect, often in dense urban areas.
+    details:
+      purpose: Provide neutral space for networks to interconnect with each other, cloud providers and enterprises.
+      economic_role: Carrier hotels concentrate interconnection in a metropolitan area, making them highly efficient but also shared dependencies for many networks.
+      services_supported: [Interconnection, Colocation, Internet exchange hosting, Wholesale transport]
+      resource_requirements: [Large power capacity, Cooling, Many fiber entrances, Security staff]
+      workforce_roles: [Facilities engineers, Remote hands technicians, Security officers, Network engineers]
+      network_functions: [Meet-me rooms, Cross-connects, Colocated carrier equipment]
+      environmental_considerations: Dense equipment drives significant power and cooling demand.
+      reliability_practices: [Redundant power and cooling, Multiple fiber entrances, Change coordination among tenants]
+      cybersecurity_requirements: [Physical access control, Visitor management, Segmentation of building systems]
+      regulations: [nist-csf-2, iso-27001, iso-22301]
+      resilience_opportunities: [Diverse interconnection across multiple buildings, Tenant planning for alternative sites]
+    sources: [cisa-communications-sector, applied-insight-editorial]
+    related: ["category:data-centers-and-colocation", "segment:internet-core", "safety:single-points-of-failure-analysis", "guidance:controlled-access", "DEPENDS_ON_CATEGORY material:electric-power"]
+    last_verified: 2026-12-14

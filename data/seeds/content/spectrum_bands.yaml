@@ -1,0 +1,1042 @@
+table: spectrum_bands
+items:
+  - slug: vlf
+    name: Very low frequency (VLF)
+    category: ITU band designation
+    summary: VLF is the ITU name for radio frequencies from 3 to 30 kHz. These very long waves travel great distances close to the Earth's surface and can reach a short way into seawater, which makes them useful for specialised long-range and naval signalling rather than everyday communications.
+    low_hz: 3000
+    high_hz: 30000
+    itu_designation: VLF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 3-30 kHz (wavelengths of 100 km down to 10 km)
+      propagation: Signals travel in the guide formed between the Earth's surface and the lower ionosphere, so they can cover very long distances with stable, predictable behaviour. They penetrate a few metres into seawater. Antennas must be physically very large to radiate efficiently, and the narrow bandwidth available limits data rates to very low values.
+      primary_services:
+        - Long-range naval and strategic communications, including signalling to submerged vessels
+        - Scientific uses such as monitoring of lightning and ionospheric conditions
+        - Historical radionavigation systems
+      us_allocation_notes: In the United States the band is used mainly by federal users and is coordinated through NTIA, with the FCC responsible for any non-federal use. The national table of allocations is published by both agencies.
+      critical_infrastructure_role: VLF is not part of commercial communications networks, but it illustrates why the full spectrum is a strategic national resource. Its reliability for long-range signalling makes it relevant to national security communications that the Communications Sector supports.
+      interference_and_resilience: Natural noise from lightning dominates this part of the spectrum. Because transmitters are large, fixed installations, physical protection and power continuity at those sites matter more than spectrum congestion.
+      standards_and_resources:
+        - ITU Radio Regulations (frequency bands and allocations)
+        - NTIA United States Frequency Allocations chart
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [itu-rr, ntia-spectrum-chart, fcc-allocations]
+    related:
+      - material:radio-spectrum
+      - band:lf
+      - "REGULATED_BY regulation:communications-act-1934"
+      - org:ntia
+      - org:itu
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: lf
+    name: Low frequency (LF)
+    category: ITU band designation
+    summary: LF is the ITU name for frequencies from 30 to 300 kHz. Signals follow the curve of the Earth as ground waves and are used for time signals, some navigation beacons and long-range services that need stable rather than fast links.
+    low_hz: 30000
+    high_hz: 300000
+    itu_designation: LF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 30-300 kHz
+      propagation: Ground-wave propagation dominates, giving reliable coverage of hundreds to over a thousand kilometres that varies little between day and night. Antennas are large, and bandwidth is narrow.
+      primary_services:
+        - Standard time and frequency broadcasts, such as the NIST radio station WWVB at 60 kHz that sets radio-controlled clocks
+        - Aeronautical and maritime radionavigation beacons
+        - Historical long-range navigation systems such as LORAN-C, which the United States terminated in 2010
+      us_allocation_notes: Allocations are shown in the national table maintained jointly by NTIA (federal) and the FCC (non-federal). Much of the band supports government time, navigation and fixed services.
+      critical_infrastructure_role: LF time signals and long-range navigation are examples of terrestrial alternatives and complements to satellite timing, a recurring theme in national discussions about timing resilience for communications and other sectors.
+      interference_and_resilience: Atmospheric noise and man-made electrical noise can degrade reception. Terrestrial LF signals are much stronger at the receiver than satellite navigation signals, which is one reason they are discussed as a backup layer for timing.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - NTIA United States Frequency Allocations chart
+        - NIST Time and Frequency Division information on WWVB
+    sources: [itu-rr, ntia-spectrum-chart, fcc-allocations]
+    related:
+      - material:radio-spectrum
+      - material:timing-signals-gnss
+      - technology:timing-and-synchronization
+      - "PROTECTED_BY control:timing-resilience"
+      - band:mf
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: mf
+    name: Medium frequency (MF)
+    category: ITU band designation
+    summary: MF is the ITU name for 300 kHz to 3 MHz. It is best known as the home of AM radio broadcasting and also carries maritime distress and safety services.
+    low_hz: 300000
+    high_hz: 3000000
+    itu_designation: MF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 300 kHz-3 MHz
+      propagation: By day, signals travel mainly as ground waves over tens to a few hundred kilometres. At night the lower ionosphere weakens and sky-wave reflection lets signals travel much further, which extends coverage but also causes long-distance interference between stations.
+      primary_services:
+        - AM radio broadcasting (about 535-1705 kHz in the United States)
+        - Maritime distress and safety communications, including 2182 kHz and the NAVTEX maritime safety information service at 518 kHz
+        - Aeronautical non-directional beacons
+        - Amateur radio (160-metre band)
+      us_allocation_notes: Broadcasting and most maritime use are licensed by the FCC; federal uses are coordinated through NTIA. Night-time propagation is the reason many AM stations must reduce power or change antenna patterns after sunset under FCC rules.
+      critical_infrastructure_role: MF broadcasting is a long-standing channel for public warning. Its wide coverage and simple receivers keep it relevant during disasters when other networks are degraded.
+      interference_and_resilience: Electrical noise from power lines, lighting and electronics has raised the background noise level for AM reception over time. Night-time sky-wave interference is managed through station power and pattern limits rather than receiver technology.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+        - NTIA United States Frequency Allocations chart
+    sources: [itu-rr, fcc-allocations, ntia-spectrum-chart]
+    related:
+      - band:am-broadcast-band
+      - "USED_IN segment:broadcasting"
+      - material:radio-spectrum
+      - technology:broadcast-transmission-systems
+      - "REGULATED_BY regulation:fcc-part-11-eas"
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: hf
+    name: High frequency (HF, shortwave)
+    category: ITU band designation
+    summary: HF, often called shortwave, covers 3 to 30 MHz. Signals bounce off the ionosphere and can cross continents and oceans without any infrastructure in between, which makes HF a valued backup for emergency and long-distance communications.
+    low_hz: 3000000
+    high_hz: 30000000
+    itu_designation: HF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 3-30 MHz
+      propagation: Sky waves refract off ionospheric layers and return to Earth hundreds to thousands of kilometres away. Which frequencies work best changes with time of day, season and the roughly 11-year solar cycle, and solar events can disrupt HF for hours.
+      primary_services:
+        - International shortwave broadcasting
+        - Long-range aeronautical communications over oceans and remote areas
+        - Maritime communications
+        - Amateur radio, including emergency communications support
+        - Government and emergency backup networks, such as the CISA SHARES HF radio program
+      us_allocation_notes: The band is finely divided among federal and non-federal services. Non-federal licensing is by the FCC; federal assignments are managed through NTIA. International coordination is particularly important because HF signals routinely cross borders.
+      critical_infrastructure_role: HF requires no terrestrial or satellite infrastructure between stations, so it remains available when fibre, cellular and satellite services fail. Federal and state emergency planners use HF as a last-resort channel for continuity of communications.
+      interference_and_resilience: Space weather is the main natural hazard to HF. Planning for several frequencies, practising regularly and knowing current propagation conditions are standard resilience practices.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - CISA emergency communications resources (SHARES)
+        - NTIA United States Frequency Allocations chart
+    sources: [itu-rr, cisa-ecd, ntia-spectrum-chart]
+    related:
+      - material:radio-spectrum
+      - "USED_IN segment:public-safety-communications"
+      - guidance:emergency-communications-interoperability
+      - guidance:deployable-communications-assets
+      - org:cisa
+      - threat:severe-weather-and-natural-hazards
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: vhf
+    name: Very high frequency (VHF)
+    category: ITU band designation
+    summary: VHF covers 30 to 300 MHz. Signals travel mostly in straight lines to the horizon, which suits FM radio, some television channels, aviation and marine radio, and many public safety and business radio systems.
+    low_hz: 30000000
+    high_hz: 300000000
+    itu_designation: VHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 30-300 MHz
+      propagation: Mainly line-of-sight, extended slightly beyond the visual horizon by atmospheric bending. Signals diffract around hills and buildings better than higher frequencies, so one tower can cover a wide area with modest power.
+      primary_services:
+        - FM radio broadcasting (88-108 MHz)
+        - VHF television channels 2-13
+        - Aeronautical communications and navigation (108-137 MHz)
+        - Maritime VHF radio (about 156-162 MHz)
+        - Land mobile radio for public safety, utilities and business (about 150-174 MHz)
+        - NOAA Weather Radio (162.400-162.550 MHz)
+      us_allocation_notes: Shared between federal users (coordinated by NTIA) and non-federal users licensed by the FCC. Non-federal land mobile systems below 512 MHz were required to move to narrowband 12.5 kHz equipment by 1 January 2013 to use the spectrum more efficiently.
+      critical_infrastructure_role: VHF carries many of the services people depend on in an emergency, from weather radio and broadcast warnings to the radios used by firefighters, pilots and mariners.
+      interference_and_resilience: Range is good but bandwidth is limited, so VHF is used for voice and low-rate data. Interference is typically managed through frequency coordination, and resilience through tower site hardening and backup power.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+        - NTIA United States Frequency Allocations chart
+    sources: [itu-rr, fcc-allocations, ntia-spectrum-chart]
+    related:
+      - band:fm-broadcast-band
+      - band:aviation-and-maritime-vhf
+      - band:land-mobile-vhf-uhf
+      - material:radio-spectrum
+      - technology:land-mobile-radio
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: uhf
+    name: Ultra high frequency (UHF)
+    category: ITU band designation
+    summary: UHF covers 300 MHz to 3 GHz and is the busiest part of the spectrum for consumer services. Most cellular networks, GPS, 2.4 GHz Wi-Fi, Bluetooth, UHF television and many public safety radio systems operate here.
+    low_hz: 300000000
+    high_hz: 3000000000
+    itu_designation: UHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 300 MHz-3 GHz
+      propagation: Line-of-sight with useful penetration into buildings, especially toward the lower end. Lower UHF frequencies cover wide areas from each site, while upper UHF frequencies carry more capacity over shorter distances. Antennas are small enough for handheld devices.
+      primary_services:
+        - Cellular mobile broadband (600 MHz, 700 MHz, 850 MHz, AWS, PCS and 2.5 GHz bands)
+        - UHF television broadcasting (channels 14-36 after the broadcast incentive auction)
+        - Satellite navigation (GPS and other GNSS in the L-band)
+        - Mobile satellite services in the L- and S-bands
+        - Unlicensed Wi-Fi and Bluetooth in the 2.4 GHz band
+        - Land mobile radio, including public safety systems
+      us_allocation_notes: The FCC has auctioned large portions of UHF for commercial mobile service since the 1990s, and many federal bands are shared with or have been relocated to make room for commercial use, coordinated with NTIA.
+      critical_infrastructure_role: UHF is the workhorse band for mobile communications. Its balance of coverage and capacity makes it central to nationwide wireless networks, the FirstNet public safety network and GPS timing that many other sectors use.
+      interference_and_resilience: Heavy use means coordination and interference management are constant. Satellite navigation signals in this range are very weak by the time they reach the ground, so receivers can be disrupted by interference, which is why timing resilience is a recurring recommendation.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - 3GPP specifications for LTE and 5G NR frequency bands
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [itu-rr, 3gpp, fcc-allocations, ntia-spectrum-chart]
+    related:
+      - material:radio-spectrum
+      - "USED_IN segment:wireless"
+      - band:700-mhz-band
+      - band:gnss-l-band
+      - technology:lte-radio-access
+      - threat:rf-interference-and-jamming
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: shf
+    name: Super high frequency (SHF)
+    category: ITU band designation
+    summary: SHF covers 3 to 30 GHz, often called the centimetre-wave range. It hosts 5G mid-band spectrum, newer Wi-Fi bands, microwave backhaul links, radar and most commercial satellite communications.
+    low_hz: 3000000000
+    high_hz: 30000000000
+    itu_designation: SHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 3-30 GHz
+      propagation: Strictly line-of-sight, with less ability to bend around obstacles or penetrate buildings than UHF. Wide channels are available, supporting high data rates. Above roughly 10 GHz, heavy rain increasingly weakens signals (rain fade).
+      primary_services:
+        - 5G mid-band mobile broadband (CBRS, 3.45 GHz and C-band)
+        - Unlicensed Wi-Fi at 5 GHz and 6 GHz
+        - Fixed point-to-point microwave links for backhaul and utility networks
+        - Satellite communications in C-, Ku- and Ka-bands
+        - Weather, aviation and defence radar
+      us_allocation_notes: Large parts of SHF have been repurposed or shared in recent years, including CBRS three-tier sharing, the C-band auction (Auction 107) and opening of the 6 GHz band for unlicensed use in 2020. Federal radar bands are coordinated through NTIA.
+      critical_infrastructure_role: SHF provides the capacity layer for modern networks, both on the ground and in space. Microwave links in this range also serve as diverse backup paths for fibre.
+      interference_and_resilience: Coexistence between new commercial services and incumbent radars, satellite earth stations and fixed links is managed through technical rules, exclusion zones and automated coordination systems. Rain fade is managed through link margins and site diversity.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - 3GPP 5G NR frequency band specifications
+        - NTIA United States Frequency Allocations chart
+    sources: [itu-rr, 3gpp, ntia-spectrum-chart, fcc-allocations]
+    related:
+      - material:radio-spectrum
+      - band:c-band-3-7-ghz
+      - band:cbrs-3-5-ghz
+      - band:satellite-ku-band
+      - technology:microwave-backhaul
+      - category:spectrum-management-and-engineering
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: ehf
+    name: Extremely high frequency (EHF)
+    category: ITU band designation
+    summary: EHF covers 30 to 300 GHz, the millimetre-wave range. It offers very wide channels for very high capacity, but signals travel only short distances and are easily blocked by walls, foliage and rain.
+    low_hz: 30000000000
+    high_hz: 300000000000
+    itu_designation: EHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 30-300 GHz
+      propagation: Very short range and strictly line-of-sight. Atmospheric gases absorb some frequencies strongly, notably oxygen around 60 GHz, and rain causes significant attenuation. Highly directional antennas and beamforming are used to overcome path loss.
+      primary_services:
+        - 5G millimetre-wave mobile broadband (37, 39 and 47 GHz bands)
+        - High-capacity point-to-point links, such as the 70/80 GHz E-band
+        - Unlicensed short-range links around 60 GHz
+        - Satellite feeder links and scientific uses including radio astronomy and Earth observation
+      us_allocation_notes: The FCC has auctioned millimetre-wave spectrum for 5G in several auctions between 2018 and 2020. Some bands, such as the lower 37 GHz band, involve sharing between federal and non-federal users, coordinated with NTIA.
+      critical_infrastructure_role: EHF provides very high capacity in dense areas and fast deployable wireless links that can substitute for fibre over short distances, for example during restoration after damage.
+      interference_and_resilience: Short range limits interference between distant users, so dense reuse is possible. Weather and physical blockage are the main reliability concerns, managed with dense site grids, fallback to lower bands and link margins.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - 3GPP 5G NR frequency range 2 specifications
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [itu-rr, 3gpp, fcc-allocations]
+    related:
+      - material:radio-spectrum
+      - band:mmwave-24-47-ghz
+      - technology:5g-new-radio
+      - technology:fixed-wireless-access
+      - "USED_IN segment:wireless"
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: am-broadcast-band
+    name: AM broadcast band
+    category: Broadcasting
+    summary: The AM broadcast band in the United States runs from 535 to 1705 kHz, with station channels from 540 to 1700 kHz. AM radio's wide coverage and simple receivers make it an important channel for news and emergency warnings.
+    low_hz: 535000
+    high_hz: 1705000
+    itu_designation: MF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 535-1705 kHz (stations on 10 kHz channels from 540 to 1700 kHz, including the expanded band above 1605 kHz)
+      propagation: Ground-wave coverage by day reaches tens to a few hundred kilometres depending on power, frequency and soil conductivity. At night sky-wave reflection can carry signals hundreds of kilometres, so stations share channels under rules that limit night-time interference.
+      primary_services:
+        - Commercial and noncommercial AM radio broadcasting
+        - Distribution of Emergency Alert System messages
+      us_allocation_notes: Licensed by the FCC under its broadcast rules. Stations are classified by protection and power, and many must change power or antenna pattern at sunset. The FCC has pursued AM revitalization proceedings, including authorisation of FM translators to rebroadcast AM stations.
+      critical_infrastructure_role: Many stations in FEMA's National Public Warning System (Primary Entry Point stations), which carry presidential and national alerts, are AM stations equipped with backup power and protective measures. AM's reach and the ubiquity of receivers make it valuable when other networks are down.
+      interference_and_resilience: Electrical noise from modern electronics and some vehicle electrical systems can degrade AM reception. Transmitter sites need protected power, fuel and physical security to stay on air during disasters.
+      standards_and_resources:
+        - FCC broadcast radio rules and AM revitalization proceedings
+        - FEMA Integrated Public Alert and Warning System (IPAWS)
+        - FCC Emergency Alert System (47 CFR Part 11)
+    sources: [fcc-allocations, fema-ipaws, fcc-eas]
+    related:
+      - band:mf
+      - "USED_IN segment:broadcasting"
+      - technology:broadcast-transmission-systems
+      - technology:emergency-alerting-systems
+      - facility:broadcast-transmitter-sites
+      - "REGULATED_BY regulation:fcc-part-11-eas"
+      - guidance:emergency-alert-and-warning
+    last_verified: 2026-12-14
+
+  - slug: fm-broadcast-band
+    name: FM broadcast band
+    category: Broadcasting
+    summary: FM radio in the United States uses 88 to 108 MHz. It offers better audio quality and less noise than AM over a regional coverage area, and the lower part of the band is reserved for noncommercial educational stations.
+    low_hz: 88000000
+    high_hz: 108000000
+    itu_designation: VHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 88-108 MHz (100 channels of 200 kHz; 88-92 MHz reserved for noncommercial educational stations)
+      propagation: Line-of-sight with some extension beyond the horizon, giving coverage of a metropolitan area or region from a tall tower. Coverage is consistent day and night.
+      primary_services:
+        - Commercial and noncommercial FM broadcasting
+        - Low-power FM community stations and FM translators
+        - Digital HD Radio hybrid transmissions alongside analogue signals
+        - Emergency Alert System message relay
+      us_allocation_notes: Licensed by the FCC. The FCC created the low-power FM service in 2000 for small community stations. HD Radio (in-band on-channel digital audio) is authorised as a voluntary addition to analogue FM.
+      critical_infrastructure_role: FM stations are a primary path for EAS messages and local emergency information, and many vehicles and portable radios can receive them without any network connection.
+      interference_and_resilience: Stations are protected through spacing and power rules. Resilience depends on transmitter site power, studio-to-transmitter links and backup studios.
+      standards_and_resources:
+        - FCC FM radio broadcast rules
+        - FCC Emergency Alert System (47 CFR Part 11)
+        - NTIA United States Frequency Allocations chart
+    sources: [fcc-allocations, fcc-eas, ntia-spectrum-chart]
+    related:
+      - band:vhf
+      - "USED_IN segment:broadcasting"
+      - technology:broadcast-transmission-systems
+      - facility:broadcast-transmitter-sites
+      - "REGULATED_BY regulation:fcc-part-11-eas"
+      - course:broadcasting-and-emergency-alerting
+    last_verified: 2026-12-14
+
+  - slug: vhf-uhf-television
+    name: VHF and UHF television bands
+    category: Broadcasting
+    summary: Over-the-air television uses VHF channels 2-13 and UHF channels 14-36. Since the 2009 transition, U.S. full-power stations broadcast digitally, and after the broadcast incentive auction the upper UHF channels were repurposed for mobile broadband.
+    low_hz: 54000000
+    high_hz: 608000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "VHF low 54-88 MHz (channels 2-6), VHF high 174-216 MHz (channels 7-13), UHF 470-608 MHz (channels 14-36); 6 MHz per channel"
+      propagation: Line-of-sight from tall transmitter towers, covering a market area. VHF reaches further and diffracts better; UHF works better with small indoor antennas.
+      primary_services:
+        - Digital television broadcasting (ATSC 1.0 and the voluntary next-generation ATSC 3.0 standard)
+        - Datacasting and emergency information
+        - Low-power TV and translator stations
+        - Unlicensed TV white space devices and licensed wireless microphones on vacant channels, under FCC rules
+      us_allocation_notes: Full-power U.S. stations completed the digital transition in June 2009. The broadcast incentive auction (Auction 1000, concluded in 2017) reallocated 614-698 MHz, followed by a station repack. The FCC authorised voluntary ATSC 3.0 broadcasting in 2017. Channel 37 (608-614 MHz) is reserved for radio astronomy and wireless medical telemetry and is not used for broadcasting.
+      critical_infrastructure_role: Broadcast television is a one-to-many channel that does not congest when everyone tunes in at once, which makes it valuable for public warning and information during emergencies. TV stations participate in the Emergency Alert System.
+      interference_and_resilience: Interference is managed through channel allotments and service contour protection. Resilience depends on transmitter site power, fuel and physical protection, and on diverse program feeds.
+      standards_and_resources:
+        - ATSC digital television standards
+        - FCC broadcast television rules and incentive auction materials
+        - FCC Emergency Alert System (47 CFR Part 11)
+    sources: [fcc-allocations, fcc-eas, ntia-spectrum-chart]
+    related:
+      - band:600-mhz-band
+      - "USED_IN segment:broadcasting"
+      - technology:broadcast-transmission-systems
+      - technology:emergency-alerting-systems
+      - facility:broadcast-transmitter-sites
+      - "REGULATED_BY regulation:fcc-part-11-eas"
+    last_verified: 2026-12-14
+
+  - slug: 600-mhz-band
+    name: 600 MHz band
+    category: Mobile broadband
+    summary: The 600 MHz band (617-698 MHz) was repurposed from UHF television through the broadcast incentive auction. Its low frequency gives wide coverage and good building penetration, which is valuable for rural areas and indoor service.
+    low_hz: 617000000
+    high_hz: 698000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "617-698 MHz (downlink 617-652 MHz, uplink 663-698 MHz, with a duplex gap between)"
+      propagation: Excellent range and building penetration for a mobile band, allowing coverage of large areas from each site. Channel widths are narrower than in mid-band spectrum, so capacity per site is limited.
+      primary_services:
+        - LTE (3GPP Band 71) and 5G NR (band n71) mobile broadband
+        - Wireless microphones and unlicensed devices in the duplex gap and guard bands, under FCC rules
+      us_allocation_notes: Licensed through the FCC broadcast incentive auction (Auction 1000), a two-sided auction that concluded in 2017 and was followed by a multi-year repacking of television stations into lower channels.
+      critical_infrastructure_role: Low-band spectrum underpins wide-area coverage layers, including in rural areas, and helps networks reach indoor users during emergencies.
+      interference_and_resilience: Coexistence with remaining TV stations near borders and with wireless microphones required coordination during the transition. Network resilience depends more on site power and backhaul than on the band itself.
+      standards_and_resources:
+        - 3GPP band definitions (Band 71 / n71)
+        - FCC broadcast incentive auction materials
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [fcc-allocations, 3gpp, fcc]
+    related:
+      - band:vhf-uhf-television
+      - "USED_IN segment:wireless"
+      - technology:lte-radio-access
+      - technology:5g-new-radio
+      - facility:cell-sites
+      - org:fcc
+    last_verified: 2026-12-14
+
+  - slug: 700-mhz-band
+    name: 700 MHz band
+    category: Mobile broadband
+    summary: The 700 MHz band (698-806 MHz) was cleared of UHF television during the 2009 digital transition and auctioned in 2008. It supports nationwide LTE coverage and includes the spectrum used by public safety and the FirstNet network.
+    low_hz: 698000000
+    high_hz: 806000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "698-806 MHz (lower 700 MHz 698-746 MHz; upper 700 MHz 746-806 MHz, including the public safety broadband and narrowband segments)"
+      propagation: Good range and building penetration, similar to other low-band spectrum, making it suitable for wide-area mobile coverage.
+      primary_services:
+        - Commercial LTE and 5G (3GPP Bands 12, 13, 17, 29 and others)
+        - Public safety broadband (Band 14, used by FirstNet)
+        - Public safety narrowband voice systems (769-775 / 799-805 MHz)
+      us_allocation_notes: Commercial blocks were licensed in FCC Auction 73 in 2008. The upper 700 MHz D block was reallocated to public safety by the Middle Class Tax Relief and Job Creation Act of 2012 and combined with existing public safety broadband spectrum to form Band 14.
+      critical_infrastructure_role: 700 MHz is a core band for nationwide coverage and for public safety communications, including both broadband (FirstNet) and narrowband land mobile radio systems.
+      interference_and_resilience: The band plan includes guard bands to limit interference between commercial and public safety operations. Interoperability across lower 700 MHz blocks was the subject of an FCC proceeding and industry agreement in 2013.
+      standards_and_resources:
+        - 3GPP LTE and NR band definitions
+        - FCC Auction 73 materials
+        - FirstNet Authority resources
+    sources: [fcc-allocations, firstnet-authority, 3gpp]
+    related:
+      - band:firstnet-band-14
+      - band:land-mobile-vhf-uhf
+      - "USED_IN segment:wireless"
+      - "USED_IN segment:public-safety-communications"
+      - technology:lte-radio-access
+      - org:firstnet-authority
+    last_verified: 2026-12-14
+
+  - slug: firstnet-band-14
+    name: FirstNet Band 14 (public safety broadband)
+    category: Public safety
+    summary: Band 14 is 20 MHz of 700 MHz spectrum (758-768 / 788-798 MHz) licensed to the First Responder Network Authority for the nationwide public safety broadband network. First responders get priority and, when needed, preemption on the network.
+    low_hz: 758000000
+    high_hz: 798000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "758-768 MHz (downlink) and 788-798 MHz (uplink), 3GPP Band 14"
+      propagation: Low-band characteristics give wide-area coverage and good in-building penetration, important for responders working inside structures.
+      primary_services:
+        - Nationwide Public Safety Broadband Network (NPSBN) data, video and mission-critical push-to-talk
+        - Deployable network assets for disasters and planned events
+      us_allocation_notes: The Middle Class Tax Relief and Job Creation Act of 2012 created the First Responder Network Authority within NTIA and assigned the spectrum. In 2017 the FirstNet Authority selected AT&T under a public-private partnership to build and operate the network. Commercial traffic can use Band 14 capacity when it is not needed by public safety, subject to priority and preemption.
+      critical_infrastructure_role: Band 14 is dedicated to emergency responders and is designed to give them reliable access when commercial networks are congested during an incident.
+      interference_and_resilience: Resilience depends on site hardening, backup power, deployable assets and the core network. Public safety agencies are encouraged to plan for redundancy with land mobile radio and other paths rather than relying on one network.
+      standards_and_resources:
+        - FirstNet Authority resources
+        - 3GPP mission-critical services specifications
+        - CISA SAFECOM and emergency communications guidance
+    sources: [firstnet-authority, 3gpp, cisa-ecd]
+    related:
+      - band:700-mhz-band
+      - "USED_IN segment:public-safety-communications"
+      - technology:lte-radio-access
+      - technology:land-mobile-radio
+      - org:firstnet-authority
+      - guidance:priority-telecommunications-services
+      - guidance:deployable-communications-assets
+    last_verified: 2026-12-14
+
+  - slug: cellular-850-mhz
+    name: Cellular 850 MHz band
+    category: Mobile broadband
+    summary: The original U.S. cellular band (824-849 / 869-894 MHz) has carried mobile phone service since the 1980s. Once used for analogue AMPS, it now supports LTE and 5G.
+    low_hz: 824000000
+    high_hz: 894000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "824-849 MHz (uplink) and 869-894 MHz (downlink), 3GPP Band 5 / n5"
+      propagation: Low-band coverage with good building penetration.
+      primary_services:
+        - LTE and 5G NR mobile broadband
+        - Historically AMPS analogue and 2G/3G digital cellular, now largely retired
+      us_allocation_notes: Licensed by the FCC in two blocks (A and B) per market when cellular service launched in the 1980s. The FCC has since modernised the band's licensing rules. Older 2G and 3G networks in the band have been shut down by the major carriers.
+      critical_infrastructure_role: Provides foundational coverage layers for mobile networks and is widely supported by devices.
+      interference_and_resilience: Adjacent to 800 MHz public safety land mobile spectrum, which was reconfigured (800 MHz rebanding) to reduce interference between commercial cellular and public safety systems.
+      standards_and_resources:
+        - 3GPP band definitions
+        - FCC cellular service rules (47 CFR Part 22)
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [fcc-allocations, 3gpp, ecfr]
+    related:
+      - "USED_IN segment:wireless"
+      - technology:lte-radio-access
+      - technology:5g-new-radio
+      - facility:cell-sites
+      - band:land-mobile-vhf-uhf
+      - band:uhf
+    last_verified: 2026-12-14
+
+  - slug: pcs-1900-mhz
+    name: PCS 1900 MHz band
+    category: Mobile broadband
+    summary: The Personal Communications Services band (1850-1915 / 1930-1995 MHz) was auctioned beginning in the mid-1990s and helped make digital mobile phone service widespread. It is a core mid-band LTE and 5G band today.
+    low_hz: 1850000000
+    high_hz: 1995000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "Classic PCS 1850-1910 MHz (uplink) and 1930-1990 MHz (downlink), plus the PCS G block 1910-1915 / 1990-1995 MHz; 3GPP Band 2, Band 25 and n25"
+      propagation: Mid-band characteristics with more capacity but less range and building penetration than low-band spectrum.
+      primary_services:
+        - LTE and 5G NR mobile broadband
+        - Historically 2G and 3G digital cellular
+      us_allocation_notes: Broadband PCS licences were among the first spectrum the FCC assigned by competitive auction, starting in the mid-1990s, after Congress authorised spectrum auctions in 1993. The G block was added later as part of 800 MHz rebanding.
+      critical_infrastructure_role: A major capacity band for urban and suburban mobile networks.
+      interference_and_resilience: Interference is managed through licence-area boundary rules and coordination between neighbouring licensees.
+      standards_and_resources:
+        - 3GPP band definitions
+        - FCC broadband PCS rules (47 CFR Part 24)
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [fcc-allocations, 3gpp, ecfr]
+    related:
+      - "USED_IN segment:wireless"
+      - technology:lte-radio-access
+      - technology:5g-new-radio
+      - band:aws-bands
+      - facility:cell-sites
+      - org:fcc
+    last_verified: 2026-12-14
+
+  - slug: aws-bands
+    name: Advanced Wireless Services (AWS) bands
+    category: Mobile broadband
+    summary: The AWS bands are mid-band mobile spectrum around 1.7 and 2.1 GHz, including AWS-1, AWS-3 and AWS-4. Much of this spectrum came from federal users who relocated or now share, making AWS an example of federal and commercial spectrum coordination.
+    low_hz: 1695000000
+    high_hz: 2200000000
+    itu_designation: UHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "AWS-1 1710-1755 / 2110-2155 MHz; AWS-3 1695-1710, 1755-1780 and 2155-2180 MHz; AWS-4 2000-2020 / 2180-2200 MHz; 3GPP Bands 4, 66 and 70 among others"
+      propagation: Mid-band characteristics, balancing coverage and capacity.
+      primary_services:
+        - LTE and 5G NR mobile broadband
+      us_allocation_notes: AWS-1 was licensed in FCC Auction 66 in 2006 after federal systems relocated from 1710-1755 MHz. AWS-3 was licensed in Auction 97 (2014-2015); parts of AWS-3 are shared with or were transitioned from federal operations, coordinated with NTIA, and 1695-1710 MHz is shared with federal weather satellite downlinks using protection zones. AWS-4 spectrum was previously allocated to mobile satellite service.
+      critical_infrastructure_role: Provides capacity for mobile broadband nationwide and illustrates the transition processes used to move federal systems to make room for commercial services.
+      interference_and_resilience: Federal and non-federal coexistence uses coordination zones and agreements. Paired uplink and downlink assignments across different frequency ranges require careful device and network configuration.
+      standards_and_resources:
+        - 3GPP band definitions
+        - NTIA spectrum transition and sharing resources
+        - FCC AWS auction materials
+    sources: [fcc-allocations, ntia, 3gpp]
+    related:
+      - "USED_IN segment:wireless"
+      - technology:lte-radio-access
+      - band:pcs-1900-mhz
+      - org:ntia
+      - org:fcc
+      - category:spectrum-management-and-engineering
+    last_verified: 2026-12-14
+
+  - slug: brs-ebs-2-5-ghz
+    name: 2.5 GHz band (BRS/EBS)
+    category: Mobile broadband
+    summary: The 2.5 GHz band (2496-2690 MHz) combines the former Broadband Radio Service and Educational Broadband Service. It is a large block of mid-band spectrum widely used for 5G capacity.
+    low_hz: 2496000000
+    high_hz: 2690000000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 2496-2690 MHz (3GPP Band 41 / n41, time division duplex)
+      propagation: Upper mid-band characteristics; good capacity with moderate range.
+      primary_services:
+        - 5G NR and LTE mobile broadband
+        - Fixed wireless access
+        - Educational uses by EBS licensees
+      us_allocation_notes: Originally licensed to educational institutions and wireless cable operators. In 2019 the FCC changed the rules, created a Rural Tribal Priority Window (2020) for Tribal entities, and offered remaining unassigned licences in Auction 108 in 2022.
+      critical_infrastructure_role: A major mid-band capacity layer for 5G networks and a source of fixed wireless broadband in some areas.
+      interference_and_resilience: Time division duplex operation requires synchronisation between neighbouring networks to avoid interference, which ties this band to timing resilience.
+      standards_and_resources:
+        - 3GPP band definitions (n41)
+        - FCC 2.5 GHz band proceedings and Auction 108 materials
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [fcc-allocations, 3gpp, fcc]
+    related:
+      - "USED_IN segment:wireless"
+      - technology:5g-new-radio
+      - technology:fixed-wireless-access
+      - technology:timing-and-synchronization
+      - org:fcc
+      - course:wireless-and-5g-networks
+    last_verified: 2026-12-14
+
+  - slug: cbrs-3-5-ghz
+    name: Citizens Broadband Radio Service (CBRS)
+    category: Mobile broadband
+    summary: CBRS (3550-3700 MHz) is a shared band in which commercial users operate alongside federal radar and other incumbents. An automated Spectrum Access System decides who may transmit where, creating a model for dynamic spectrum sharing.
+    low_hz: 3550000000
+    high_hz: 3700000000
+    itu_designation: SHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: 3550-3700 MHz (3GPP Band 48 / n48)
+      propagation: Mid-band characteristics with limited range, suited to small cells, campuses, enterprises and fixed wireless.
+      primary_services:
+        - Private LTE and 5G networks for enterprises, utilities, campuses and ports
+        - Fixed wireless access
+        - Mobile network capacity
+      us_allocation_notes: Governed by FCC rules in 47 CFR Part 96. The band uses three tiers - Incumbent Access (federal radar and certain fixed satellite and other incumbents), Priority Access Licences (PALs, auctioned in Auction 105 in 2020) and General Authorized Access, which is licensed-by-rule. Certified Spectrum Access Systems (SAS) assign channels and protect incumbents, with Environmental Sensing Capability networks detecting federal radar activity in coastal areas.
+      critical_infrastructure_role: CBRS lets utilities, manufacturers, ports and other critical infrastructure operators build their own wireless networks without buying exclusive spectrum, and is a working example of federal and commercial sharing.
+      interference_and_resilience: Devices must register with a SAS and follow its instructions, including moving or stopping transmission when incumbents need protection. Operators should plan for channel reassignment and treat SAS connectivity as a dependency.
+      standards_and_resources:
+        - FCC CBRS rules (47 CFR Part 96)
+        - WInnForum CBRS technical specifications
+        - 3GPP band definitions (Band 48 / n48)
+    sources: [fcc-allocations, ecfr, ntia, 3gpp]
+    related:
+      - "USED_IN segment:wireless"
+      - technology:lte-radio-access
+      - technology:5g-new-radio
+      - category:spectrum-management-and-engineering
+      - band:c-band-3-7-ghz
+      - org:ntia
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: c-band-3-7-ghz
+    name: C-band (3.7 GHz) for 5G
+    category: Mobile broadband
+    summary: The 3.7-3.98 GHz C-band was moved from satellite video distribution to 5G through FCC Auction 107. It is a key mid-band 5G band offering wide channels with reasonable coverage.
+    low_hz: 3700000000
+    high_hz: 3980000000
+    itu_designation: SHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 3.70-3.98 GHz (3GPP band n77), with a guard band at 3.98-4.00 GHz
+      propagation: Mid-band characteristics. Massive MIMO beamforming is used to extend coverage, giving a balance of capacity and range well suited to 5G.
+      primary_services:
+        - 5G NR mobile broadband
+        - Fixed wireless access
+      us_allocation_notes: The FCC repurposed the band in 2020 and licensed it in Auction 107 (December 2020-February 2021). Satellite operators repacked their services into 4.0-4.2 GHz and received accelerated relocation payments for meeting clearing deadlines. The adjacent 3.45-3.55 GHz band was licensed in Auction 110 in 2021.
+      critical_infrastructure_role: Provides the capacity layer for many nationwide 5G networks and fixed wireless broadband.
+      interference_and_resilience: Coexistence with aircraft radio altimeters, which operate at 4.2-4.4 GHz, became a major aviation and telecom coordination issue; carriers adopted voluntary power and location mitigations near certain airports in 2022 while aviation retrofitted altimeters under FAA direction. Satellite earth stations receiving at 4.0-4.2 GHz needed filters.
+      standards_and_resources:
+        - FCC 3.7 GHz Service rules and Auction 107 materials
+        - 3GPP band definitions (n77)
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [fcc-allocations, fcc, 3gpp]
+    related:
+      - band:satellite-c-band
+      - band:cbrs-3-5-ghz
+      - "USED_IN segment:wireless"
+      - technology:5g-new-radio
+      - sector:transportation-systems
+      - threat:rf-interference-and-jamming
+      - course:wireless-and-5g-networks
+    last_verified: 2026-12-14
+
+  - slug: mmwave-24-47-ghz
+    name: Millimetre-wave 5G bands (24-47 GHz)
+    category: Mobile broadband
+    summary: The FCC auctioned several millimetre-wave bands between 24 and 48 GHz for 5G. They offer very large channels for very high speeds in small areas such as stadiums, downtowns and fixed wireless links.
+    low_hz: 24250000000
+    high_hz: 48200000000
+    itu_designation: EHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "24 GHz (24.25-24.45 and 24.75-25.25 GHz), 28 GHz (27.5-28.35 GHz), upper 37 GHz (37.6-38.6 GHz), 39 GHz (38.6-40 GHz) and 47 GHz (47.2-48.2 GHz)"
+      propagation: Very short range and line-of-sight; easily blocked by walls, foliage, bodies and heavy rain. Beamforming antenna arrays concentrate energy toward users.
+      primary_services:
+        - 5G NR mobile broadband in dense areas (3GPP frequency range 2, bands n258, n261, n260)
+        - Fixed wireless access
+        - Wireless backhaul
+      us_allocation_notes: Licensed through FCC Auction 101 (28 GHz, 2018-2019), Auction 102 (24 GHz, 2019) and Auction 103 (upper 37, 39 and 47 GHz, 2019-2020). The lower 37 GHz band (37.0-37.6 GHz) is intended for coordinated federal and non-federal sharing; its rules should be re-verified for current status.
+      critical_infrastructure_role: Adds very high capacity where demand is concentrated and supports fast-deployable wireless links that can bypass damaged fibre.
+      interference_and_resilience: Short range limits interference. The 24 GHz band sits near a frequency used by weather satellites to sense water vapour, and out-of-band emission limits were debated internationally and domestically. Reliability depends on dense site grids and fallback to lower bands.
+      standards_and_resources:
+        - 3GPP NR frequency range 2 specifications
+        - FCC Spectrum Frontiers proceedings and auction materials
+        - ITU Radio Regulations
+    sources: [fcc-allocations, 3gpp, itu-rr]
+    related:
+      - band:ehf
+      - "USED_IN segment:wireless"
+      - technology:5g-new-radio
+      - technology:fixed-wireless-access
+      - facility:cell-sites
+      - course:wireless-and-5g-networks
+    last_verified: 2026-12-14
+
+  - slug: wifi-2-4-ghz
+    name: 2.4 GHz unlicensed band (Wi-Fi)
+    category: Unlicensed
+    summary: The 2.4 GHz band (2400-2483.5 MHz) is open to anyone using certified equipment, without a licence. It carries Wi-Fi, Bluetooth and many other devices, and is shared with microwave ovens and industrial equipment.
+    low_hz: 2400000000
+    high_hz: 2483500000
+    itu_designation: UHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 2400-2483.5 MHz (Industrial, Scientific and Medical band)
+      propagation: Moderate range and wall penetration, better than 5 or 6 GHz Wi-Fi, but only three non-overlapping 20 MHz Wi-Fi channels in the United States, so congestion is common.
+      primary_services:
+        - Wi-Fi (IEEE 802.11b/g/n/ax)
+        - Bluetooth and other short-range devices
+        - Industrial, scientific and medical equipment, including microwave ovens
+      us_allocation_notes: Unlicensed devices operate under FCC Part 15 rules and must accept interference from licensed services and ISM equipment. Devices need FCC equipment authorisation.
+      critical_infrastructure_role: Wi-Fi in this band connects homes, businesses and many IoT and building systems to broadband networks. Much consumer traffic reaches the network through unlicensed Wi-Fi.
+      interference_and_resilience: Because use is shared and uncoordinated, performance is not guaranteed. Critical applications should not depend solely on this band; channel planning, using higher bands and wired connections improve reliability.
+      standards_and_resources:
+        - IEEE 802.11 standards
+        - FCC Part 15 rules for unlicensed devices
+        - FCC Online Table of Frequency Allocations (47 CFR 2.106)
+    sources: [fcc-allocations, ieee-802, ecfr]
+    related:
+      - technology:wifi-wireless-lan
+      - band:unii-5-ghz
+      - band:six-ghz-unlicensed
+      - threat:rf-interference-and-jamming
+      - "PROTECTED_BY control:encryption-in-transit"
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: unii-5-ghz
+    name: 5 GHz U-NII bands
+    category: Unlicensed
+    summary: The Unlicensed National Information Infrastructure (U-NII) bands around 5 GHz give Wi-Fi many wide channels. Parts of the band are shared with radar, so devices must detect radar and move away automatically.
+    low_hz: 5150000000
+    high_hz: 5895000000
+    itu_designation: SHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "U-NII-1 5150-5250 MHz, U-NII-2A 5250-5350 MHz, U-NII-2C 5470-5725 MHz, U-NII-3 5725-5850 MHz, U-NII-4 5850-5895 MHz"
+      propagation: Shorter range and less wall penetration than 2.4 GHz, but far more channel capacity, including 80 and 160 MHz channels.
+      primary_services:
+        - Wi-Fi (IEEE 802.11a/n/ac/ax/be)
+        - Unlicensed LTE variants and fixed wireless links
+      us_allocation_notes: Unlicensed operation under FCC Part 15. Devices in U-NII-2 sub-bands must use Dynamic Frequency Selection to avoid federal and weather radar. In November 2020 the FCC reallocated the 5.9 GHz band, making 5850-5895 MHz available for unlicensed use and dedicating 5895-5925 MHz to C-V2X vehicle safety communications.
+      critical_infrastructure_role: The main capacity band for enterprise and home Wi-Fi, carrying a large share of broadband traffic to end devices.
+      interference_and_resilience: Radar detection rules protect weather and federal radar. As with other unlicensed bands, performance is best-effort and critical uses should have wired or licensed alternatives.
+      standards_and_resources:
+        - IEEE 802.11 standards
+        - FCC Part 15 Subpart E (U-NII) rules
+        - FCC 5.9 GHz band order (2020)
+    sources: [fcc-allocations, ieee-802, ecfr]
+    related:
+      - technology:wifi-wireless-lan
+      - band:wifi-2-4-ghz
+      - band:six-ghz-unlicensed
+      - sector:transportation-systems
+      - org:ieee
+      - course:radio-spectrum-fundamentals
+    last_verified: 2026-12-14
+
+  - slug: six-ghz-unlicensed
+    name: 6 GHz unlicensed band
+    category: Unlicensed
+    summary: In April 2020 the FCC opened the 6 GHz band (5925-7125 MHz) for unlicensed use, adding 1200 MHz for Wi-Fi 6E and Wi-Fi 7. Rules protect incumbent microwave links used by utilities, public safety and carriers.
+    low_hz: 5925000000
+    high_hz: 7125000000
+    itu_designation: SHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 5925-7125 MHz (U-NII-5 through U-NII-8)
+      propagation: Short range and limited wall penetration, but very wide channels (up to 320 MHz for Wi-Fi 7) and little legacy congestion.
+      primary_services:
+        - Wi-Fi 6E and Wi-Fi 7
+        - Incumbent licensed fixed microwave links (backhaul, utility and public safety networks)
+        - Fixed satellite service uplinks and broadcast auxiliary services
+      us_allocation_notes: The FCC's April 2020 order permits low-power indoor devices across the band and standard-power devices in parts of the band under control of an Automated Frequency Coordination (AFC) system that protects incumbent fixed links. The FCC approved the first AFC systems for commercial operation in 2024; further rule changes (such as very-low-power portable devices) should be re-verified for current status.
+      critical_infrastructure_role: Adds capacity for broadband delivery in homes and enterprises, while the band's incumbent microwave links carry critical utility, pipeline, public safety and carrier traffic that must remain protected.
+      interference_and_resilience: Interference to incumbent point-to-point links is the main concern. AFC databases, indoor-only rules and power limits are the protective mechanisms; incumbents should keep accurate licence records so they are protected.
+      standards_and_resources:
+        - IEEE 802.11ax and 802.11be standards
+        - FCC 6 GHz unlicensed order (2020) and AFC materials
+        - FCC Part 15 Subpart E rules
+    sources: [fcc-allocations, ieee-802, fcc]
+    related:
+      - technology:wifi-wireless-lan
+      - technology:wifi-7
+      - technology:microwave-backhaul
+      - sector:energy
+      - band:unii-5-ghz
+      - category:spectrum-management-and-engineering
+    last_verified: 2026-12-14
+
+  - slug: gnss-l-band
+    name: GNSS L-band (GPS and other satellite navigation)
+    category: Navigation and timing
+    summary: Global navigation satellite systems, including GPS, broadcast positioning and timing signals between about 1164 and 1610 MHz. Communications networks rely heavily on GPS timing, yet the signals are extremely weak at the receiver.
+    low_hz: 1164000000
+    high_hz: 1610000000
+    itu_designation: UHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "About 1164-1610 MHz; GPS L1 1575.42 MHz, L2 1227.60 MHz and L5 1176.45 MHz, with Galileo, GLONASS and BeiDou signals in the same region"
+      propagation: Signals travel from satellites about 20,000 km away and arrive at the ground below the noise floor; receivers recover them through signal processing. A clear view of the sky is needed, and buildings, foliage and terrain degrade reception.
+      primary_services:
+        - Positioning, navigation and timing (PNT) for civil and military users
+        - Precise time and frequency for cellular base stations, data centres, power grids and financial systems
+        - Satellite-based augmentation systems for aviation
+      us_allocation_notes: GPS is operated by the U.S. Space Force and coordinated through the National Coordination Office for Space-Based PNT (GPS.gov). The band is allocated to radionavigation-satellite service, with federal and non-federal coordination through NTIA and the FCC. Executive Order 13905 (2020) directed agencies to strengthen responsible use of PNT services.
+      critical_infrastructure_role: Many communications networks use GNSS as their primary time reference for synchronising radio access, transport and core systems. Loss or corruption of timing can degrade services across the sector and in dependent sectors.
+      interference_and_resilience: Because GNSS signals are very weak at the receiver, they are susceptible to unintentional interference and intentional jamming or spoofing, which is illegal in the United States. Recommended defences include holdover oscillators, multiple timing sources (terrestrial and multi-constellation), monitoring for anomalies and following DHS and NIST guidance on responsible use of PNT.
+      standards_and_resources:
+        - GPS.gov interface specifications and civil service resources
+        - NIST IR 8323 Foundational PNT Profile
+        - DHS and CISA resilient PNT resources
+    sources: [gps-gov, nist-ir-8323, ntia-spectrum-chart, itu-rr]
+    related:
+      - material:timing-signals-gnss
+      - technology:timing-and-synchronization
+      - threat:gnss-jamming-and-spoofing
+      - "PROTECTED_BY control:timing-resilience"
+      - sector:transportation-systems
+      - sector:financial-services
+      - sector:energy
+    last_verified: 2026-12-14
+
+  - slug: satellite-l-and-s-band
+    name: Mobile satellite L- and S-bands
+    category: Satellite
+    summary: Mobile satellite services use parts of the L-band (about 1.5-1.7 GHz) and S-band (about 2.0-2.5 GHz) to reach handheld terminals, ships and aircraft directly. These bands also carry satellite radio and support emerging direct-to-device services.
+    low_hz: 1525000000
+    high_hz: 2500000000
+    itu_designation: UHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "L-band mobile satellite 1525-1559 / 1626.5-1660.5 MHz; Big LEO band 1610-1626.5 MHz (with S-band downlinks at 2483.5-2500 MHz); 2 GHz mobile satellite spectrum; satellite digital audio radio service at 2320-2345 MHz"
+      propagation: Lower satellite frequencies penetrate foliage and light cover reasonably well and need only small antennas, but channel bandwidths are narrow, so data rates are modest compared with Ku- and Ka-band.
+      primary_services:
+        - Mobile satellite voice, messaging and data for maritime, aviation, land and government users
+        - Maritime and aeronautical safety services
+        - Satellite digital audio radio (satellite radio)
+        - Satellite IoT and emerging direct-to-device services
+      us_allocation_notes: Commercial mobile satellite licences and market access are granted by the FCC, with federal coordination through NTIA and international coordination through the ITU. Some former 2 GHz mobile satellite spectrum was reassigned for terrestrial use as AWS-4.
+      critical_infrastructure_role: Mobile satellite phones and terminals are standard emergency backup equipment for government, utilities and responders because they work when terrestrial networks are damaged.
+      interference_and_resilience: Adjacent-band terrestrial services and in-band interference can affect satellite reception. Responders should test satellite equipment regularly, keep batteries charged and train staff, since equipment that is rarely used is often unavailable when needed.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - FCC satellite licensing resources (International/Space Bureau)
+        - 3GPP non-terrestrial network specifications
+    sources: [itu-rr, fcc-allocations, 3gpp]
+    related:
+      - "USED_IN segment:satellite"
+      - technology:direct-to-device-satellite
+      - technology:leo-satellite-constellations
+      - guidance:deployable-communications-assets
+      - material:orbital-slots-and-launch
+      - org:iridium
+    last_verified: 2026-12-14
+
+  - slug: satellite-c-band
+    name: Satellite C-band (fixed satellite service)
+    category: Satellite
+    summary: Satellite C-band uses about 3.7-4.2 GHz for downlinks and 5.925-6.425 GHz for uplinks. It is resistant to rain fade and long carried TV and radio programming to cable headends and broadcasters; since Auction 107 satellite downlinks in the contiguous U.S. use 4.0-4.2 GHz.
+    low_hz: 3700000000
+    high_hz: 6425000000
+    itu_designation: SHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "Downlink 3.7-4.2 GHz (4.0-4.2 GHz in the contiguous United States after the C-band transition); uplink 5.925-6.425 GHz"
+      propagation: Lower satellite frequencies suffer little rain attenuation, giving reliable links in tropical and storm-prone regions, but require larger dish antennas.
+      primary_services:
+        - Video and audio programme distribution to cable headends and broadcast stations
+        - Telecommunications trunking and data services, especially in remote and island regions
+        - Government and maritime services
+      us_allocation_notes: Fixed satellite service earth stations are licensed or registered with the FCC. The FCC's 2020 C-band order cleared 3.7-4.0 GHz for terrestrial 5G and compensated satellite operators for repacking into the upper 200 MHz.
+      critical_infrastructure_role: Satellite programme distribution feeds many broadcast and cable systems, including content used for public information. C-band's weather robustness supports connectivity for remote and island communities.
+      interference_and_resilience: Earth stations near 5G deployments need filters and coordination. Ground station power, physical protection and alternative feed paths (such as fibre) improve resilience.
+      standards_and_resources:
+        - FCC C-band transition materials
+        - ITU Radio Regulations
+        - FCC satellite earth station licensing resources
+    sources: [fcc-allocations, itu-rr, fcc]
+    related:
+      - band:c-band-3-7-ghz
+      - "USED_IN segment:satellite"
+      - "USED_IN segment:cable"
+      - technology:geostationary-satellite-systems
+      - facility:satellite-earth-stations
+      - facility:cable-headends-and-hubs
+    last_verified: 2026-12-14
+
+  - slug: satellite-ku-band
+    name: Satellite Ku-band
+    category: Satellite
+    summary: Ku-band (roughly 10.7-14.5 GHz) carries direct-to-home satellite TV, VSAT business networks and much low Earth orbit broadband to user terminals. Smaller dishes than C-band are possible, but heavy rain can weaken signals.
+    low_hz: 10700000000
+    high_hz: 14500000000
+    itu_designation: SHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: "Downlink about 10.7-12.7 GHz; uplink about 12.75-13.25 and 13.75-14.5 GHz; U.S. direct broadcast satellite downlinks at 12.2-12.7 GHz"
+      propagation: Higher frequency allows smaller antennas and more capacity, but rain fade is noticeable during heavy storms.
+      primary_services:
+        - Direct-to-home satellite television
+        - VSAT networks for retail, energy, maritime and government
+        - Non-geostationary (LEO) broadband user links
+        - Aeronautical and maritime broadband
+      us_allocation_notes: Satellite licences and market access are granted by the FCC, which has adopted rules for sharing between geostationary and non-geostationary systems in these bands. International coordination follows the ITU Radio Regulations, including power limits that protect geostationary systems.
+      critical_infrastructure_role: Provides broadband and backup connectivity for remote sites, ships, aircraft and disaster areas, and delivers television to many homes.
+      interference_and_resilience: Rain fade is managed with link margins and adaptive coding. Coexistence between geostationary and LEO systems is managed through regulatory limits and coordination. Terminals should be included in asset inventories and kept patched like other network edge devices.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - FCC satellite licensing resources
+        - CISA guidance on securing satellite communications
+    sources: [itu-rr, fcc-allocations, cisa-communications-sector]
+    related:
+      - "USED_IN segment:satellite"
+      - technology:leo-satellite-constellations
+      - technology:geostationary-satellite-systems
+      - facility:satellite-earth-stations
+      - threat:rf-interference-and-jamming
+      - org:ses
+    last_verified: 2026-12-14
+
+  - slug: satellite-ka-band
+    name: Satellite Ka-band
+    category: Satellite
+    summary: Ka-band (roughly 17.7-31 GHz) supports high-throughput satellites and the gateway links that connect satellite networks to the Internet. It offers large capacity but is more sensitive to rain than lower bands.
+    low_hz: 17700000000
+    high_hz: 31000000000
+    itu_designation: SHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "Downlink about 17.7-21.2 GHz; uplink about 27.5-31 GHz (portions, such as 20.2-21.2 and 30-31 GHz, are used for government and military satellite services)"
+      propagation: High capacity through spot beams and frequency reuse, with significant rain attenuation that requires link margins, adaptive coding and gateway site diversity.
+      primary_services:
+        - High-throughput satellite broadband to homes, businesses and aircraft
+        - Gateway (feeder) links for GEO and LEO constellations
+        - Government and military satellite communications
+      us_allocation_notes: Commercial Ka-band licences and market access are granted by the FCC; government portions are coordinated through NTIA. Parts of the band are shared with terrestrial services such as the 28 GHz upper microwave flexible use service.
+      critical_infrastructure_role: Ka-band gateways are key ground infrastructure connecting satellite capacity to terrestrial networks. The 2022 KA-SAT incident, in which a cyberattack disabled many user terminals, showed how satellite services can be affected by attacks on ground and management systems rather than on the radio link.
+      interference_and_resilience: Gateway diversity mitigates rain fade and site loss. Defensive priorities include securing network management systems, segmenting ground networks and keeping terminal firmware recovery procedures ready.
+      standards_and_resources:
+        - ITU Radio Regulations
+        - FCC satellite licensing resources
+        - CISA and FBI joint advisory on strengthening satellite communications security (2022)
+    sources: [itu-rr, fcc-allocations, cisa-communications-sector]
+    related:
+      - "USED_IN segment:satellite"
+      - technology:geostationary-satellite-systems
+      - facility:satellite-earth-stations
+      - incident:viasat-ka-sat-2022
+      - band:mmwave-24-47-ghz
+      - "PROTECTED_BY control:network-segmentation"
+    last_verified: 2026-12-14
+
+  - slug: public-safety-4-9-ghz
+    name: 4.9 GHz public safety band
+    category: Public safety
+    summary: The 4940-4990 MHz band is designated for public safety use, such as temporary video links, point-to-point connections and wireless networks at incident scenes. Its governance has been the subject of several FCC rulemakings, so current rules should be re-verified.
+    low_hz: 4940000000
+    high_hz: 4990000000
+    itu_designation: SHF
+    allocation_authority: FCC (non-federal)
+    details:
+      frequency_range: 4940-4990 MHz (50 MHz)
+      propagation: Upper mid-band characteristics; short to moderate range, best for line-of-sight links and local area networks.
+      primary_services:
+        - Public safety broadband hot spots and incident-scene networks
+        - Point-to-point and point-to-multipoint links, including video surveillance backhaul
+        - Fixed links supporting public safety facilities
+      us_allocation_notes: Allocated for public safety by the FCC in 2002. The FCC has revisited the band's governance several times, including a 2020 order that allowed state-level leasing which was later reconsidered, and subsequent proceedings on a nationwide band management framework coordinated with FirstNet. The current status of these rules must be re-verified against FCC records.
+      critical_infrastructure_role: Provides dedicated, locally controlled capacity for public safety agencies' high-bandwidth applications.
+      interference_and_resilience: Coordination between agencies is required to avoid self-interference at incident scenes. The band is also adjacent to federal allocations, and use is coordinated accordingly.
+      standards_and_resources:
+        - FCC 4.9 GHz band proceedings
+        - FirstNet Authority resources
+        - CISA SAFECOM guidance
+    sources: [fcc-allocations, fcc-pshsb, firstnet-authority]
+    related:
+      - "USED_IN segment:public-safety-communications"
+      - band:firstnet-band-14
+      - org:fcc
+      - org:firstnet-authority
+      - guidance:emergency-communications-interoperability
+      - course:emergency-communications-and-911
+    last_verified: 2026-12-14
+
+  - slug: aviation-and-maritime-vhf
+    name: Aviation and maritime VHF bands
+    category: Aviation and maritime
+    summary: Aircraft talk to air traffic control on VHF frequencies between 118 and 137 MHz, and ships use VHF channels between about 156 and 162 MHz. Both include internationally recognised distress frequencies that are monitored for emergencies.
+    low_hz: 118000000
+    high_hz: 162025000
+    itu_designation: VHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "Aeronautical VHF communications 118-137 MHz (navigation aids such as VOR and ILS localiser use 108-118 MHz); maritime VHF 156.000-162.025 MHz"
+      propagation: Line-of-sight. Aircraft at altitude can communicate over long distances; ship-to-shore range depends on antenna height.
+      primary_services:
+        - Air traffic control voice communications, including the 121.5 MHz aeronautical emergency frequency
+        - Maritime voice, including channel 16 (156.800 MHz) for distress, safety and calling
+        - Digital Selective Calling on channel 70 (156.525 MHz)
+        - Automatic Identification System (AIS) for vessel tracking on 161.975 and 162.025 MHz
+      us_allocation_notes: Aeronautical frequencies are coordinated by the FAA and NTIA, with non-federal aircraft and ground station licensing by the FCC. Maritime VHF is licensed by the FCC for non-federal users and coordinated with the U.S. Coast Guard. International rules come from the ITU and, for safety services, ICAO and IMO.
+      critical_infrastructure_role: These bands support the Transportation Systems Sector and are lifelines for safety of life at sea and in the air; communications providers support them through ground station connectivity and backhaul.
+      interference_and_resilience: Interference to safety frequencies is treated as a serious matter by the FCC and FAA. Ground station networks depend on reliable backhaul and power, illustrating dependencies between communications and transportation.
+      standards_and_resources:
+        - ITU Radio Regulations (Appendix 18, maritime VHF channels)
+        - FCC aviation and maritime radio services
+        - NTIA United States Frequency Allocations chart
+    sources: [itu-rr, fcc-allocations, ntia-spectrum-chart]
+    related:
+      - band:vhf
+      - sector:transportation-systems
+      - material:radio-spectrum
+      - threat:rf-interference-and-jamming
+      - org:ntia
+      - course:cross-sector-dependencies
+    last_verified: 2026-12-14
+
+  - slug: land-mobile-vhf-uhf
+    name: Land mobile radio VHF and UHF bands
+    category: Land mobile
+    summary: Police, fire, EMS, utilities, transit and businesses use land mobile radio systems mainly in the VHF (150-174 MHz) and UHF (450-470 MHz) bands, with additional public safety spectrum at 700 and 800 MHz. These radios provide reliable push-to-talk voice.
+    low_hz: 150000000
+    high_hz: 470000000
+    itu_designation: VHF
+    allocation_authority: Shared federal/non-federal
+    details:
+      frequency_range: "VHF high band about 150-174 MHz and UHF about 450-470 MHz; additional public safety land mobile spectrum at 700 MHz (769-775 / 799-805 MHz) and 800 MHz (806-824 / 851-869 MHz), and 470-512 MHz (T-band) in some metropolitan areas"
+      propagation: VHF provides wide-area coverage in rural and hilly terrain; UHF penetrates buildings better in urban areas. Both support simple, robust voice systems.
+      primary_services:
+        - Public safety voice dispatch and tactical communications
+        - Utility, transportation and industrial radio
+        - Business and federal land mobile systems
+      us_allocation_notes: Non-federal systems are licensed by the FCC under Part 90 with frequency coordination; federal land mobile is coordinated through NTIA. Non-federal licensees below 512 MHz were required to operate with 12.5 kHz narrowband equipment by 1 January 2013.
+      critical_infrastructure_role: Land mobile radio remains the primary mission-critical voice tool for first responders and many utilities, designed to work when commercial networks are congested or down, including direct radio-to-radio operation.
+      interference_and_resilience: Systems are designed with redundant sites, backup power and fallback modes. Interoperability between agencies relies on shared channels, gateways and common standards such as P25; encryption and key management protect sensitive traffic.
+      standards_and_resources:
+        - TIA-102 Project 25 (P25) standards
+        - FCC Part 90 private land mobile radio rules
+        - CISA SAFECOM and emergency communications resources
+    sources: [fcc-allocations, ecfr, cisa-ecd, ntia-spectrum-chart]
+    related:
+      - technology:land-mobile-radio
+      - "USED_IN segment:public-safety-communications"
+      - band:700-mhz-band
+      - band:vhf
+      - sector:emergency-services
+      - guidance:emergency-communications-interoperability
+      - "PROTECTED_BY control:encryption-in-transit"
+    last_verified: 2026-12-14

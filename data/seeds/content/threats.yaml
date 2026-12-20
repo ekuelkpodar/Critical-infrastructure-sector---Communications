@@ -1,0 +1,1099 @@
+table: threat_categories
+# Communications Intelligence Atlas (Sector 03) - threat categories.
+# Defensive and educational content only. Threats are described at the level of a public
+# CISA / NIST / FCC guidance document: no attack procedures, tooling or targeting of real
+# organisations or sites. Regulatory references carry a status that must be re-verified;
+# all items were last verified 2026-12-14.
+items:
+  # ------------------------------------------------------------- Network and protocol threats
+  - slug: signaling-protocol-abuse
+    name: Signaling protocol abuse (SS7 and Diameter)
+    category: Network and protocol threats
+    summary: Telephone and mobile networks exchange control messages ("signaling") with each other to set up calls, deliver texts and let phones roam. Older signaling systems such as SS7, and the newer Diameter protocol, were designed for a small club of trusted operators, so a party that gains interconnect access can send messages that look legitimate but are not.
+    details:
+      business_consequences:
+        - Exposure of subscriber information such as approximate location or service details, with privacy and regulatory consequences
+        - Interception or redirection of calls and text messages, including one-time passcodes that customers rely on for banking and other services
+        - Fraud losses and disputes between carriers when signaling is used to obtain service without paying for it
+        - Degraded service if signaling elements are flooded or confused by unexpected messages
+        - Loss of trust from customers, enterprise clients and government users who assume the network protects their communications
+      defensive_principles:
+        - Treat every interconnect partner, including roaming hubs and aggregators, as untrusted until messages are checked
+        - Only accept signaling messages that make sense for the relationship and the subscriber's actual situation
+        - Protect each generation of signaling (SS7, Diameter, and 5G service-based interfaces) rather than assuming the newest one replaces the risks of the oldest
+        - Share signaling threat intelligence with other operators, because abuse often crosses many networks
+      prevention:
+        - Deploy signaling firewalls or equivalent filtering at the network edge for SS7 and Diameter, following industry guidance on message categories
+        - Block message types that should never arrive from outside the home network, and check that roaming-related messages are plausible
+        - Review and limit who holds interconnect access, including the contracts and security obligations placed on resellers and hubs
+        - Move customers and partners away from SMS-based one-time passcodes for high-value authentication where stronger options exist
+        - Apply security features defined for 5G core interconnects, such as protected inter-operator interfaces, as networks evolve
+      detection:
+        - Monitor signaling traffic for unusual volumes, unexpected message types and location requests that do not fit a subscriber's pattern
+        - Correlate signaling events with customer complaints about missing texts or calls
+        - Use threat intelligence feeds and industry information sharing to recognise known abusive sources
+      incident_response:
+        - Block or rate-limit the offending source at the edge while preserving records for investigation
+        - Notify the interconnect partner whose access was used and escalate through industry contacts
+        - Assess which subscribers may have been affected and whether customer or regulatory notification is required, including under CPNI rules
+        - Coordinate with law enforcement and government partners where national security or serious crime is suspected
+      recovery:
+        - Tighten filtering rules based on what was observed and confirm they do not block legitimate roaming
+        - Review contracts and onboarding checks for interconnect partners
+        - Advise affected customers on safer authentication methods
+        - Record lessons learned and share sanitised indicators with peers
+      workforce_education:
+        - Why signaling was built on trust and why that assumption no longer holds
+        - How roaming and interconnect relationships create exposure beyond the operator's own network
+        - The difference between filtering that protects customers and filtering that breaks legitimate service
+        - Handling customer reports of missing texts or calls as possible security signals
+      guidance:
+        - GSMA FS-series interconnect signaling security guidelines
+        - CSRIC reports and best practices on signaling security
+        - CISA "Enhanced Visibility and Hardening Guidance for Communications Infrastructure" (December 2024)
+        - NIST SP 800-187 Guide to LTE Security and NIST SP 1800-33 5G Cybersecurity
+        - MITRE FiGHT (5G Hierarchy of Threats) as a knowledge base for 5G threat modelling
+    sources: [gsma, csric, cisa-comms-hardening, nist-sp-800-187, nist-sp-1800-33, mitre-fight]
+    related:
+      - technology:ss7-signaling
+      - technology:diameter-signaling
+      - technology:mobile-packet-core
+      - segment:wireless
+      - threat:sim-swapping-and-account-takeover
+      - "MITIGATED_BY control:signaling-firewalls"
+      - "MITIGATED_BY control:signaling-monitoring"
+      - "MITIGATED_BY control:information-sharing"
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+      - "STUDIED_IN course:signaling-and-core-network-security"
+    last_verified: 2026-12-14
+
+  - slug: bgp-hijacking-and-route-leaks
+    name: BGP hijacking and route leaks
+    category: Network and protocol threats
+    summary: The Border Gateway Protocol (BGP) is how independent networks tell each other which Internet addresses they can reach. Because BGP largely trusts what neighbours announce, a mistaken or malicious announcement can send traffic to the wrong place (a hijack) or along an unintended path (a route leak).
+    details:
+      business_consequences:
+        - Customer traffic dropped, slowed or carried through networks it should never cross
+        - Services that depend on the affected addresses, such as websites, cloud platforms or DNS, become unreachable
+        - Possible interception or inspection of traffic by an unintended party
+        - Reputational harm and contractual disputes when an operator's announcements cause disruption to others
+        - Lengthy troubleshooting because the problem originates outside the affected network
+      defensive_principles:
+        - Do not accept routing information without checking it against what is authorised
+        - Make it easy for others to verify which networks may originate your address space
+        - Filter what you send as well as what you receive, so your mistakes do not become everyone's outage
+        - Monitor how the rest of the Internet sees your prefixes, not only your own routers
+      prevention:
+        - Publish Route Origin Authorizations (ROAs) in the Resource Public Key Infrastructure (RPKI) for all address space you hold
+        - Perform RPKI route origin validation and reject invalid routes, following IETF guidance
+        - Apply prefix and AS-path filters for customers and peers based on registered and agreed information
+        - Set maximum-prefix limits and use routing policy features that help prevent leaks, such as BGP roles where supported
+        - Keep routing registry and contact information accurate and participate in programmes such as MANRS
+      detection:
+        - Use external route monitoring services to alert when your prefixes are announced from unexpected origins or paths
+        - Alert on sudden changes in route counts, path lengths or traffic patterns at borders
+        - Track RPKI validation results and investigate invalid announcements involving your address space
+      incident_response:
+        - Contact the originating or leaking network and its upstream providers through established operator contacts
+        - Announce more specific routes where appropriate and safe to recover reachability
+        - Communicate with customers about the cause and expected restoration
+        - Preserve routing data and timelines for later analysis
+      recovery:
+        - Confirm normal routing has returned from multiple vantage points
+        - Correct any filters, ROAs or registry entries that contributed
+        - Review whether peers and customers need stronger filtering commitments
+        - Share lessons through operator communities
+      workforce_education:
+        - How BGP builds paths between networks and why trust is implicit
+        - What RPKI does and does not protect against (it validates origin, not the full path)
+        - Safe procedures for changing routing policy, with peer review
+        - How to read external route monitoring alerts
+      guidance:
+        - NIST SP 800-189 Resilient Interdomain Traffic Exchange - BGP Security and DDoS Mitigation
+        - MANRS actions for network operators
+        - IETF RFC 6811 (BGP prefix origin validation), RFC 7454 (BGP operations and security) and RFC 9234 (route leak prevention using roles)
+        - CSRIC best practices on routing security
+        - In 2024 the FCC proposed requiring large broadband providers to prepare BGP security risk management plans; the current status of that proceeding must be re-verified
+    sources: [nist-sp-800-189, manrs, ietf, fcc-csric-best-practices, fcc]
+    related:
+      - technology:bgp-interdomain-routing
+      - technology:internet-exchange-peering
+      - segment:internet-core
+      - incident:facebook-bgp-outage-2021
+      - "MITIGATED_BY control:rpki-route-origin-validation"
+      - "MITIGATED_BY control:bgp-route-filtering"
+      - "MITIGATED_BY control:routing-monitoring"
+      - "GUIDED_BY regulation:nist-sp-800-189"
+      - "STUDIED_IN course:routing-security-rpki"
+    last_verified: 2026-12-14
+
+  - slug: ddos-attacks
+    name: Distributed denial-of-service (DDoS) attacks
+    category: Network and protocol threats
+    summary: A distributed denial-of-service attack floods a network, service or device with more traffic or requests than it can handle, often from large numbers of compromised devices, so that legitimate users cannot get through.
+    details:
+      business_consequences:
+        - Service outages or severe slowdowns for customers, including enterprise and government clients
+        - Collateral impact on other customers sharing the same links, data centres or infrastructure
+        - Disruption to critical services that rely on the network, such as DNS, voice and emergency communications
+        - Mitigation costs, service credits and reputational damage
+        - Attacks used as a distraction while other malicious activity takes place
+      defensive_principles:
+        - Plan capacity and mitigation before an attack, not during one
+        - Stop spoofed traffic at its source so the Internet as a whole becomes harder to abuse
+        - Protect the infrastructure that everything else depends on, such as DNS and routing, with extra margin
+        - Keep emergency and priority traffic flowing even when other traffic must be limited
+      prevention:
+        - Implement source address validation (ingress filtering in line with IETF BCP 38) on customer-facing edges
+        - Arrange scrubbing or upstream mitigation capacity and test how it is activated
+        - Harden and rate-limit exposed services that can be abused to amplify traffic
+        - Distribute critical services across sites and use anycast or content delivery where appropriate
+        - Support efforts to reduce insecure consumer devices, such as security labelling programmes
+      detection:
+        - Monitor traffic baselines and alert on sudden volume, protocol or source changes
+        - Watch for degradation of key services from the customer's perspective
+        - Share indicators with upstream providers and peers to identify sources quickly
+      incident_response:
+        - Activate the DDoS playbook and engage upstream or scrubbing providers
+        - Prioritise protection of emergency services traffic and critical customers
+        - Communicate status to affected customers and, where thresholds are met, to regulators through outage reporting
+        - Record traffic characteristics for analysis and potential law enforcement referral
+      recovery:
+        - Return traffic routing to normal in a controlled way once the attack subsides
+        - Review capacity, thresholds and automation based on what happened
+        - Notify customers whose devices were identified as sources, where appropriate
+      workforce_education:
+        - How volumetric, protocol and application-layer floods differ at a conceptual level
+        - The operator's role in preventing spoofed traffic leaving its network
+        - Escalation steps and who can authorise traffic diversion
+      guidance:
+        - NIST SP 800-189 (DDoS mitigation and source address validation)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CSRIC best practices on DDoS mitigation and network resilience
+        - IETF BCP 38 (network ingress filtering)
+    sources: [nist-sp-800-189, cisa-cpg, fcc-csric-best-practices, ietf]
+    related:
+      - technology:dns-infrastructure
+      - technology:content-delivery-networks
+      - segment:internet-core
+      - incident:dyn-ddos-2016
+      - threat:dns-attacks
+      - "MITIGATED_BY control:ddos-mitigation"
+      - "MITIGATED_BY control:network-traffic-monitoring"
+      - "GUIDED_BY regulation:nist-sp-800-189"
+      - "RELATED_TO regulation:fcc-cyber-trust-mark"
+    last_verified: 2026-12-14
+
+  - slug: dns-attacks
+    name: DNS attacks and abuse
+    category: Network and protocol threats
+    summary: The Domain Name System (DNS) translates names like example.gov into the numeric addresses computers use. Attacks against DNS aim to make it unavailable, to give users false answers that send them to the wrong place, or to take control of domain registrations.
+    details:
+      business_consequences:
+        - Customers unable to reach websites, email and applications even though the underlying network works
+        - Users redirected to fraudulent sites that steal credentials or spread malware
+        - Disruption of internal services that depend on name resolution
+        - Loss of control over the organisation's own domains and brand
+      defensive_principles:
+        - Treat DNS as critical infrastructure with redundancy and monitoring to match
+        - Make answers verifiable so that tampering can be detected
+        - Protect the accounts and processes that control domain registrations
+        - Separate authoritative and recursive functions and limit who can query each
+      prevention:
+        - Sign authoritative zones with DNSSEC and validate signatures on recursive resolvers
+        - Restrict recursive resolvers to the customers they are meant to serve to avoid abuse
+        - Use registrar locks and multifactor authentication on registrar and DNS hosting accounts
+        - Run diverse, geographically distributed DNS infrastructure with sufficient capacity
+        - Keep DNS software patched and configurations reviewed
+      detection:
+        - Monitor query volumes, failure rates and response times for resolvers and authoritative servers
+        - Alert on unexpected changes to DNS records, delegations or registrar settings
+        - Track DNSSEC validation failures, which can indicate tampering or misconfiguration
+      incident_response:
+        - Engage DDoS mitigation where availability is under attack
+        - Revert unauthorised record or registration changes through registrar and registry contacts
+        - Warn customers if they may have been directed to malicious destinations
+        - Preserve logs and coordinate with peers and government partners
+      recovery:
+        - Validate record integrity and DNSSEC signing after restoration
+        - Rotate credentials and keys that may have been exposed
+        - Review dependencies so that a single DNS provider failure has less impact
+      workforce_education:
+        - What DNS does and why it is a frequent target
+        - Basics of DNSSEC signing and validation and the operational care it requires
+        - Protecting registrar access and recognising social engineering against it
+      guidance:
+        - NIST SP 800-81 Secure Domain Name System (DNS) Deployment Guide
+        - IETF DNSSEC specifications
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CSRIC best practices relating to DNS security
+    sources: [nist-sp-800-81, ietf, cisa-cpg, fcc-csric-best-practices]
+    related:
+      - technology:dns-infrastructure
+      - segment:internet-core
+      - incident:dyn-ddos-2016
+      - threat:ddos-attacks
+      - "MITIGATED_BY control:dnssec-and-resolver-protection"
+      - "MITIGATED_BY control:ddos-mitigation"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "STUDIED_IN course:internet-routing-and-dns"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------------------------- Intrusion and malware
+  - slug: ransomware
+    name: Ransomware
+    category: Intrusion and malware
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so criminals can demand payment. Many groups also steal data first and threaten to publish it. For communications providers, the business systems that handle billing, provisioning and customer care are frequent casualties.
+    details:
+      business_consequences:
+        - Inability to activate, change or bill for services when operations and business support systems (OSS/BSS) are lost
+        - Customer care and field dispatch disrupted, slowing repair of outages
+        - Precautionary disconnection of systems that could affect network operations if management networks are not well separated
+        - Theft and exposure of customer data, triggering CPNI and other breach notification obligations
+        - Recovery costs, regulatory scrutiny and reputational harm
+      defensive_principles:
+        - Design the network so that it keeps carrying traffic even if corporate IT is lost
+        - Limit how far an intrusion can spread through segmentation and least privilege
+        - Make recovery dependable through backups an intruder cannot reach
+        - Decide in advance who has authority to isolate systems and how that affects service
+      prevention:
+        - Require multifactor authentication for remote access, email and privileged accounts
+        - Remediate known exploited vulnerabilities on internet-facing systems promptly
+        - Separate corporate IT from network management and operations systems, with tightly controlled connections
+        - Reduce exposure to malicious email and web content and train staff to report it
+        - Limit administrative privileges and protect privileged credentials
+      detection:
+        - Centralise logs and alert on unusual authentication and administrative activity
+        - Monitor for large-scale file changes or unusual outbound data transfers
+        - Watch the boundary between corporate and network management environments for unexpected flows
+        - Use endpoint detection capable of flagging suspicious behaviour on servers and workstations
+      incident_response:
+        - Activate the incident response plan and establish clear leadership early
+        - Isolate affected systems while network operations staff assess any risk to service
+        - Preserve evidence and engage legal, insurance and specialist responders as planned
+        - Report to CISA or the FBI and meet regulatory notification duties, including outage reporting if service is affected
+      recovery:
+        - Restore from offline, tested backups in a priority order agreed beforehand, starting with systems that support restoration and emergency services
+        - Rebuild or verify systems before reconnecting them
+        - Reset credentials that may have been exposed
+        - Review lessons learned and update plans and exercises
+      workforce_education:
+        - Recognising and reporting suspicious messages and system behaviour
+        - What to do, and not do, when a ransom note or unexpected lockout appears
+        - Manual fallback procedures for provisioning, dispatch and customer care
+      guidance:
+        - CISA #StopRansomware Guide
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-61 Rev. 3 incident response recommendations
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-stopransomware, cisa-cpg, nist-sp-800-61, nist-csf-2]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - technology:oss-bss-systems
+      - "MITIGATED_BY control:offline-backups"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:incident-response-plans"
+      - "MITIGATED_BY control:restoration-testing"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: state-sponsored-intrusion
+    name: State-sponsored intrusion into communications networks
+    category: Intrusion and malware
+    summary: Nation-state actors target telecommunications providers because their networks carry other people's communications and data. U.S. agencies have publicly described PRC-affiliated activity against telecommunications providers and in December 2024 issued joint hardening guidance in response.
+    details:
+      business_consequences:
+        - Long-term, hidden access to network infrastructure and management systems
+        - Exposure of call records, communications content or systems used to fulfil lawful requests, with national security implications
+        - Costly, lengthy eviction efforts that may require replacing or rebuilding equipment
+        - Intense government, customer and public scrutiny
+        - Potential for access to be used for disruption during a future crisis
+      defensive_principles:
+        - Assume a capable adversary may already be present and look for evidence, not just at the perimeter
+        - Gain deep visibility into network devices and management traffic, not only servers and workstations
+        - Harden the management plane, where control over the network actually lives
+        - Work with government partners and peers, since campaigns typically span many organisations
+      prevention:
+        - Apply the hardening measures in the joint CISA, NSA, FBI and partner guidance for communications infrastructure
+        - Patch and replace vulnerable or end-of-life network edge and core devices promptly
+        - Use phishing-resistant multifactor authentication and dedicated, isolated management access
+        - Strictly limit and log access to sensitive systems, including lawful intercept and call record systems
+        - Disable unused services and protocols on network devices and enforce strong configuration baselines
+      detection:
+        - Collect and retain logs from routers, switches, firewalls and management systems centrally
+        - Monitor configuration changes and compare running configurations against approved baselines
+        - Look for unusual administrative sessions, new accounts and unexpected traffic to or from management interfaces
+        - Use threat intelligence and government advisories to hunt for published indicators
+      incident_response:
+        - Engage CISA and the FBI early and coordinate on investigative and notification steps
+        - Plan eviction carefully so that the adversary is removed everywhere at once rather than alerted piecemeal
+        - Protect evidence and limit knowledge of the response to those who need it
+        - Assess legal and regulatory reporting obligations
+      recovery:
+        - Rebuild or replace compromised devices from trusted images and verified hardware
+        - Rotate credentials, keys and certificates across the affected environment
+        - Strengthen monitoring based on how the intrusion was carried out
+        - Share sanitised lessons with peers and government partners
+      workforce_education:
+        - Why telecommunications networks are high-value targets for intelligence services
+        - Recognising signs of compromise on network equipment
+        - Discretion and information handling during sensitive investigations
+      guidance:
+        - CISA, NSA, FBI and international partners - Enhanced Visibility and Hardening Guidance for Communications Infrastructure (December 2024)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-207 Zero Trust Architecture
+    sources: [cisa-comms-hardening, cisa-cpg, nist-csf-2, nist-sp-800-207]
+    related:
+      - incident:salt-typhoon-2024
+      - threat:edge-device-exploitation
+      - technology:lawful-intercept-systems
+      - "MITIGATED_BY control:management-plane-hardening"
+      - "MITIGATED_BY control:centralized-security-logging"
+      - "MITIGATED_BY control:lawful-intercept-protection"
+      - "MITIGATED_BY control:information-sharing"
+      - "MITIGATED_BY control:zero-trust-architecture"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: edge-device-exploitation
+    name: Exploitation of network edge devices
+    category: Intrusion and malware
+    summary: Routers, firewalls, VPN gateways and customer premises equipment sit on the boundary between a network and the outside world. When they have unpatched vulnerabilities or weak configurations they can give an intruder a foothold, and they are often harder to monitor than ordinary computers.
+    details:
+      business_consequences:
+        - Intruders gaining a persistent foothold in network infrastructure
+        - Customer devices recruited into botnets that attack others
+        - Large-scale customer outages if many devices are disabled at once
+        - Costly truck rolls or device replacement programmes
+        - Exposure of traffic passing through compromised devices
+      defensive_principles:
+        - Know exactly which edge devices you have and what software they run
+        - Treat internet-facing devices as the highest patching priority
+        - Expose management interfaces only to dedicated, protected management networks
+        - Plan for devices to reach end of support and replace them before then
+      prevention:
+        - Maintain an inventory of edge and customer premises devices with software versions
+        - Prioritise remediation of vulnerabilities listed in the CISA Known Exploited Vulnerabilities catalog
+        - Disable unused services and remove internet-facing management access
+        - Require vendors to provide secure-by-default configurations and timely updates
+        - Use secure, authenticated firmware update mechanisms for customer devices
+      detection:
+        - Collect logs and telemetry from edge devices centrally and monitor for unexpected changes
+        - Verify device integrity where vendors provide tools for doing so
+        - Watch for unusual outbound traffic from customer devices that suggests compromise
+      incident_response:
+        - Isolate affected devices or restrict management access while preserving evidence
+        - Apply vendor mitigations and coordinate with vendors and CISA
+        - Plan customer communications if their equipment is affected
+      recovery:
+        - Reimage or replace compromised devices from trusted sources
+        - Rotate credentials and keys stored on affected devices
+        - Accelerate replacement of end-of-life devices identified during the response
+      workforce_education:
+        - Why edge devices are attractive targets and hard to monitor
+        - Safe handling of vendor advisories and emergency patching
+        - Recognising signs of tampering on network equipment
+      guidance:
+        - CISA Known Exploited Vulnerabilities catalog
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure (December 2024)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - FCC U.S. Cyber Trust Mark programme for consumer IoT devices
+    sources: [cisa-kev, cisa-comms-hardening, cisa-cpg, fcc]
+    related:
+      - incident:viasat-ka-sat-2022
+      - threat:state-sponsored-intrusion
+      - facility:central-offices
+      - "MITIGATED_BY control:risk-based-patch-management"
+      - "MITIGATED_BY control:management-plane-hardening"
+      - "MITIGATED_BY control:technology-lifecycle-management"
+      - "MITIGATED_BY control:asset-inventory"
+      - "RELATED_TO regulation:fcc-cyber-trust-mark"
+    last_verified: 2026-12-14
+
+  - slug: supply-chain-compromise
+    name: Supply chain compromise
+    category: Intrusion and malware
+    summary: Communications networks are built from equipment, software and services provided by many suppliers. A weakness or compromise introduced anywhere in that chain - in hardware, firmware, software updates or a managed service - can affect the operator and its customers.
+    details:
+      business_consequences:
+        - Vulnerable or untrustworthy components embedded deep in the network
+        - Forced removal and replacement of equipment, with cost and service disruption
+        - Intrusion through a trusted supplier's remote access or update channel
+        - Dependence on a single supplier that cannot deliver during a crisis
+        - Regulatory consequences where equipment is subject to federal restrictions
+      defensive_principles:
+        - Know your suppliers, their suppliers and what access they have
+        - Build security requirements into procurement rather than bolting them on later
+        - Verify integrity of what arrives, including software updates
+        - Avoid single points of dependency for critical components where practical
+      prevention:
+        - Apply supply chain risk management practices across the acquisition lifecycle
+        - Check equipment and services against the FCC Covered List and related restrictions
+        - Require secure development practices, vulnerability disclosure and software bills of materials from vendors where possible
+        - Restrict and monitor supplier remote access to the network
+        - Validate signatures and hashes on firmware and software before deployment
+      detection:
+        - Monitor supplier access sessions and unexpected behaviour after updates
+        - Track vendor advisories and threat intelligence on supplier compromises
+        - Periodically reassess supplier security posture
+      incident_response:
+        - Suspend affected supplier access and updates pending investigation
+        - Identify all places the affected product or service is used
+        - Coordinate with the supplier, CISA and peer operators
+      recovery:
+        - Replace or remediate affected components and verify integrity
+        - Revise contracts and assurance requirements
+        - Diversify suppliers where dependence increased the impact
+      workforce_education:
+        - Procurement and engineering staff understanding of supply chain risk
+        - Verifying the provenance of equipment and software
+        - Reporting anomalies observed after vendor updates or maintenance
+      guidance:
+        - NIST SP 800-161 Rev. 1 Cybersecurity Supply Chain Risk Management Practices
+        - Secure and Trusted Communications Networks Act and the FCC Covered List
+        - CISA 5G security and resilience resources
+        - CSRIC best practices on supply chain security
+    sources: [nist-sp-800-161, fcc-covered-list, cisa-5g-security, fcc-csric-best-practices]
+    related:
+      - category:communications-equipment-manufacturing
+      - category:network-software-and-oss-vendors
+      - material:semiconductors
+      - "MITIGATED_BY control:supply-chain-risk-management"
+      - "MITIGATED_BY control:supplier-governance"
+      - "REGULATED_BY regulation:secure-networks-act"
+      - "STUDIED_IN course:supply-chain-security-for-networks"
+    last_verified: 2026-12-14
+
+  - slug: cloud-and-virtualization-risks
+    name: Cloud and virtualisation risks
+    category: Intrusion and malware
+    summary: Modern networks increasingly run functions as software on shared computing platforms - virtualised and cloud-native network functions, often hosted in public or private clouds. This brings flexibility but also new risks around shared infrastructure, orchestration systems and the division of security responsibility.
+    details:
+      business_consequences:
+        - A single orchestration or platform weakness affecting many network functions at once
+        - Misconfigured cloud resources exposing data or management interfaces
+        - Unclear responsibility between operator, cloud provider and software vendor during incidents
+        - Rapid changes that outpace security review
+      defensive_principles:
+        - Define and document the shared responsibility model for every platform
+        - Secure the orchestration and automation layer as carefully as the network functions themselves
+        - Isolate workloads with different trust levels
+        - Treat infrastructure configuration as code that is reviewed and tested
+      prevention:
+        - Harden container and virtualisation platforms using vendor and government guidance
+        - Restrict access to orchestration, CI/CD pipelines and cloud consoles with strong authentication
+        - Scan images and configurations before deployment
+        - Segment network function workloads and control traffic between them
+        - Apply zero trust principles to service-to-service communication
+      detection:
+        - Collect logs from cloud control planes, orchestrators and workloads
+        - Detect configuration drift and unauthorised resource creation
+        - Monitor for unexpected east-west traffic between workloads
+      incident_response:
+        - Engage the cloud provider and software vendor according to agreed procedures
+        - Isolate affected workloads and preserve platform logs
+        - Redeploy from trusted images where integrity is in doubt
+      recovery:
+        - Rebuild environments from version-controlled definitions
+        - Review shared responsibility gaps that the incident exposed
+        - Update hardening baselines and pipeline checks
+      workforce_education:
+        - Fundamentals of virtualised and cloud-native network functions
+        - Shared responsibility and what the operator still owns
+        - Secure use of automation and infrastructure-as-code
+      guidance:
+        - NIST SP 1800-33 5G Cybersecurity
+        - CISA 5G security and resilience resources
+        - NIST SP 800-207 Zero Trust Architecture
+        - NIST SP 800-53 Rev. 5 control catalogue
+    sources: [nist-sp-1800-33, cisa-5g-security, nist-sp-800-207, nist-sp-800-53]
+    related:
+      - technology:cloud-native-network-functions
+      - technology:sdn-and-nfv
+      - category:cloud-and-content-platforms
+      - "MITIGATED_BY control:zero-trust-architecture"
+      - "MITIGATED_BY control:secure-configuration-management"
+      - "MITIGATED_BY control:network-segmentation"
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------------------------- Fraud and abuse
+  - slug: sim-swapping-and-account-takeover
+    name: SIM swapping and account takeover
+    category: Fraud and abuse
+    summary: In a SIM swap or fraudulent port-out, a criminal persuades or deceives a carrier into moving a victim's phone number to a SIM or provider the criminal controls. The criminal can then receive the victim's calls and texts, including passcodes used to reset bank, email and social media accounts.
+    details:
+      business_consequences:
+        - Serious financial and personal harm to customers whose accounts are taken over
+        - Customer complaints, claims and loss of trust
+        - Regulatory scrutiny of customer authentication practices
+        - Employee and retail channel staff being targeted by bribery or social engineering
+      defensive_principles:
+        - Make changing a customer's SIM or porting their number require strong verification
+        - Notify customers promptly of SIM and port requests so they can object
+        - Limit what any single employee or channel can do without additional checks
+        - Encourage customers and other industries to rely less on SMS for authentication
+      prevention:
+        - Require secure customer authentication before SIM changes and port-outs, avoiding easily discovered information
+        - Offer account locks, port-out PINs and similar customer-controlled protections
+        - Apply additional checks to high-risk requests and to employee overrides
+        - Monitor and restrict retail and customer care system access by role
+        - Follow FCC rules adopted in 2023 on SIM change and port-out protections, re-verifying current compliance requirements
+      detection:
+        - Flag unusual patterns such as SIM changes followed quickly by account recovery attempts
+        - Monitor employee activity for unusual volumes of SIM changes
+        - Track customer reports of unexpected loss of service
+      incident_response:
+        - Restore the number to the rightful customer quickly through an expedited process
+        - Help customers secure accounts that may have been accessed
+        - Investigate employee involvement where indicated and preserve evidence
+      recovery:
+        - Strengthen authentication or override procedures that were bypassed
+        - Review and update customer notification practices
+        - Feed lessons into retail and care training
+      workforce_education:
+        - Recognising pressure, pretexting and bribery approaches aimed at frontline staff
+        - Following verification procedures without exception, even for urgent requests
+        - Reporting suspected fraud and internal misconduct
+      guidance:
+        - FCC CPNI rules and related SIM change and port-out protections
+        - CISA guidance on phishing-resistant multifactor authentication
+        - NIST Cybersecurity Framework 2.0
+    sources: [fcc, cisa-cpg, nist-csf-2]
+    related:
+      - threat:signaling-protocol-abuse
+      - threat:insider-threats
+      - segment:wireless
+      - "MITIGATED_BY control:sim-swap-and-port-out-protection"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "MITIGATED_BY control:security-training"
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+    last_verified: 2026-12-14
+
+  - slug: robocalls-and-caller-id-spoofing
+    name: Illegal robocalls and caller ID spoofing
+    category: Fraud and abuse
+    summary: Illegal robocalls use automated dialling and often falsified caller ID to defraud or harass people at scale. Spoofing makes a call appear to come from a trusted number, such as a government agency or a local business.
+    details:
+      business_consequences:
+        - Consumer fraud and erosion of trust in the telephone network
+        - Customers ignoring legitimate calls, including from healthcare providers and public safety
+        - Regulatory obligations and enforcement exposure for providers that carry illegal traffic
+        - Strain on traceback, customer care and network resources
+      defensive_principles:
+        - Make caller identity verifiable across networks
+        - Know your customers and upstream providers, especially those originating high volumes
+        - Cooperate quickly with industry traceback efforts
+        - Protect legitimate callers from being wrongly blocked
+      prevention:
+        - Implement STIR/SHAKEN caller ID authentication on IP networks and comply with requirements for non-IP networks
+        - Maintain an accurate Robocall Mitigation Database filing and robocall mitigation programme
+        - Vet customers and upstream providers before accepting traffic
+        - Apply reasonable analytics-based call blocking with redress options for wrongly blocked callers
+      detection:
+        - Analyse call patterns for high-volume, short-duration or spoofed traffic
+        - Monitor attestation levels and verification results
+        - Respond to traceback requests and track repeat sources
+      incident_response:
+        - Stop carrying traffic from sources confirmed to be originating illegal calls, consistent with FCC rules
+        - Respond to industry traceback requests within required timeframes
+        - Inform affected customers about scams impersonating them or targeting them
+      recovery:
+        - Review customer onboarding practices that allowed abusive traffic
+        - Update analytics and blocking based on new patterns
+        - Contribute data to industry and government enforcement efforts
+      workforce_education:
+        - How STIR/SHAKEN attestation works in plain terms
+        - Recognising suspicious wholesale customers and traffic patterns
+        - Handling customer complaints about spoofing of their own numbers
+      guidance:
+        - FCC STIR/SHAKEN rules implementing the TRACED Act
+        - IETF STIR specifications and the ATIS SHAKEN framework
+        - FCC consumer guidance on robocalls and spoofing
+    sources: [fcc-stir-shaken, ietf, atis, fcc-consumer-complaints]
+    related:
+      - technology:ims-and-voip
+      - segment:wireline
+      - "MITIGATED_BY control:stir-shaken-call-authentication"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "REGULATED_BY regulation:stir-shaken-traced-act"
+      - "DOCUMENTED_IN source:fcc-consumer-complaints"
+    last_verified: 2026-12-14
+
+  - slug: phishing
+    name: Phishing and social engineering
+    category: Fraud and abuse
+    summary: Phishing uses deceptive emails, texts, calls or websites to trick people into revealing credentials, approving access or taking a harmful action. Communications providers face it both as a target and as the channel through which their customers are targeted.
+    details:
+      business_consequences:
+        - Stolen employee credentials that open the way to intrusion into corporate or network systems
+        - Customer care and help desk staff manipulated into account changes
+        - Customers defrauded through messages impersonating the provider
+        - Malware introduced onto business systems
+      defensive_principles:
+        - Expect some deceptive messages to get through and someone eventually to be fooled
+        - Make a single mistaken click insufficient to cause serious harm
+        - Encourage fast, blame-free reporting
+        - Protect the brand so customers can tell genuine messages from fakes
+      prevention:
+        - Use email authentication and filtering to reduce spoofed and malicious messages
+        - Require phishing-resistant multifactor authentication where feasible, and multifactor authentication everywhere else
+        - Verify sensitive requests, such as account changes or payment changes, through a separate known channel
+        - Apply messaging spam and fraud controls for SMS and voice in line with industry practice
+      detection:
+        - Provide a simple reporting button and act on reports quickly
+        - Monitor for logins from unusual locations or devices
+        - Watch for domains and messages impersonating the company
+      incident_response:
+        - Remove malicious messages from other mailboxes
+        - Reset affected credentials and end active sessions
+        - Check for follow-on activity from the affected account
+        - Warn customers if a campaign is impersonating the provider
+      recovery:
+        - Restore or rebuild affected devices
+        - Review access granted to the compromised account
+        - Use the real example in awareness training
+      workforce_education:
+        - Common signs of deceptive messages, including urgency and unusual requests
+        - Help desk and retail verification procedures
+        - Reporting promptly even after clicking
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - CISA #StopRansomware Guide (initial access prevention)
+        - NIST Cybersecurity Framework 2.0
+    sources: [cisa-cpg, cisa-stopransomware, nist-csf-2]
+    related:
+      - threat:credential-compromise
+      - threat:ransomware
+      - threat:sim-swapping-and-account-takeover
+      - "MITIGATED_BY control:security-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:incident-escalation"
+      - "STUDIED_IN course:introduction-to-telecom-cybersecurity"
+    last_verified: 2026-12-14
+
+  - slug: credential-compromise
+    name: Credential compromise
+    category: Fraud and abuse
+    summary: Credential compromise happens when someone other than the rightful user obtains working login details - passwords, tokens, keys or certificates - and uses them to act as that user. In networks, device administrator credentials and shared accounts are especially valuable.
+    details:
+      business_consequences:
+        - Unauthorised access that looks like legitimate activity and is hard to spot
+        - Control over routers, switches or management systems when administrative credentials are stolen
+        - Access to customer data and provisioning systems
+        - Stepping stone from corporate IT toward network operations
+      defensive_principles:
+        - Never rely on a password alone for anything important
+        - Give each account only the access it needs
+        - Eliminate shared and default credentials on network equipment
+        - Use separate credentials for corporate and network management environments
+      prevention:
+        - Enforce multifactor authentication, prioritising remote and privileged access
+        - Use centralised authentication for network devices rather than local accounts where possible
+        - Change default credentials before equipment enters service
+        - Store secrets in managed vaults and rotate them
+        - Disable accounts promptly when people leave or change role
+      detection:
+        - Alert on repeated failed logins, logins at unusual times and impossible travel
+        - Monitor use of privileged, service and emergency accounts
+        - Review access periodically for accounts that are no longer needed
+      incident_response:
+        - Disable or reset affected credentials and revoke sessions and tokens
+        - Determine what the account could reach and review activity logs
+        - Check whether the same credentials were used elsewhere
+      recovery:
+        - Reissue credentials through a trusted process
+        - Remove any access or settings added during the compromise
+        - Fix the root cause, such as a missing second factor
+      workforce_education:
+        - Using strong, unique passwords and approved password managers
+        - Never sharing credentials or approving unexpected authentication prompts
+        - Reporting lost devices and suspected exposure immediately
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5 identification and authentication controls
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+    sources: [cisa-cpg, nist-sp-800-53, cisa-comms-hardening]
+    related:
+      - threat:phishing
+      - threat:insider-threats
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:least-privilege"
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------------------------- Physical and environmental hazards
+  - slug: gnss-jamming-and-spoofing
+    name: GNSS jamming and spoofing
+    category: Physical and environmental hazards
+    summary: Many networks take precise time from satellite navigation systems such as GPS to keep cell sites and transport equipment synchronised. Satellite signals are very weak at the ground, so radio interference (jamming) or false signals (spoofing) can disrupt timing and positioning.
+    details:
+      business_consequences:
+        - Degraded mobile service if cell sites lose synchronisation for long periods
+        - Errors in transport networks, financial timestamping and other services that depend on accurate time
+        - Loss of location accuracy for emergency calls in some scenarios
+        - Hard-to-diagnose faults because timing problems surface far from their cause
+      defensive_principles:
+        - Do not depend on a single source of time
+        - Make equipment able to hold accurate time for a period without satellite signals
+        - Detect when time sources disagree or behave implausibly
+        - Report interference so authorities can locate and stop it
+      prevention:
+        - Use multiple timing sources, such as terrestrial network timing alongside GNSS
+        - Deploy oscillators with holdover capability appropriate to service requirements
+        - Install and site antennas to reduce exposure to interference
+        - Apply the NIST Foundational PNT Profile to assess timing dependencies
+      detection:
+        - Monitor GNSS receiver status, signal quality and time offsets
+        - Compare multiple time sources and alarm on divergence
+        - Correlate alarms across sites to identify regional interference
+      incident_response:
+        - Switch to alternate time sources or holdover according to procedures
+        - Report suspected interference to the FCC and relevant federal partners
+        - Assess impact on services, including emergency call location
+      recovery:
+        - Verify time accuracy before returning to normal source selection
+        - Review holdover performance and source diversity
+        - Update timing architecture where dependence was exposed
+      workforce_education:
+        - Why networks need precise time and where it comes from
+        - Recognising timing-related alarms and their consequences
+        - That operating jamming devices is illegal under U.S. law and how to report interference
+      guidance:
+        - NIST IR 8323 Rev. 1 Foundational PNT Profile
+        - GPS.gov information on interference and resilience
+        - Executive Order 13905 on responsible use of positioning, navigation and timing services
+        - FCC enforcement information on signal jammers
+    sources: [nist-ir-8323, gps-gov, fcc]
+    related:
+      - material:timing-signals-gnss
+      - band:gnss-l-band
+      - technology:timing-and-synchronization
+      - threat:rf-interference-and-jamming
+      - "MITIGATED_BY control:timing-resilience"
+      - "MITIGATED_BY control:network-traffic-monitoring"
+      - segment:wireless
+    last_verified: 2026-12-14
+
+  - slug: rf-interference-and-jamming
+    name: Radio frequency interference and jamming
+    category: Physical and environmental hazards
+    summary: Wireless services depend on clean use of their assigned radio spectrum. Interference - from faulty equipment, unauthorised transmitters or deliberate jamming - can degrade or block mobile, broadcast, satellite, public safety and other radio services.
+    details:
+      business_consequences:
+        - Dropped calls, reduced data speeds or complete loss of service in affected areas
+        - Interference with public safety radio and emergency communications
+        - Customer complaints and costly investigation to locate sources
+        - Disruption to satellite earth stations and broadcast reception
+      defensive_principles:
+        - Detect interference early and characterise it precisely
+        - Work with the FCC, which is responsible for spectrum enforcement for non-federal users
+        - Design critical services with alternative paths and frequencies where practical
+        - Coordinate spectrum use with neighbours to prevent accidental interference
+      prevention:
+        - Follow frequency coordination and licensing requirements
+        - Maintain equipment so it does not become a source of interference
+        - Design networks with redundancy, such as overlapping coverage or alternative bands
+        - Educate customers and installers about prohibited devices
+      detection:
+        - Monitor key performance indicators that reveal interference, such as rising noise floors
+        - Use spectrum monitoring capability to characterise interference
+        - Correlate complaints and alarms geographically
+      incident_response:
+        - Document interference characteristics and report to the FCC
+        - Mitigate where possible through network parameter changes or alternative frequencies
+        - Prioritise public safety and emergency services impacts
+      recovery:
+        - Confirm interference has ceased and performance has returned to normal
+        - Review whether design or coordination changes would reduce future risk
+        - Share lessons with neighbouring licensees and spectrum coordination bodies where appropriate
+      workforce_education:
+        - Basics of radio spectrum and how interference arises
+        - Recognising interference signatures in network data
+        - The legal prohibition on jamming and the role of FCC enforcement
+      guidance:
+        - FCC spectrum and interference enforcement information
+        - NTIA spectrum management information for federal users
+        - ITU Radio Regulations for international coordination
+    sources: [fcc, ntia, itu-rr]
+    related:
+      - material:radio-spectrum
+      - segment:wireless
+      - segment:public-safety-communications
+      - category:spectrum-management-and-engineering
+      - technology:land-mobile-radio
+      - threat:gnss-jamming-and-spoofing
+      - "MITIGATED_BY control:network-traffic-monitoring"
+      - "STUDIED_IN course:radio-spectrum-fundamentals"
+    last_verified: 2026-12-14
+
+  - slug: physical-attacks-and-cable-damage
+    name: Physical attacks, theft and cable damage
+    category: Physical and environmental hazards
+    summary: Communications networks depend on physical infrastructure - buildings, towers, fibre and copper cables, and undersea cables. Vandalism, theft, sabotage and accidental damage such as cable cuts during digging or by ship anchors can disrupt service, sometimes over large areas.
+    details:
+      business_consequences:
+        - Outages for customers, including 911 and other emergency services, when key facilities or routes are damaged
+        - Lengthy repairs, especially for undersea cables that need specialised ships
+        - Theft of copper, batteries and equipment causing repeated localised outages
+        - Safety risks to employees and the public
+      defensive_principles:
+        - Design networks so that no single physical point can take down critical services
+        - Protect facilities according to their importance, with layered physical security
+        - Work closely with law enforcement, local authorities and other utilities
+        - Prepare restoration resources in advance
+      prevention:
+        - Use geographically diverse routes and redundant facilities for critical traffic
+        - Apply access control, lighting, monitoring and hardened enclosures at important sites
+        - Participate in damage prevention and one-call programmes for buried infrastructure
+        - Follow international cable protection practices for submarine systems
+      detection:
+        - Monitor alarms for intrusion, power loss and loss of signal at remote sites
+        - Use network monitoring to locate breaks quickly
+        - Encourage reporting of suspicious activity near infrastructure
+      incident_response:
+        - Reroute traffic over diverse paths and dispatch restoration crews
+        - Coordinate with law enforcement and emergency management
+        - Report qualifying outages to the FCC through the Network Outage Reporting System
+      recovery:
+        - Repair or replace damaged infrastructure and verify service
+        - Review site protection and route diversity
+        - Share lessons with industry partners where appropriate
+      workforce_education:
+        - Recognising and reporting suspicious activity at sites
+        - Personal safety when encountering damaged or tampered infrastructure
+        - Why route diversity matters for critical services
+      guidance:
+        - DHS Communications Sector-Specific Plan
+        - International Cable Protection Committee recommendations
+        - CSRIC best practices on physical security and diversity
+        - Telcordia GR-63-CORE NEBS physical protection requirements
+    sources: [dhs-communications-ssp, icpc, fcc-csric-best-practices, telcordia-gr-63, fcc-part4-nors]
+    related:
+      - incident:nashville-bombing-2020
+      - incident:red-sea-cable-cuts-2024
+      - incident:baltic-sea-cable-damage-2024
+      - segment:undersea-cables
+      - guidance:copper-and-equipment-theft
+      - guidance:tower-and-remote-site-protection
+      - safety:geographic-route-diversity
+      - "MITIGATED_BY control:business-continuity"
+      - "REGULATED_BY regulation:fcc-part-4-outage-reporting"
+    last_verified: 2026-12-14
+
+  - slug: severe-weather-and-natural-hazards
+    name: Severe weather and natural hazards
+    category: Physical and environmental hazards
+    summary: Hurricanes, floods, wildfires, earthquakes, ice storms and extreme heat damage communications infrastructure directly and through loss of commercial power, access roads and fuel supply. Communications are most needed exactly when these events occur.
+    details:
+      business_consequences:
+        - Widespread outages affecting the public, emergency responders and 911
+        - Prolonged restoration when power, roads and fuel are unavailable
+        - Damage to towers, aerial cable, central offices and other facilities
+        - High restoration costs and demands for mutual assistance
+      defensive_principles:
+        - Plan for the hazards that are realistic for each region
+        - Harden the most critical sites and routes first
+        - Keep emergency and public safety communications working as long as possible
+        - Coordinate before events with government and other utilities
+      prevention:
+        - Locate and elevate equipment to reduce flood and storm exposure
+        - Provide backup power with sufficient fuel or battery duration and refuelling plans
+        - Use route and site diversity and underground plant where justified
+        - Pre-position deployable equipment and spares
+      detection:
+        - Monitor weather forecasts and hazard warnings
+        - Track site power, temperature and alarm status during events
+        - Report network status through FCC DIRS when it is activated
+      incident_response:
+        - Activate emergency operations and coordinate with emergency management
+        - Deploy portable generators, temporary cell sites and other assets
+        - Support roaming and mutual aid arrangements under the Mandatory Disaster Response Initiative where applicable
+      recovery:
+        - Restore critical sites first according to agreed priorities, including Telecommunications Service Priority circuits
+        - Conduct after-action reviews and update hardening plans
+        - Rebuild with greater resilience where feasible
+      workforce_education:
+        - Personal safety and family preparedness for employees
+        - Emergency procedures and roles during disasters
+        - Coordination with public safety and government partners
+      guidance:
+        - FCC Disaster Information Reporting System (DIRS)
+        - FEMA preparedness resources
+        - CSRIC best practices on network reliability and disaster recovery
+        - CISA National Coordinating Center for Communications
+    sources: [fcc-dirs, fema-preparedness, fcc-csric-best-practices, cisa-ncc]
+    related:
+      - incident:hurricane-maria-2017
+      - threat:power-dependency-failures
+      - guidance:natural-hazard-preparedness
+      - guidance:disaster-information-reporting
+      - safety:backup-power
+      - "MITIGATED_BY control:business-continuity"
+      - "MITIGATED_BY control:recovery-exercises"
+      - "REGULATED_BY regulation:mandatory-disaster-response-initiative"
+    last_verified: 2026-12-14
+
+  - slug: power-dependency-failures
+    name: Power dependency failures
+    category: Physical and environmental hazards
+    summary: Every part of a communications network needs electricity, from central offices and data centres to cell sites, fibre huts and customer equipment. When commercial power fails and backup power runs out or does not start, service stops.
+    details:
+      business_consequences:
+        - Cell sites and remote equipment going off the air during extended power outages
+        - Customers losing service when their home equipment has no battery backup
+        - Overheating and equipment damage when cooling fails
+        - Dependence on fuel deliveries and road access during disasters
+      defensive_principles:
+        - Know the backup power capacity and duration of every critical site
+        - Test backup systems under load, not just on paper
+        - Coordinate restoration priorities with electric utilities
+        - Recognise mutual dependence - the power grid also relies on communications
+      prevention:
+        - Provide batteries and generators sized for realistic outage durations at critical sites
+        - Maintain fuel contracts and refuelling plans for extended events
+        - Monitor and maintain batteries and generators on schedule
+        - Inform customers about backup power options for their equipment
+      detection:
+        - Monitor commercial power status, battery state and generator operation remotely
+        - Alarm on high temperatures and cooling failures
+        - Track fuel levels during extended outages
+      incident_response:
+        - Dispatch portable generators according to priority
+        - Coordinate with utilities and emergency management on restoration
+        - Report outages that meet FCC reporting thresholds
+      recovery:
+        - Replace depleted batteries and service generators after events
+        - Review sites that failed and adjust capacity or design
+        - Update interdependency plans with energy sector partners
+      workforce_education:
+        - Safe operation of generators and handling of batteries and fuel
+        - Reading power and environmental alarms
+        - Cross-sector dependency awareness
+      guidance:
+        - CSRIC best practices on backup power
+        - DHS Communications Sector-Specific Plan (energy dependency)
+        - FCC network outage reporting rules
+    sources: [fcc-csric-best-practices, dhs-communications-ssp, fcc-part4-nors]
+    related:
+      - material:electric-power
+      - material:backup-fuel-and-batteries
+      - sector:energy
+      - technology:power-and-environmental-systems
+      - safety:backup-power
+      - guidance:interdependency-planning
+      - "MITIGATED_BY control:business-continuity"
+      - "MITIGATED_BY control:restoration-testing"
+    last_verified: 2026-12-14
+
+  # ------------------------------------------------------------- Human and organizational
+  - slug: insider-threats
+    name: Insider threats
+    category: Human and organizational
+    summary: An insider threat is the potential for someone with authorised access - an employee, contractor or partner - to harm the organisation, whether deliberately, through negligence or because they were manipulated or coerced by others.
+    details:
+      business_consequences:
+        - Misuse of access to customer records, call data or location information
+        - Fraudulent SIM swaps or account changes performed for criminals
+        - Sabotage of network equipment or configurations
+        - Theft of intellectual property or sensitive operational information
+      defensive_principles:
+        - Grant only the access people need and review it regularly
+        - Make sensitive actions visible and accountable
+        - Build a culture where concerns can be raised safely
+        - Treat contractors and partners within the same framework
+      prevention:
+        - Apply least privilege, separation of duties and two-person controls for sensitive actions
+        - Conduct background screening appropriate to role and law
+        - Remove access promptly when people leave or change role
+        - Control access to lawful intercept and other highly sensitive systems strictly
+      detection:
+        - Log and review access to customer data and sensitive systems
+        - Use behavioural analytics to identify unusual activity
+        - Provide channels for reporting concerns
+      incident_response:
+        - Involve human resources, legal and security together
+        - Preserve evidence and restrict access as appropriate
+        - Assess notification obligations, including CPNI breach rules
+      recovery:
+        - Remediate any changes made and strengthen controls
+        - Support affected customers
+        - Review screening and monitoring practices
+      workforce_education:
+        - Recognising and reporting concerning behaviour
+        - Awareness of recruitment and bribery attempts by criminals
+        - Acceptable use and consequences of misuse
+      guidance:
+        - CISA insider threat mitigation resources
+        - NIST SP 800-53 Rev. 5 personnel security and access controls
+        - FCC CPNI rules
+    sources: [cisa-communications-sector, nist-sp-800-53, fcc]
+    related:
+      - guidance:insider-risk
+      - guidance:personnel-security
+      - threat:sim-swapping-and-account-takeover
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:lawful-intercept-protection"
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+    last_verified: 2026-12-14
+
+  - slug: misconfiguration
+    name: Misconfiguration and change errors
+    category: Human and organizational
+    summary: Many of the largest communications outages have not been attacks at all but configuration mistakes or faulty changes during maintenance and upgrades. A single erroneous change in a core system can propagate across a whole network within minutes.
+    details:
+      business_consequences:
+        - Nationwide or regional outages affecting millions of users and emergency calling
+        - Security exposures when devices are left in insecure states
+        - Regulatory investigations and reporting obligations
+        - Reputational harm and customer compensation
+      defensive_principles:
+        - Assume changes can fail and design processes to catch errors before they spread
+        - Roll out changes gradually with the ability to stop and reverse them
+        - Keep independent out-of-band access to recover when in-band management is lost
+        - Learn from outages across the industry, not just your own
+      prevention:
+        - Use change management with peer review, testing and risk assessment
+        - Validate changes automatically against policy before deployment
+        - Stage rollouts and use maintenance windows with clear rollback plans
+        - Maintain configuration baselines and limit who can make changes
+      detection:
+        - Monitor service health closely during and after changes
+        - Detect configuration drift from approved baselines
+        - Alert on unexpected routing or signaling changes
+      incident_response:
+        - Halt the rollout and roll back promptly
+        - Use out-of-band access if normal management paths are affected
+        - Communicate with customers and report outages as required
+      recovery:
+        - Conduct root cause analysis and share findings
+        - Strengthen testing and validation for the change type
+        - Update procedures and training
+      workforce_education:
+        - Disciplined change practices and the reasons for them
+        - Human factors that lead to errors, such as fatigue and time pressure
+        - Speaking up when a change seems unsafe
+      guidance:
+        - FCC Public Safety and Homeland Security Bureau outage reports and recommendations
+        - CSRIC best practices on change management and network reliability
+        - NIST SP 800-53 Rev. 5 configuration management controls
+    sources: [fcc-pshsb, fcc-csric-best-practices, nist-sp-800-53, fcc-part4-nors]
+    related:
+      - incident:att-wireless-outage-2024
+      - incident:rogers-outage-2022
+      - incident:optus-outage-2023
+      - incident:facebook-bgp-outage-2021
+      - incident:centurylink-outage-2018
+      - safety:change-management-and-maintenance-windows
+      - "MITIGATED_BY control:configuration-management"
+      - "MITIGATED_BY control:secure-configuration-management"
+      - "MITIGATED_BY control:out-of-band-management"
+      - "REGULATED_BY regulation:fcc-part-4-outage-reporting"
+    last_verified: 2026-12-14

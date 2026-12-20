@@ -1,0 +1,192 @@
+# Broader Communications Sector ecosystem categories that sit OUTSIDE (or alongside) the core
+# carrier and content NAICS subsectors 515/516 (broadcasting and content), 517 (telecommunications)
+# and 518 (computing infrastructure, data processing and hosting).
+# A crosswalk entry means "businesses doing this activity are usually classified here"; the listed
+# NAICS industries also serve many non-communications customers, so their statistics must never be
+# added to communications carrier totals. Codes and titles are NAICS 2022; re-verify titles against
+# the Census Bureau's official NAICS files before publishing derived statistics.
+table: industry_categories
+items:
+  - slug: communications-equipment-manufacturing
+    name: Communications equipment manufacturing
+    category: Equipment and supply chain
+    summary: Makers of the radios, routers, switches, optical systems, antennas and customer devices that communications networks are built from.
+    details:
+      role: Equipment manufacturers design and build the hardware - and much of the embedded software - that carriers, broadcasters and enterprises deploy. Their product choices, supply chains and security practices shape the security and resilience of every network that buys from them, which is why supply chain risk management and the FCC Covered List focus on equipment.
+      examples: [Radio access network equipment and antennas, Routers and switches, Optical transport and access equipment, Broadcast transmitters and studio equipment, Satellite terminals and ground equipment, Customer premises equipment such as modems and gateways, Land mobile radio equipment]
+      relationship_to_core_naics: Equipment makers are manufacturers classified in NAICS 3342 (Communications Equipment Manufacturing), not service providers in NAICS 515-518. Their customers include carriers in NAICS 517 and broadcasters in NAICS 516, but also enterprises, government and consumers. Router and switch makers may also appear under computer equipment manufacturing codes.
+    crosswalk:
+      - {system: NAICS2022, code: "3342", title: Communications Equipment Manufacturing, note: Industry group covering telephone apparatus and radio/TV/wireless equipment.}
+      - {system: NAICS2022, code: "334210", title: Telephone Apparatus Manufacturing, note: Wireline network and customer telephone and data communications equipment.}
+      - {system: NAICS2022, code: "334220", title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing, note: Cellular base stations, broadcast transmitters, satellite and mobile radio equipment.}
+    sources: [census-naics, fcc-covered-list, nist-sp-800-161, cisa-communications-sector]
+    related: ["CLASSIFIED_AS industry:3342", "CLASSIFIED_AS industry:334220", "SUPPLIES_CATEGORY segment:wireless", "DEPENDS_ON_CATEGORY material:semiconductors", "REGULATED_BY regulation:secure-networks-act", "PROTECTED_BY control:supply-chain-risk-management", "org:ericsson", "org:nokia"]
+    last_verified: 2026-12-14
+
+  - slug: optical-fiber-and-cable-manufacturing
+    name: Optical fiber and cable manufacturing
+    category: Equipment and supply chain
+    summary: Producers of optical fiber, fiber-optic cable, copper communications cable and coaxial cable, plus connectors and other passive components.
+    details:
+      role: Fiber and cable are the physical medium of wireline, cable and undersea networks. Manufacturing capacity, lead times and the availability of specialised preforms and glass affect how quickly broadband programs and network repairs can proceed.
+      examples: [Optical fiber drawn from glass preforms, Outside-plant and indoor fiber-optic cable, Submarine cable, Coaxial cable, Copper communications wire and cable, Connectors and passive optical components]
+      relationship_to_core_naics: These are manufacturers outside NAICS 515-518. Fiber-optic cable is classified in NAICS 335921 (Fiber Optic Cable Manufacturing); copper communications wire falls under other communication and energy wire manufacturing. Some glass fiber production may also be classified with glass manufacturing. Their main customers are carriers and contractors in NAICS 517 and 237130.
+    crosswalk:
+      - {system: NAICS2022, code: "335921", title: Fiber Optic Cable Manufacturing, note: Insulated fiber-optic cable made from purchased fiber or fiber drawn in-house.}
+      - {system: NAICS2022, code: "335929", title: Other Communication and Energy Wire Manufacturing, note: Includes copper communications and coaxial cable; also serves power and building markets.}
+    sources: [census-naics, ntia-bead, applied-insight-editorial]
+    related: ["CLASSIFIED_AS industry:335921", "SUPPLIES_CATEGORY segment:wireline", "SUPPLIES_CATEGORY segment:undersea-cables", "DEPENDS_ON_CATEGORY material:optical-fiber-glass", "DEPENDS_ON_CATEGORY material:copper", "org:corning", "org:commscope", "RELATED_TO regulation:bead-program"]
+    last_verified: 2026-12-14
+
+  - slug: network-construction
+    name: Network construction
+    category: Construction and field services
+    summary: Contractors that build and maintain the physical plant - trenching, boring, pole work, fiber splicing, tower erection and site installation.
+    details:
+      role: Most fiber, cable and tower builds are carried out by specialist construction firms working for carriers. Their crews, equipment and permitting expertise determine how fast networks expand, and the same skills are needed for storm restoration and cable repair.
+      examples: [Aerial and underground fiber construction, Directional boring and trenching, Pole replacement and make-ready work, Fiber splicing and testing, Tower erection and antenna installation, In-building wiring and distributed antenna systems]
+      relationship_to_core_naics: Construction contractors are classified in construction, mainly NAICS 237130, not in NAICS 517. Installation work done by a carrier's own employees is counted with the carrier. Electrical and building wiring contractors also do communications cabling.
+    crosswalk:
+      - {system: NAICS2022, code: "237130", title: Power and Communication Line and Related Structures Construction, note: Primary classification for communications line, cable and tower construction; also includes electric power line work.}
+      - {system: NAICS2022, code: "238210", title: Electrical Contractors and Other Wiring Installation Contractors, note: Building telecommunications cabling and low-voltage installation.}
+    sources: [census-naics, bls-ces, ntia-bead, applied-insight-editorial]
+    related: ["CLASSIFIED_AS industry:237130", "SUPPLIES_CATEGORY segment:wireline", "DEPENDS_ON_CATEGORY material:skilled-workforce", "DEPENDS_ON_CATEGORY material:rights-of-way-and-pole-attachments", "category:tower-and-infrastructure-companies", "RELATED_TO regulation:bead-program"]
+    last_verified: 2026-12-14
+
+  - slug: data-centers-and-colocation
+    name: Data centers and colocation
+    category: Interconnection and hosting
+    summary: Facilities that provide secure space, power, cooling and connectivity for servers and network equipment owned by carriers, cloud providers and enterprises.
+    details:
+      role: Data centers host the computing behind cloud and online services, and colocation facilities are where many networks place equipment to interconnect. They are a growing source of demand for fiber and electric power and a key interdependency between the Communications, Information Technology and Energy sectors.
+      examples: [Retail colocation, Wholesale data center leasing, Hyperscale cloud data centers, Edge data centers, Enterprise data centers]
+      relationship_to_core_naics: Data center operators that provide computing infrastructure and hosting are classified in NAICS 518210. Data center real estate companies that lease space may be classified as lessors of nonresidential buildings (NAICS 531120). Carriers' own facilities are counted in NAICS 517.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: Primary classification for hosting and colocation services.}
+      - {system: NAICS2022, code: "531120", title: Lessors of Nonresidential Buildings (except Miniwarehouses), note: May apply to data center real estate businesses; classification depends on whether services or space are the primary activity.}
+    sources: [census-naics, cisa-communications-sector, applied-insight-editorial]
+    related: ["CLASSIFIED_AS industry:518210", "facility:data-centers", "facility:carrier-hotels", "DEPENDS_ON_CATEGORY material:electric-power", "RELATED_TO sector:information-technology", "org:equinix", "org:digital-realty"]
+    last_verified: 2026-12-14
+
+  - slug: internet-exchange-and-peering
+    name: Internet exchange and peering
+    category: Interconnection and hosting
+    summary: Neutral exchange points and interconnection services where networks swap traffic directly rather than paying a third party to carry it.
+    details:
+      role: Internet exchange points (IXPs) reduce latency and cost, keep local traffic local and add path diversity. Many are non-profit or member-owned; others are run by colocation companies. Their reliability and routing security practices affect every network that connects.
+      examples: [Non-profit and member-owned IXPs, Commercial exchange fabrics in colocation facilities, Private network interconnects, Route server services, Remote peering services]
+      relationship_to_core_naics: There is no NAICS industry specifically for Internet exchanges. Depending on the operator, they may be classified with telecommunications (NAICS 517) or computing infrastructure providers (NAICS 518210), or as membership organisations.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: Commonly used when the exchange is run by a colocation or hosting company.}
+      - {system: NAICS2022, code: "517", title: Telecommunications, note: May apply when the exchange is operated by a carrier.}
+    sources: [census-naics, ietf, manrs, applied-insight-editorial]
+    related: ["facility:internet-exchange-points", "technology:internet-exchange-peering", "segment:internet-core", "PROTECTED_BY control:bgp-route-filtering", "org:manrs-initiative", "category:data-centers-and-colocation"]
+    last_verified: 2026-12-14
+
+  - slug: cloud-and-content-platforms
+    name: Cloud and content platforms
+    category: Interconnection and hosting
+    summary: Cloud providers, content delivery networks and large online platforms that run their own global networks and increasingly own fiber and undersea cables.
+    details:
+      role: A large share of Internet traffic originates from a small number of cloud and content networks, which peer directly with access providers and host caches inside carrier networks. They also run network functions for carriers on cloud infrastructure, blurring the line between telecommunications and information technology.
+      examples: [Public cloud infrastructure, Content delivery networks, Streaming and video platforms, Managed DNS providers, Cloud-hosted mobile core and network functions]
+      relationship_to_core_naics: Cloud and hosting businesses are classified in NAICS 518210; content publishers and streaming services in NAICS 516 or 513. They are not telecommunications carriers in NAICS 517 even when they operate large networks, which is why traditional carrier statistics understate the size of modern network infrastructure.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: Cloud computing infrastructure and content delivery networks.}
+      - {system: NAICS2022, code: "516210", title: "Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers", note: Streaming and online content platforms.}
+    sources: [census-naics, cisa-communications-sector, applied-insight-editorial]
+    related: ["CLASSIFIED_AS industry:518210", "RELATED_TO industry:516", "technology:content-delivery-networks", "technology:cloud-native-network-functions", "threat:cloud-and-virtualization-risks", "RELATED_TO sector:information-technology"]
+    last_verified: 2026-12-14
+
+  - slug: tower-and-infrastructure-companies
+    name: Tower and infrastructure companies
+    category: Construction and field services
+    summary: Companies that own and lease towers, rooftop sites, small cell poles and fiber to multiple wireless carriers and broadcasters.
+    details:
+      role: Shared infrastructure lets several carriers use one structure, reducing cost and the number of towers needed. Tower companies are responsible for structural integrity, site access, and often backup power and security at the sites they own, so they are an important part of wireless and broadcast resilience.
+      examples: [Macro tower portfolios, Rooftop and building sites, Small cell and distributed antenna system networks, Metro fiber for small cell backhaul, Broadcast towers]
+      relationship_to_core_naics: Tower companies are often organised as real estate investment trusts and may be classified as lessors of real property or with telecommunications (NAICS 517). The classification is debatable and varies by company, so statistics should not assume one code.
+    crosswalk:
+      - {system: NAICS2022, code: "531120", title: Lessors of Nonresidential Buildings (except Miniwarehouses), note: "Debatable fit: often used for tower leasing, but some companies report under telecommunications or other real estate codes."}
+      - {system: NAICS2022, code: "517112", title: Wireless Telecommunications Carriers (except Satellite), note: Some infrastructure providers report under carrier codes.}
+      - {system: NAICS2022, code: "237130", title: Power and Communication Line and Related Structures Construction, note: Tower construction itself.}
+    sources: [census-naics, sec-edgar, applied-insight-editorial]
+    related: ["facility:cell-sites", "facility:broadcast-transmitter-sites", "SUPPLIES_CATEGORY segment:wireless", "guidance:tower-and-remote-site-protection", "org:american-tower", "org:crown-castle", "org:sba-communications", "org:wireless-infrastructure-association"]
+    last_verified: 2026-12-14
+
+  - slug: managed-security-services
+    name: Managed security services
+    category: Services and software
+    summary: Firms that monitor, protect and respond to threats on behalf of carriers, enterprises and public agencies, including DDoS mitigation and security operations centers.
+    details:
+      role: Many organisations, especially smaller carriers, rural providers and 911 centers, rely on outside providers for security monitoring, incident response and DDoS scrubbing. Carriers also sell managed security to their own customers. These providers have privileged access to many networks, so their own security matters.
+      examples: [Managed detection and response, Security operations center services, DDoS mitigation and scrubbing, Incident response retainers, Vulnerability and penetration testing services, Managed firewall and secure access services]
+      relationship_to_core_naics: Security service providers are generally classified in computer systems design and related services (NAICS 5415), not NAICS 517, although carriers that sell security services include that revenue with telecommunications.
+    crosswalk:
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Common classification for managed security and integration firms.}
+      - {system: NAICS2022, code: "541519", title: Other Computer Related Services, note: May apply to some security and IT services providers.}
+    sources: [census-naics, cisa-cpg, nist-csf-2, applied-insight-editorial]
+    related: ["PROTECTED_BY control:security-operations", "MITIGATED_BY control:ddos-mitigation", "threat:ddos-attacks", "threat:ransomware", "GUIDED_BY regulation:nist-csf-2", "RELATED_TO sector:information-technology"]
+    last_verified: 2026-12-14
+
+  - slug: spectrum-management-and-engineering
+    name: Spectrum management and engineering
+    category: Services and software
+    summary: Engineering firms, frequency coordinators, spectrum access system administrators and consultants who plan, license and protect radio spectrum use.
+    details:
+      role: Every wireless, broadcast and satellite service needs careful frequency planning to avoid interference. Consulting engineers prepare license applications and interference studies, frequency coordinators assign channels for land mobile and public safety users, and spectrum access systems manage dynamic sharing in bands such as CBRS.
+      examples: [Broadcast and wireless consulting engineers, Land mobile frequency coordinators, CBRS spectrum access system administrators, Interference detection and resolution services, Satellite coordination specialists]
+      relationship_to_core_naics: These are professional and technical service businesses, mostly in engineering services (NAICS 541330), not carriers. Some spectrum management is performed by the FCC and NTIA themselves and by carriers' in-house engineering teams.
+    crosswalk:
+      - {system: NAICS2022, code: "541330", title: Engineering Services, note: Consulting radio frequency and broadcast engineers.}
+      - {system: NAICS2022, code: "517810", title: All Other Telecommunications, note: Some spectrum-sharing and specialised telecommunications services report here.}
+    sources: [census-naics, fcc-allocations, ntia-spectrum-chart, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY material:radio-spectrum", "band:cbrs-3-5-ghz", "threat:rf-interference-and-jamming", "org:fcc", "org:ntia", "RELATED_TO industry:517810"]
+    last_verified: 2026-12-14
+
+  - slug: emergency-communications-providers
+    name: Emergency communications providers
+    category: Public safety
+    summary: Vendors and service providers that build and operate 911 networks, NG911 core services, dispatch systems, land mobile radio and alerting platforms.
+    details:
+      role: State and local governments own public safety answering points but rely on specialised providers for 911 call routing, location services, call-handling equipment, computer-aided dispatch, radio systems and alerting software. Their reliability directly affects emergency response.
+      examples: [911 and NG911 system service providers, Call-handling and computer-aided dispatch vendors, Land mobile radio manufacturers and integrators, Alert origination software providers, Deployable and temporary communications services]
+      relationship_to_core_naics: Providers span telecommunications (NAICS 517), software publishing and computer systems design, and communications equipment manufacturing (NAICS 334220). Public answering points themselves are government operations, not NAICS 517 businesses.
+    crosswalk:
+      - {system: NAICS2022, code: "517810", title: All Other Telecommunications, note: Some 911 and specialised telecommunications services.}
+      - {system: NAICS2022, code: "334220", title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing, note: Land mobile radio equipment.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Dispatch and NG911 integration.}
+    sources: [census-naics, fcc-911, national-911-program, cisa-ecd, applied-insight-editorial]
+    related: ["segment:public-safety-communications", "technology:ng911-esinet", "technology:land-mobile-radio", "facility:public-safety-answering-points", "REGULATED_BY regulation:fcc-part-9-911", "RELATED_TO sector:emergency-services"]
+    last_verified: 2026-12-14
+
+  - slug: satellite-ground-segment-services
+    name: Satellite ground segment services
+    category: Equipment and supply chain
+    summary: Teleports, gateway operators, ground-station-as-a-service providers and terminal makers that connect satellites to terrestrial networks and users.
+    details:
+      role: Satellites are useful only when connected to the ground. Teleport and gateway operators host antennas and connect them to fiber networks; telemetry, tracking and command stations control spacecraft; and terminal makers supply the user equipment. These ground systems are frequent targets of interest for both reliability and security planning.
+      examples: [Commercial teleports, Gateway and ground station networks, Ground-station-as-a-service offerings, Telemetry tracking and command services, User terminal manufacturing]
+      relationship_to_core_naics: Satellite operators and many teleports are classified in NAICS 517410 (Satellite Telecommunications); ground equipment manufacturing falls under NAICS 334220; some ground station services are classified under All Other Telecommunications (NAICS 517810).
+    crosswalk:
+      - {system: NAICS2022, code: "517410", title: Satellite Telecommunications, note: Satellite operators and teleport services.}
+      - {system: NAICS2022, code: "517810", title: All Other Telecommunications, note: Includes satellite terminal stations and some ground station operators.}
+      - {system: NAICS2022, code: "334220", title: Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing, note: Earth station and terminal equipment.}
+    sources: [census-naics, fcc, itu-rr, applied-insight-editorial]
+    related: ["CLASSIFIED_AS industry:517410", "segment:satellite", "facility:satellite-earth-stations", "incident:viasat-ka-sat-2022", "material:orbital-slots-and-launch", "org:ses", "org:viasat"]
+    last_verified: 2026-12-14
+
+  - slug: network-software-and-oss-vendors
+    name: Network software and OSS vendors
+    category: Services and software
+    summary: Software companies that supply operations and business support systems, network automation, orchestration and cloud-native network functions to carriers.
+    details:
+      role: Modern networks are run by software. Operations support systems (OSS) manage inventory, provisioning and faults; business support systems (BSS) handle ordering and billing; orchestration and automation platforms configure networks; and cloud-native network functions replace dedicated hardware. A defect or compromise in widely used software can affect many networks at once.
+      examples: [OSS and BSS platforms, Network management and monitoring tools, Orchestration and automation platforms, Cloud-native mobile core software, SDN controllers, Network digital twin and analytics tools]
+      relationship_to_core_naics: Network software vendors are classified with software publishers (NAICS 513210) or computer systems design (NAICS 5415), not with carriers in NAICS 517. Carriers' in-house software teams are counted with the carrier.
+    crosswalk:
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Packaged and licensed network software.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Integration and custom development for carriers.}
+    sources: [census-naics, nist-sp-800-161, o-ran-alliance, applied-insight-editorial]
+    related: ["technology:oss-bss-systems", "technology:sdn-and-nfv", "DEPENDS_ON_CATEGORY material:network-software", "threat:supply-chain-compromise", "PROTECTED_BY control:secure-configuration-management", "RELATED_TO sector:information-technology"]
+    last_verified: 2026-12-14

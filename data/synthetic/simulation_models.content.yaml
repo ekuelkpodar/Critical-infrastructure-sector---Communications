@@ -1,0 +1,59 @@
+table: simulation_models
+items:
+  - slug: backup-power
+    name: Backup power during a commercial power outage (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A cluster of fictional radio sites loses commercial power for an uncertain time. Compare how battery reserve, fixed generators, fuel on site, refuelling capacity and portable generators change how many sites stay in service.
+    details:
+      method: "Monte Carlo simulation in hourly steps. Each run draws a regional outage length (lognormal) and a restoration time for every site, then tracks batteries, generator fuel, refuelling visits and portable generator deployment."
+      assumptions:
+        - All sites are identical and fictional; none resembles a real network or location.
+        - Batteries run first only at sites without a running generator; a site with no power source left goes dark.
+        - Refuelling visits go to the generator sites with the least fuel; portable generators go to dark sites after a mobilisation delay.
+        - Road access, crew safety, backhaul failures and fuel supply limits are not modelled.
+      outputs: ["Share of sites in service over time with 5th-95th percentile band", Average availability over the event, Lowest share in service, Probability that any site goes dark]
+      limitations: "Illustrative only. Real backup-power planning depends on site engineering, access, fuel contracts and regulation (for example any applicable backup power rules), none of which are modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: traffic-surge
+    name: Call surge, congestion and retries (system dynamics)
+    category: System dynamics
+    summary: After a sudden event, demand on a fictional network jumps and blocked callers retry, which adds load. See how spare capacity, public messaging that shifts people to text, and temporary capacity change congestion.
+    details:
+      method: "System dynamics: one stock (callers waiting to retry) integrated with a small time step. Offered load is fresh demand plus retries; carried load is limited by capacity; a share of blocked attempts returns after a delay."
+      assumptions:
+        - Deterministic; demand jumps at the event and decays exponentially.
+        - Capacity is a single aggregate number; priority services, cell-level geography and signalling limits are not modelled.
+        - Public messaging moves a fixed share of new demand to text and data.
+      outputs: [Offered and carried attempts over time, Share of attempts blocked, Retry load, Hours above 5% blocking]
+      limitations: "A teaching model of retry amplification and congestion, not a traffic-engineering tool."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: network-redundancy
+    name: Route diversity and connectivity (network science)
+    category: Network science
+    summary: A randomly generated fictional network of core sites, aggregation hubs, access offices and service areas. See how adding diverse routes changes the share of service areas that stay connected when random links are cut.
+    details:
+      method: "Graph analysis with random link failures (percolation). Reachability from any core site to each service area is evaluated across many random trials."
+      assumptions:
+        - The network is generated from the random seed; it resembles no real network.
+        - Failures are random and independent. The model does not rank, search for or optimise which links to cut.
+        - A service area is connected if any path to any core site remains.
+      outputs: [Share of service areas connected versus share of links cut, Comparison of baseline and diverse-route networks, Network diagram]
+      limitations: "Connectivity only; capacity, latency and shared conduits (where two 'diverse' routes share one physical path) are not modelled."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14
+  - slug: restoration-queue
+    name: Storm restoration backlog (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: A storm stops field work on a fictional network while trouble tickets keep arriving. Explore how crew numbers, crew availability and mutual-aid crews affect how quickly the repair backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): tickets arrive at random, wait for a limited number of crews and are repaired; during the storm no crew can work."
+      assumptions:
+        - Exponential inter-arrival and repair times.
+        - Crew availability scales the number of crews after the storm; mutual-aid crews add capacity.
+        - First-in, first-out repairs; no prioritisation of critical customers is modelled.
+      outputs: [Backlog over time, Average and 95th percentile waiting time, Time until the backlog returns to normal]
+      limitations: "A queueing illustration; it does not represent any real operator's restoration process."
+    sources: [applied-insight-synthetic]
+    last_verified: 2026-12-14

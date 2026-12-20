@@ -1,0 +1,411 @@
+# Sector-level and industry-level relationships only. No companies, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# direction: to_sector   = flowing INTO the Communications Sector from the other sector;
+#            from_sector = flowing FROM the Communications Sector to the other sector.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+# Supply chain node keys are internal to this file and are NOT knowledge-graph keys.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "materials for cables, fiber, batteries and electronics", description: "Polymers for cable jackets and insulation, optical fiber coatings, battery chemistries, electronic-grade gases and process chemicals for semiconductor and photonics manufacturing are inputs to communications equipment."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "fuel additives, coolants and fire suppression agents", description: "Backup generators, cooling systems and equipment rooms use chemical products such as coolants, lubricants and clean-agent fire suppression."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "voice and data connectivity", description: "Chemical companies rely on wired, wireless and satellite communications to link sites, run remote monitoring, track shipments and coordinate emergency response."}
+    direct_dependencies: [Chemical sites depend on communications for business operations and remote monitoring, Equipment makers depend on specialty chemicals and polymers]
+    indirect_dependencies: [Network backup power depends on fuels and batteries made with chemical inputs, Semiconductor supply depends on high-purity process chemicals]
+    economic_significance: Communications services are a universal business input for chemical companies, and the chemical sector supplies specialty materials that modern network equipment requires.
+    shared_infrastructure: [Electric power, Rights of way shared by pipelines, rail and fiber]
+    resilience_considerations: [Chemical facilities need alternate means to reach responders when primary communications fail, Specialty material shortages can lengthen equipment lead times]
+    cooperation_opportunities: [Priority restoration planning between carriers and chemical sites, Including communications loss in chemical emergency exercises]
+    public_research: [cisa-sectors, dhs-communications-ssp]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-communications-sector, applied-insight-editorial]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "connectivity, in-building wireless and broadcast media", description: "Offices, hotels, arenas, retail and entertainment venues depend on broadband, in-building wireless coverage, payment connectivity and broadcast media."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "mass notification and 911 access", description: "Large venues rely on communications for public announcements, emergency alerts and reliable 911 calling, including from multi-line telephone systems."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "rooftop, building and venue space for network equipment", description: "Commercial buildings host rooftop antennas, small cells, distributed antenna systems, telecom rooms and carrier-neutral facilities."}
+    direct_dependencies: [Venues depend on connectivity for operations, ticketing and payments, Carriers depend on building access to place equipment]
+    indirect_dependencies: [Building power and cooling affect equipment hosted on premises, Crowd events create temporary demand peaks]
+    economic_significance: Commercial real estate is both a large customer and a physical host for communications infrastructure, especially in dense urban areas.
+    shared_infrastructure: [Building power, cooling and risers, Local fiber and rights of way]
+    resilience_considerations: [Planned capacity for crowded events, Access arrangements so technicians can reach hosted equipment during emergencies]
+    cooperation_opportunities: [Joint planning for large public events, In-building coverage for public safety radio, Direct 911 dialing and location information from multi-line systems]
+    public_research: [cisa-sectors, fcc-911]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fcc-911, applied-insight-editorial]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electrical equipment, generators, batteries, structures and vehicles", description: "Network operators buy generators, power systems, transformers, steel structures, enclosures and service vehicles made by critical manufacturing industries."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "industrial connectivity and private networks", description: "Factories use wired, wireless and private cellular networks for operations, supply chain coordination and connected products."}
+    direct_dependencies: [Carriers depend on electrical and power equipment for sites and backup power, Manufacturers depend on connectivity for operations and logistics]
+    indirect_dependencies: [Long lead times for transformers and generators affect restoration after major disasters, Connected vehicles and machinery depend on mobile networks]
+    economic_significance: Critical manufacturing supplies much of the heavy equipment that keeps networks powered, and is an important user of industrial and private wireless networks.
+    shared_infrastructure: [Electric power, Freight transportation, Industrial automation and IoT technologies]
+    resilience_considerations: [Identify long-lead power equipment and plan spares, Private networks need the same patching and segmentation discipline as carrier networks]
+    cooperation_opportunities: [Supplier continuity planning, Security guidance for industrial wireless and private 5G]
+    public_research: [cisa-sectors, cisa-5g-security]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-5g-security, applied-insight-editorial]
+
+  - sector: dams
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "monitoring, control and warning communications", description: "Dam and levee operators use communications for remote monitoring, control systems and downstream warning."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "hydropower and flood protection", description: "Hydropower contributes to the regional electricity that networks depend on, and levees and flood control protect network facilities in floodplains."}
+    direct_dependencies: [Downstream warning and remote monitoring depend on communications, Network facilities in flood-prone areas depend on flood protection]
+    indirect_dependencies: [Hydropower contributes to grid supply]
+    economic_significance: The relationship is about public safety and protecting infrastructure rather than large commercial flows.
+    shared_infrastructure: [River crossings and rights of way, Regional power grids]
+    resilience_considerations: [Redundant communications paths for dam monitoring and warning, Flood risk assessment for network facilities]
+    cooperation_opportunities: [Joint flood preparedness planning, Testing of warning communications]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "satellite systems, secure communications technology and research", description: "Defense-oriented suppliers develop satellite, radio, cryptographic and spectrum technologies that later inform or reach commercial communications."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "commercial connectivity, satellite capacity and secure networks", description: "Defense contractors depend on commercial networks, satellite services and secure connectivity for design, production and program delivery."}
+    direct_dependencies: [Defense contractors depend on commercial communications services, Some communications equipment shares suppliers with defense electronics]
+    indirect_dependencies: [Spectrum sharing between federal and commercial users, Shared dependence on semiconductors and critical minerals]
+    economic_significance: Commercial and defense communications increasingly share technologies, suppliers and spectrum, so supply chain and security issues often affect both.
+    shared_infrastructure: [Satellite ground segment, Semiconductor and component supply chains, Radio spectrum]
+    resilience_considerations: [Awareness of shared single-source components, Protection of sensitive information carried over commercial networks]
+    cooperation_opportunities: [Trusted supply chain initiatives, Spectrum sharing research]
+    public_research: [cisa-sectors, nist-sp-800-161, ntia-spectrum-chart]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, nist-sp-800-161, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "911 call delivery, NG911 networks and location information", description: "Carriers and 911 service providers deliver emergency calls, texts and caller location to public safety answering points."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "land mobile radio, public safety broadband and priority services", description: "Responders use land mobile radio systems, the FirstNet public safety broadband network and priority services such as GETS, WPS and TSP."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "public alert and warning delivery", description: "Broadcasters, cable operators and wireless carriers deliver Emergency Alert System and Wireless Emergency Alerts messages to the public."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "incident response, site protection and situational information", description: "Fire, law enforcement and emergency management protect people and network sites during incidents and coordinate access for restoration crews."}
+    direct_dependencies: [Emergency response depends on 911 and responder communications, Public warning depends on broadcast and wireless delivery, Restoration crews depend on access and safety coordination during disasters]
+    indirect_dependencies: [911 and responder systems depend on network backup power, Mutual aid between responders depends on interoperable communications]
+    economic_significance: The relationship is about protecting life and property. Loss of 911 or responder communications directly affects public safety.
+    shared_infrastructure: [Towers and radio sites, 911 networks and public safety answering points, Public alert and warning systems]
+    resilience_considerations: [Redundant 911 routing and diverse paths to public safety answering points, Deployable communications assets for major incidents, Notification to 911 authorities during outages]
+    cooperation_opportunities: [Joint exercises between carriers and 911 authorities, Priority services enrolment for responders, Interoperability planning under the National Emergency Communications Plan]
+    public_research: [cisa-necp, national-911-program, fcc-911, firstnet-authority]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-ecd, cisa-necp, cisa-priority-services, fcc-911, firstnet-authority, fema-ipaws]
+
+  - sector: energy
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "electric power", description: "Every part of a communications network, from cell sites and central offices to data centers and customer equipment, needs electricity."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "fuel for backup generators", description: "Generators at network sites rely on diesel, propane or natural gas deliveries to run through long power outages."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "grid control, monitoring and field communications", description: "Utilities depend on communications for control systems, substation monitoring, metering, field crews and coordination with grid operators."}
+    direct_dependencies: [Network sites depend on grid power and backup fuel, Utility operations depend on communications for control and coordination]
+    indirect_dependencies: [Fuel delivery depends on transportation and roads, Restoration of each sector depends on the other being restored]
+    economic_significance: Energy and Communications are among the most tightly coupled sectors. Communications is a large consumer of electricity, and grid operations increasingly rely on communications.
+    shared_infrastructure: [Utility poles and pole attachments, Rights of way, Utility-owned fiber and private radio networks]
+    resilience_considerations: [Battery and generator runtime limits during extended outages, Coordinated restoration priorities between utilities and carriers, Same-region storms often affect both sectors at once]
+    cooperation_opportunities: [Joint restoration planning and information sharing, Fuel priority arrangements for critical network sites, Shared use of poles and rights of way with clear safety practices]
+    public_research: [cisa-sectors, dhs-communications-ssp, fcc-dirs]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-communications-sector, dhs-communications-ssp, cisa-sectors, fcc-dirs]
+
+  - sector: financial-services
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "transaction networks and low-latency connectivity", description: "Payments, card authorization, trading and online banking depend on reliable, low-latency communications networks."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "precise timing distribution", description: "Financial systems depend on accurate time, which is often distributed over communications networks from satellite and other references."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "payments, capital and insurance", description: "Carriers and infrastructure owners depend on payment systems, financing for capital-intensive network builds, and insurance."}
+    direct_dependencies: [Payments and trading depend on communications, Network builds depend on access to capital]
+    indirect_dependencies: [Timing accuracy depends on GNSS and network timing, Customer authentication often depends on mobile phone numbers]
+    economic_significance: Financial services are a demanding customer for resilient, low-latency networks, and network construction depends heavily on financing.
+    shared_infrastructure: [Data centers and interconnection points, Timing and synchronization services]
+    resilience_considerations: [Diverse network paths for critical financial links, Protection against SIM swapping and account takeover that abuse phone-based authentication]
+    cooperation_opportunities: [Joint work on fraud and SIM-swap prevention, Timing resilience planning]
+    public_research: [cisa-sectors, nist-ir-8323]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, nist-ir-8323, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "rural connectivity and precision agriculture", description: "Farms, processors and distributors use broadband, mobile and satellite connectivity for precision agriculture, cold chain monitoring and logistics."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "retail payments and logistics coordination", description: "Grocery and food distribution depend on connectivity for ordering, payments and fleet coordination."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "food and workforce sustainment during response", description: "Food supply supports restoration crews and staffed operations centers during extended disaster response."}
+    direct_dependencies: [Modern farm equipment and supply chains depend on connectivity, Retail food sales depend on payment connectivity]
+    indirect_dependencies: [Rural broadband availability affects agricultural technology adoption, Precision agriculture depends on GNSS]
+    economic_significance: Agriculture is a growing user of rural connectivity, which links to broadband availability programs.
+    shared_infrastructure: [Rural rights of way, GNSS positioning]
+    resilience_considerations: [Rural areas may have fewer diverse network paths, Satellite connectivity as a backup for remote operations]
+    cooperation_opportunities: [Rural broadband planning, Connectivity for cold chain monitoring]
+    public_research: [cisa-sectors, ntia-bead]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, ntia-bead, applied-insight-editorial]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "government networks and national security and emergency preparedness communications", description: "Federal, state and local governments depend on commercial networks for operations, continuity of government and NS/EP communications, supported by priority services."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "regulation, spectrum management, broadband funding and statistics", description: "The FCC and NTIA manage spectrum and set rules, broadband programs fund deployment, and statistical agencies publish the data used in this Atlas."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "rights of way, permits and public land access", description: "State and local governments grant rights of way, pole and conduit access and permits for towers and fiber."}
+    direct_dependencies: [Government operations and continuity depend on communications, Network deployment depends on permits, spectrum licences and rights of way]
+    indirect_dependencies: [Broadband funding shapes where networks are built, Regulatory requirements shape outage reporting and supply chain choices]
+    economic_significance: Government both regulates the sector and is a major customer; federal programs such as BEAD direct significant investment toward broadband deployment.
+    shared_infrastructure: [Public rights of way, Government-owned towers and radio sites, Federal and non-federal spectrum]
+    resilience_considerations: [Priority services and restoration priorities for NS/EP users, Permitting speed after disasters affects restoration]
+    cooperation_opportunities: [Sector partnership councils and information sharing, Streamlined emergency permitting, Joint exercises for continuity of government communications]
+    public_research: [dhs-communications-ssp, nstac, ntia-bead]
+    confidence: high
+    evidence_status: documented
+    sources: [dhs-communications-ssp, cisa-priority-services, fcc, ntia, ntia-bead]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "clinical connectivity, telehealth and medical device networks", description: "Hospitals, clinics and public health agencies depend on networks for health records, imaging, telehealth, connected devices and coordination."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "public health alerting and outreach", description: "Public health authorities use broadcast, wireless alerts and other channels to reach the public during emergencies."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "medical care for the workforce and communities", description: "Healthcare protects the workforce that operates and restores networks, especially during prolonged disasters."}
+    direct_dependencies: [Clinical operations depend on network availability, Telehealth depends on home broadband and mobile service]
+    indirect_dependencies: [Patients on home medical equipment depend on power and communications, Pandemic conditions shift traffic and workforce availability]
+    economic_significance: Healthcare is a large and increasingly network-dependent user of communications services.
+    shared_infrastructure: [Data centers and cloud platforms, Emergency communications systems]
+    resilience_considerations: [Diverse connectivity for hospitals, Priority restoration and priority services for critical health facilities]
+    cooperation_opportunities: [Inclusion of communications loss in healthcare exercises, Priority services enrolment for health emergency staff]
+    public_research: [cisa-sectors, cisa-priority-services]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-priority-services, applied-insight-editorial]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "software, cloud platforms, virtualization and security tools", description: "Networks increasingly run on software: virtualized and cloud-native network functions, operations support systems, cloud platforms and security products come from the IT sector."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "DNS, content delivery and Internet services", description: "Domain name services, content delivery networks and identity services are essential to how users experience communications services."}
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "transport, access and interconnection", description: "Cloud regions, data centers and online services depend on carrier fiber, undersea cables, interconnection and access networks to reach users."}
+    direct_dependencies: [Network functions depend on IT hardware and software, Cloud and online services depend on carrier transport and access]
+    indirect_dependencies: [Shared software components and vulnerabilities affect both sectors, Semiconductor supply affects both]
+    economic_significance: CISA describes the Communications and IT sectors as increasingly converged; the boundary between network services and computing services continues to blur.
+    shared_infrastructure: [Data centers and carrier hotels, Internet exchange points, DNS and routing systems, Undersea cables]
+    resilience_considerations: [Software and cloud dependencies introduce shared points of failure, Routing and DNS incidents can affect both sectors at once, Supply chain risk management must cover software as well as hardware]
+    cooperation_opportunities: [Joint routing and DNS security practices, Coordinated vulnerability disclosure, Cross-sector information sharing]
+    public_research: [cisa-communications-sector, nist-sp-800-189, nist-sp-800-161]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-communications-sector, cisa-sectors, dhs-communications-ssp, nist-sp-800-189]
+
+  - sector: nuclear
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "site communications, offsite notification and emergency planning communications", description: "Nuclear facilities rely on communications for operations, notification of authorities and coordination of offsite emergency planning."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "baseload electricity", description: "Nuclear generation contributes to the electricity supply that networks depend on."}
+    direct_dependencies: [Emergency notification depends on communications, Network sites depend on grid power that includes nuclear generation]
+    indirect_dependencies: [Public alerting near nuclear facilities depends on broadcast and wireless alert delivery]
+    economic_significance: The relationship centers on safety and emergency planning rather than large commercial flows.
+    shared_infrastructure: [Electric grid, Public alert and warning systems]
+    resilience_considerations: [Redundant communications for emergency notification, Exercises that include communications failure]
+    cooperation_opportunities: [Joint testing of alert and notification paths, Emergency planning coordination]
+    public_research: [cisa-sectors, fema-ipaws]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fema-ipaws, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "traffic, rail, aviation and maritime communications", description: "Traffic management, rail operations, aviation and maritime users depend on terrestrial, radio and satellite communications, and logistics depends on connectivity."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "fuel delivery, equipment logistics and rights of way", description: "Fuel trucks for generators, delivery of spare equipment, cable ships and access roads all depend on transportation; highways and railways also carry fiber rights of way."}
+    direct_dependencies: [Transportation operations depend on communications and GNSS, Network restoration depends on roads, fuel delivery and freight]
+    indirect_dependencies: [Undersea cable repair depends on specialized ships, Ship anchors and dredging can damage undersea and coastal cables]
+    economic_significance: The two sectors are mutually dependent; logistics and connected vehicles increase transportation's reliance on networks.
+    shared_infrastructure: [Highway and rail rights of way, Bridges and tunnels carrying cables, Ports and coastal zones, GNSS]
+    resilience_considerations: [Access to sites when roads are closed, Fuel resupply planning for extended outages, Protection of cables at bridges and crossings]
+    cooperation_opportunities: [Coordinated dig-safe and right-of-way practices, Restoration access credentials for crews, Mariner awareness of cable areas]
+    public_research: [cisa-sectors, icpc, gps-gov]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, icpc, gps-gov, applied-insight-editorial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: from_sector, type: SUPPLIES_CATEGORY, exchanged: "remote monitoring, control and customer communications", description: "Water utilities use communications for remote monitoring and control of treatment plants, pump stations and metering, and for public notices such as boil-water advisories."}
+      - {direction: to_sector, type: SUPPLIES_CATEGORY, exchanged: "water for cooling and site operations", description: "Some data centers and large network facilities use water for cooling, and all staffed facilities need water and sanitation."}
+    direct_dependencies: [Remote operations of water systems depend on communications, Some cooling systems at network facilities depend on water supply]
+    indirect_dependencies: [Both sectors depend on electric power, Public notices depend on alerting channels]
+    economic_significance: The relationship is primarily operational and public-health related rather than a large commercial flow.
+    shared_infrastructure: [Electric power, Rights of way and utility corridors]
+    resilience_considerations: [Water utilities should plan to operate when remote communications are lost, Network facilities should understand cooling dependencies]
+    cooperation_opportunities: [Joint utility restoration planning, Shared dig-safe practices in utility corridors]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+supply_chain:
+  nodes:
+    # upstream
+    - {key: semiconductors, label: Semiconductors, layer: upstream, description: "Processors, memory, radio-frequency chips and network processors inside every network element and device."}
+    - {key: optical-fiber-preform, label: Optical fiber glass and preforms, layer: upstream, description: "High-purity glass drawn into optical fiber; the starting point for fiber-optic cable."}
+    - {key: rare-earths-and-specialty-metals, label: Rare earths and specialty metals, layer: upstream, description: "Gallium, germanium, indium, rare earth elements and other minerals used in radio, photonic and electronic components."}
+    - {key: copper-and-steel, label: Copper, aluminum and steel, layer: upstream, description: "Metals for cable conductors, grounding, enclosures, towers and structures."}
+    - {key: electric-power, label: Electric power, layer: upstream, description: "Grid electricity that powers every network site, plus the fuel and batteries that provide backup."}
+    - {key: spectrum-licenses, label: Radio spectrum, layer: upstream, description: "Licensed and unlicensed spectrum allocated by the FCC and NTIA under the international framework of the ITU."}
+    - {key: rights-of-way, label: Rights of way and pole access, layer: upstream, description: "Permission to place cable along roads, railways and utility poles and in conduit."}
+    - {key: skilled-workforce, label: Skilled workforce, layer: upstream, description: "Engineers, technicians, tower climbers, splicers and security staff who design, build and run networks."}
+    # components
+    - {key: radio-access-equipment, label: Radio access equipment, layer: components, description: "Base stations, radios, antennas and baseband units for mobile networks."}
+    - {key: optical-transport-equipment, label: Optical transport equipment, layer: components, description: "DWDM systems, transceivers and optical amplifiers that move high-capacity traffic over fiber."}
+    - {key: routing-and-switching-equipment, label: Routing and switching equipment, layer: components, description: "Routers and switches for access, aggregation, core and data center networks."}
+    - {key: fiber-and-cable, label: Fiber-optic and copper cable, layer: components, description: "Terrestrial fiber and copper cable, connectivity hardware and coaxial cable."}
+    - {key: customer-premises-equipment, label: Customer premises equipment, layer: components, description: "Modems, optical network terminals, Wi-Fi gateways, phones and satellite terminals."}
+    - {key: network-software, label: Network software, layer: components, description: "Network operating systems, virtualized and cloud-native network functions, and operations and business support systems."}
+    - {key: power-systems, label: Power systems, generators and batteries, layer: components, description: "Rectifiers, batteries, generators and cooling that keep equipment running."}
+    - {key: satellites-and-launch, label: Satellites and launch, layer: components, description: "Spacecraft, ground terminals and launch services for satellite systems."}
+    # network_build
+    - {key: towers-and-structures, label: Towers and structures, layer: network_build, description: "Towers, rooftops, small cell poles and in-building systems that host radio equipment."}
+    - {key: fiber-construction, label: Fiber and network construction, layer: network_build, description: "Trenching, boring, aerial placement, splicing and installation of network plant."}
+    - {key: data-centers, label: Data centers and carrier hotels, layer: network_build, description: "Facilities that house network, computing and interconnection equipment."}
+    - {key: undersea-cable-systems, label: Undersea cable systems, layer: network_build, description: "Submarine fiber systems linking the United States with other continents and offshore areas."}
+    # network_operations
+    - {key: wireline-carriers, label: Wireline carriers, layer: network_operations, description: "Operators of fiber and copper access, metro and long-haul networks."}
+    - {key: wireless-carriers, label: Wireless carriers, layer: network_operations, description: "Operators of mobile radio access and core networks."}
+    - {key: cable-operators, label: Cable operators, layer: network_operations, description: "Operators of hybrid fiber-coax and fiber broadband and video networks."}
+    - {key: satellite-operators, label: Satellite operators, layer: network_operations, description: "Operators of geostationary and non-geostationary satellite systems and their ground segment."}
+    - {key: broadcasters, label: Broadcasters, layer: network_operations, description: "Radio and television stations that transmit over the air."}
+    - {key: internet-backbone-and-ixps, label: Internet backbone and exchange points, layer: network_operations, description: "Transit networks, peering and Internet exchange points that interconnect networks."}
+    - {key: public-safety-networks, label: Public safety networks, layer: network_operations, description: "Land mobile radio systems, the nationwide public safety broadband network and 911 networks."}
+    # services
+    - {key: cloud-platforms, label: Cloud and content platforms, layer: services, description: "Cloud computing, content delivery and online services that ride on communications networks."}
+    - {key: emergency-alerting, label: Emergency alerting and 911 services, layer: services, description: "Emergency Alert System, Wireless Emergency Alerts and 911 call delivery."}
+    # users
+    - {key: households, label: Households, layer: users, description: "Residential broadband, mobile, video and voice users."}
+    - {key: enterprises, label: Businesses and other sectors, layer: users, description: "Businesses and critical infrastructure operators across the other fifteen sectors."}
+    - {key: government, label: Government, layer: users, description: "Federal, state and local government, including national security and emergency preparedness users."}
+    - {key: emergency-services, label: Emergency services, layer: users, description: "Public safety answering points, fire, police and emergency medical services."}
+
+  links:
+    # upstream -> components
+    - {from: semiconductors, to: radio-access-equipment, exchanged: "baseband and radio-frequency chips", description: "Radios and baseband units are built around processors and RF semiconductors.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: semiconductors, to: routing-and-switching-equipment, exchanged: "network processors and switching chips", description: "Routers and switches depend on specialized network processors and memory.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: semiconductors, to: customer-premises-equipment, exchanged: "modem and Wi-Fi chips", description: "Modems, gateways and phones depend on modem, Wi-Fi and application processors.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: semiconductors, to: optical-transport-equipment, exchanged: "digital signal processors", description: "Coherent optical systems use advanced digital signal processors.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: semiconductors, to: satellites-and-launch, exchanged: "space-qualified and terminal electronics", description: "Satellites and user terminals rely on specialized electronics.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: rare-earths-and-specialty-metals, to: semiconductors, exchanged: "gallium, germanium and other specialty elements", description: "Compound semiconductors and some RF devices use gallium; germanium is used in some photonic and electronic applications.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: rare-earths-and-specialty-metals, to: optical-transport-equipment, exchanged: "indium phosphide and rare earth dopants", description: "Lasers and photodetectors use indium phosphide, and fiber amplifiers use rare earth dopants such as erbium.", confidence: high, evidence_status: documented, sources: [usgs-nmic]}
+    - {from: optical-fiber-preform, to: fiber-and-cable, exchanged: "drawn optical fiber", description: "Preforms are drawn into fiber that is cabled for terrestrial and undersea use.", confidence: high, evidence_status: widely_accepted, sources: [census-naics]}
+    - {from: copper-and-steel, to: fiber-and-cable, exchanged: "conductors, strength members and armor", description: "Copper and coaxial cables use metal conductors; fiber cables may include steel strength members or armor.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: copper-and-steel, to: towers-and-structures, exchanged: "steel and aluminum structures", description: "Towers, monopoles and enclosures are fabricated from steel and aluminum.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: electric-power, to: power-systems, exchanged: "grid supply to rectifiers and chargers", description: "Site power systems convert grid electricity and keep backup batteries charged.", confidence: high, evidence_status: widely_accepted, sources: [cisa-communications-sector]}
+    - {from: semiconductors, to: power-systems, exchanged: "power electronics", description: "Rectifiers and inverters use power semiconductors.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: skilled-workforce, to: network-software, exchanged: "software engineering and operations", description: "Network software is developed, integrated and maintained by skilled engineers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # components -> network build / operations
+    - {from: radio-access-equipment, to: towers-and-structures, exchanged: "radios and antennas mounted on structures", description: "Radio equipment is installed on towers, rooftops and small cell poles.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: fiber-and-cable, to: fiber-construction, exchanged: "cable for installation", description: "Construction crews place fiber and cable along rights of way.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: fiber-and-cable, to: undersea-cable-systems, exchanged: "submarine cable", description: "Undersea systems use specially armored and repeatered fiber cable.", confidence: high, evidence_status: documented, sources: [icpc]}
+    - {from: optical-transport-equipment, to: undersea-cable-systems, exchanged: "submarine line terminal equipment", description: "Terminal equipment at each end lights the undersea fiber.", confidence: high, evidence_status: widely_accepted, sources: [icpc]}
+    - {from: rights-of-way, to: fiber-construction, exchanged: "permission to place plant", description: "Pole attachments, conduit and right-of-way permits are prerequisites for building fiber.", confidence: high, evidence_status: documented, sources: [fcc, ntia-bead]}
+    - {from: rights-of-way, to: towers-and-structures, exchanged: "siting approvals", description: "New towers and small cells require siting permissions and leases.", confidence: high, evidence_status: widely_accepted, sources: [fcc]}
+    - {from: skilled-workforce, to: fiber-construction, exchanged: "construction and splicing labor", description: "Builds depend on trained construction, splicing and testing crews.", confidence: high, evidence_status: widely_accepted, sources: [ntia-bead]}
+    - {from: skilled-workforce, to: towers-and-structures, exchanged: "tower climbers and technicians", description: "Installing and maintaining radio equipment requires certified tower technicians.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: power-systems, to: data-centers, exchanged: "uninterruptible power and generators", description: "Data centers and carrier hotels rely on UPS, batteries and generators.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: routing-and-switching-equipment, to: data-centers, exchanged: "network equipment in facilities", description: "Interconnection and data center networks are built from routers and switches.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: satellites-and-launch, to: satellite-operators, exchanged: "spacecraft and launch services", description: "Satellite operators procure spacecraft and launch capacity, subject to ITU and FCC coordination.", confidence: high, evidence_status: documented, sources: [itu-rr, fcc]}
+    - {from: spectrum-licenses, to: wireless-carriers, exchanged: "licensed mobile spectrum", description: "Mobile carriers need licensed spectrum to operate radio networks.", confidence: high, evidence_status: documented, sources: [fcc-allocations]}
+    - {from: spectrum-licenses, to: satellite-operators, exchanged: "satellite frequency assignments", description: "Satellite systems need frequency authorizations and international coordination.", confidence: high, evidence_status: documented, sources: [itu-rr, fcc-allocations]}
+    - {from: spectrum-licenses, to: broadcasters, exchanged: "broadcast licences", description: "Radio and television stations operate under FCC broadcast licences.", confidence: high, evidence_status: documented, sources: [fcc-allocations]}
+    - {from: spectrum-licenses, to: public-safety-networks, exchanged: "public safety spectrum", description: "Land mobile radio and the public safety broadband network use spectrum set aside for public safety.", confidence: high, evidence_status: documented, sources: [firstnet-authority, fcc-allocations]}
+    - {from: towers-and-structures, to: wireless-carriers, exchanged: "hosted sites", description: "Carriers lease space on shared towers and structures for their radios.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: towers-and-structures, to: broadcasters, exchanged: "transmitter sites", description: "Broadcast transmitters and antennas are mounted on tall structures.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: towers-and-structures, to: public-safety-networks, exchanged: "radio sites", description: "Land mobile radio and public safety broadband equipment use tower sites.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: fiber-construction, to: wireline-carriers, exchanged: "fiber plant", description: "Fiber builds extend wireline access and transport networks.", confidence: high, evidence_status: widely_accepted, sources: [ntia-bead]}
+    - {from: fiber-construction, to: cable-operators, exchanged: "fiber and coax plant", description: "Cable networks are extended and upgraded through fiber construction.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: fiber-construction, to: wireless-carriers, exchanged: "fiber backhaul to cell sites", description: "Most cell sites connect to the core network through fiber backhaul.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: optical-transport-equipment, to: wireline-carriers, exchanged: "transport systems", description: "Carriers light fiber with optical transport systems.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: routing-and-switching-equipment, to: internet-backbone-and-ixps, exchanged: "backbone and peering routers", description: "Backbone networks and exchange points run on high-capacity routers and switches.", confidence: high, evidence_status: widely_accepted, sources: [nist-sp-800-189]}
+    - {from: network-software, to: wireless-carriers, exchanged: "core network functions and operations systems", description: "Mobile core networks increasingly run as virtualized or cloud-native software.", confidence: high, evidence_status: documented, sources: [3gpp, cisa-5g-security]}
+    - {from: network-software, to: wireline-carriers, exchanged: "network operating systems and OSS/BSS", description: "Wireline networks depend on device software and operations support systems.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: power-systems, to: wireless-carriers, exchanged: "site batteries and generators", description: "Cell sites rely on batteries and, at some sites, generators during power outages.", confidence: high, evidence_status: documented, sources: [fcc-dirs]}
+    - {from: power-systems, to: wireline-carriers, exchanged: "central office power plants", description: "Central offices use large battery plants and generators.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: data-centers, to: internet-backbone-and-ixps, exchanged: "interconnection space", description: "Exchange points and peering commonly operate inside carrier-neutral data centers.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: undersea-cable-systems, to: internet-backbone-and-ixps, exchanged: "international capacity", description: "Undersea cables carry most intercontinental Internet traffic into backbone networks.", confidence: high, evidence_status: documented, sources: [icpc]}
+    - {from: customer-premises-equipment, to: households, exchanged: "modems, gateways and devices", description: "Customers connect through modems, gateways, phones and terminals.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    # network operations -> services and users
+    - {from: wireline-carriers, to: internet-backbone-and-ixps, exchanged: "transit and peering", description: "Wireline networks interconnect with other networks through transit and peering.", confidence: high, evidence_status: widely_accepted, sources: [nist-sp-800-189]}
+    - {from: wireless-carriers, to: internet-backbone-and-ixps, exchanged: "mobile data interconnection", description: "Mobile networks hand data traffic to the wider Internet.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: cable-operators, to: internet-backbone-and-ixps, exchanged: "broadband interconnection", description: "Cable broadband networks interconnect with backbone and content networks.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: internet-backbone-and-ixps, to: cloud-platforms, exchanged: "reach to users", description: "Cloud and content platforms reach users through backbone networks and peering.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wireline-carriers, to: households, exchanged: "fiber and DSL broadband and voice", description: "Wireline carriers provide home broadband and voice service.", confidence: high, evidence_status: documented, sources: [fcc-bdc]}
+    - {from: cable-operators, to: households, exchanged: "cable broadband, video and voice", description: "Cable operators provide home broadband, video and voice.", confidence: high, evidence_status: documented, sources: [fcc-bdc]}
+    - {from: wireless-carriers, to: households, exchanged: "mobile and fixed wireless service", description: "Mobile carriers provide mobile service and, increasingly, fixed wireless home internet.", confidence: high, evidence_status: documented, sources: [fcc-bdc]}
+    - {from: satellite-operators, to: households, exchanged: "satellite broadband and television", description: "Satellite systems serve households, especially in areas with limited terrestrial options.", confidence: high, evidence_status: documented, sources: [fcc-bdc]}
+    - {from: broadcasters, to: households, exchanged: "free over-the-air radio and television", description: "Broadcast stations reach households directly over the air.", confidence: high, evidence_status: widely_accepted, sources: [fcc]}
+    - {from: wireline-carriers, to: enterprises, exchanged: "business connectivity", description: "Businesses buy dedicated fiber, Ethernet and managed network services.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wireless-carriers, to: enterprises, exchanged: "mobile and private network services", description: "Businesses use mobile service, IoT connectivity and private wireless networks.", confidence: high, evidence_status: widely_accepted, sources: [cisa-5g-security]}
+    - {from: cloud-platforms, to: enterprises, exchanged: "cloud and online services", description: "Businesses and other sectors consume cloud and online services delivered over networks.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: wireline-carriers, to: government, exchanged: "government networks and priority services", description: "Government agencies use commercial networks supported by priority services such as GETS and TSP.", confidence: high, evidence_status: documented, sources: [cisa-priority-services]}
+    - {from: satellite-operators, to: government, exchanged: "satellite capacity", description: "Government users rely on commercial satellite capacity for remote and backup communications.", confidence: medium, evidence_status: widely_accepted, sources: [nist-ir-8401]}
+    - {from: public-safety-networks, to: emergency-services, exchanged: "responder voice and data", description: "Responders use land mobile radio and public safety broadband.", confidence: high, evidence_status: documented, sources: [cisa-necp, firstnet-authority]}
+    - {from: wireless-carriers, to: emergency-alerting, exchanged: "Wireless Emergency Alerts and 911 calls", description: "Participating carriers deliver Wireless Emergency Alerts and carry 911 calls and texts.", confidence: high, evidence_status: documented, sources: [fcc-wea, fcc-911]}
+    - {from: broadcasters, to: emergency-alerting, exchanged: "Emergency Alert System delivery", description: "Broadcasters and cable systems are Emergency Alert System participants.", confidence: high, evidence_status: documented, sources: [fcc-eas, fema-ipaws]}
+    - {from: wireline-carriers, to: emergency-alerting, exchanged: "911 call routing and delivery", description: "Wireline and NG911 networks route 911 calls to public safety answering points.", confidence: high, evidence_status: documented, sources: [fcc-911, national-911-program]}
+    - {from: emergency-alerting, to: emergency-services, exchanged: "911 calls and caller location", description: "Public safety answering points receive 911 calls, texts and location information.", confidence: high, evidence_status: documented, sources: [national-911-program]}
+    - {from: emergency-alerting, to: households, exchanged: "public alerts and warnings", description: "Alerts reach the public over radio, television and wireless phones.", confidence: high, evidence_status: documented, sources: [fema-ipaws]}
+
+  strategies:
+    - slug: vendor-diversification
+      name: Vendor and supplier diversification
+      summary: Qualifying more than one supplier for critical network equipment and software, and using open interfaces where practical.
+      details:
+        how_it_helps: If one supplier is disrupted, restricted or affected by a vulnerability, the operator can shift purchases or isolate affected equipment without rebuilding the whole network. Open interfaces such as those specified for open RAN aim to make mixing suppliers easier.
+        trade_offs: [Integrating and testing multiple vendors costs time and staff effort, More vendors means more software to patch and monitor, Alternative suppliers may share the same upstream component sources]
+      sources: [nist-sp-800-161, cisa-5g-security, o-ran-alliance]
+    - slug: trusted-supplier-programs
+      name: Trusted supplier programs and the Covered List
+      summary: Assessing suppliers for security risk and following federal restrictions on equipment and services that pose national security risks.
+      details:
+        how_it_helps: The FCC's Covered List identifies equipment and services found to pose an unacceptable risk, and supply chain risk management practices help operators evaluate suppliers, software provenance and component sources before purchase.
+        trade_offs: [Removing and replacing installed equipment is costly and slow, Assessments need ongoing review as suppliers and products change, Smaller operators have fewer staff to run supplier reviews]
+      sources: [fcc-covered-list, nist-sp-800-161]
+    - slug: critical-spares
+      name: Critical spares and equipment buffers
+      summary: Holding or having guaranteed access to spare radios, line cards, optics, power equipment and cable for components with long lead times.
+      details:
+        how_it_helps: Repair time after storms or equipment failures is often set by how quickly one part can be obtained. Pre-positioned spares turn long waits into short repairs.
+        trade_offs: [Spares tie up capital and storage, Stored electronics need firmware updates and periodic testing, It is hard to predict which component will fail]
+      sources: [csric, applied-insight-editorial]
+    - slug: route-diversity
+      name: Physical route and path diversity
+      summary: Carrying critical traffic over physically separate paths so that one cable cut or facility loss does not isolate a service.
+      details:
+        how_it_helps: Diverse routes, entrances and facilities remove single points of failure. Diversity is especially important for 911 circuits and for connections serving other critical infrastructure.
+        trade_offs: [Truly separate routes can be expensive or unavailable in rural areas, Logically diverse circuits can share a physical path unless audited, Diversity must be re-verified after network changes]
+      sources: [fcc-csric-best-practices, fcc-part4-nors]
+    - slug: backup-power
+      name: Backup power and fuel planning
+      summary: Equipping sites with batteries and generators and planning fuel resupply for extended grid outages.
+      details:
+        how_it_helps: Backup power keeps sites working through outages; fuel contracts and priority arrangements extend runtime through multi-day events.
+        trade_offs: [Generators need space, permits, maintenance and testing, Fuel delivery depends on roads and suppliers during disasters, Batteries have limited runtime and lifespan]
+      sources: [fcc-dirs, csric, applied-insight-editorial]
+    - slug: workforce-resilience
+      name: Workforce depth and training
+      summary: Building a trained workforce with cross-training, contractor arrangements and succession for scarce skills such as tower work and fiber splicing.
+      details:
+        how_it_helps: Restoration speed depends on having enough qualified people. Cross-trained staff and pre-arranged contractors expand capacity during major events.
+        trade_offs: [Training takes time and money, Contractors may be committed elsewhere during regional disasters, Safety training must keep pace with new technologies]
+      sources: [cisa-communications-sector, applied-insight-editorial]
+    - slug: mutual-aid-and-roaming
+      name: Mutual aid and roaming arrangements
+      summary: Agreements under which providers share resources, allow roaming and coordinate restoration during disasters.
+      details:
+        how_it_helps: Roaming lets customers use another network when theirs is down, and mutual aid shares crews and equipment. FCC rules adopted through the Mandatory Disaster Response Initiative require certain facilities-based mobile providers to enable roaming and mutual aid during disasters; current requirements should be re-verified.
+        trade_offs: [Arrangements must be negotiated and tested before disasters, Roaming capacity is limited when many networks are stressed, Shared access needs agreed security procedures]
+      sources: [fcc-pshsb, fcc-dirs]
+    - slug: recovery-planning
+      name: Recovery planning and exercises
+      summary: Deciding in advance how services will be restored and in what order, practising with partners, and coordinating through industry and government centers.
+      details:
+        how_it_helps: Rehearsed plans, priority restoration for critical users and coordination through the National Coordinating Center for Communications make recovery faster and more orderly than improvisation.
+        trade_offs: [Plans need staff time and regular updates, Exercises may reveal investment needs, Coordination depends on trust and information-sharing agreements]
+      sources: [cisa-ncc, cisa-priority-services, iso-22301]

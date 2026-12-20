@@ -1,0 +1,1971 @@
+table: security_controls
+# Communications Intelligence Atlas (Sector 03) - security controls.
+# Mapping to NIST CSF 2.0 functions is editorial and for orientation only. Each control carries a
+# network_operations_note describing how to apply it without harming service availability.
+items:
+  # ---------------------------------------------------------------- Governance
+  - slug: security-policies
+    name: Security policies
+    category: Governance
+    summary: Written, approved policies that state how the provider protects its networks, customer information and business systems, and what is expected of everyone who works on them.
+    details:
+      csf_function: Govern
+      objective: Give the whole organisation a clear, consistent and enforceable statement of cybersecurity expectations that covers corporate IT, network infrastructure and customer data.
+      threats_addressed: [misconfiguration, insider-threats, phishing, credential-compromise]
+      description: A policy set typically covers acceptable use, access control, remote and privileged access, change management, supplier access, incident reporting, customer data handling and the protection of sensitive systems such as lawful intercept. For a communications provider, policies recognise that service availability - especially for 911 and emergency communications - is a core obligation and reference network operations and engineering procedures.
+      implementation_considerations:
+        - Keep policies short and readable, with detailed standards and procedures beneath them
+        - Write network-specific requirements with engineering and network operations staff
+        - Define an exception process with risk acceptance by a named owner
+        - Review policies on a set schedule and after significant incidents, regulatory changes or reorganisations
+      roles:
+        - Executive sponsor
+        - Chief information security officer or equivalent
+        - Network engineering and operations leadership
+        - Legal, regulatory affairs and human resources
+      evidence:
+        - Approved, dated policy documents with named owners
+        - Records of staff acknowledgement
+        - Exception register with risk acceptances
+      verification:
+        - Check that policies have been reviewed within their stated interval
+        - Sample whether practices in network operations match the written policy
+        - Confirm that network infrastructure and operations systems are explicitly in scope
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - ISO/IEC 27001
+        - CSRIC best practices
+      limitations: A policy changes nothing by itself. It needs procedures, training, resources and follow-up to have effect.
+      network_operations_note: Policy requirements that change how network elements are managed should be phased in through normal change control, with operations input on timing so that service, and particularly emergency services traffic, is not put at risk.
+    sources: [nist-csf-2, iso-27001, fcc-csric-best-practices]
+    related:
+      - control:executive-accountability
+      - control:security-training
+      - control:cyber-risk-management
+      - threat:misconfiguration
+      - threat:insider-threats
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:iso-27001"
+    last_verified: 2026-12-14
+
+  - slug: executive-accountability
+    name: Executive accountability
+    category: Governance
+    summary: A named senior leader is responsible for cybersecurity and network resilience, and the leadership team regularly reviews cyber risk alongside reliability, regulatory and business risk.
+    details:
+      csf_function: Govern
+      objective: Ensure cybersecurity and resilience have authority, resources and visibility at the level where business and network investment decisions are made.
+      threats_addressed: [state-sponsored-intrusion, ransomware, supply-chain-compromise]
+      description: Leadership assigns a single accountable executive, defines who owns security for network infrastructure as distinct from corporate IT, sets risk appetite, approves the programme and budget, and receives regular reporting. Responsibilities between security, network engineering, operations and regulatory teams are written down so nothing falls between them.
+      implementation_considerations:
+        - Name a role responsible for network infrastructure security, not only enterprise IT
+        - Report cyber risk in terms of service impact, customer harm and national security obligations
+        - Align cyber objectives with existing reliability and outage governance
+        - Include security requirements in network capital planning and procurement approvals
+      roles:
+        - Chief executive and board or equivalent governing body
+        - Accountable executive for cybersecurity
+        - Chief network or technology officer
+        - Regulatory and legal leadership
+      evidence:
+        - Documented roles and responsibilities
+        - Leadership meeting records showing cyber risk review
+        - Approved programme plan and budget
+      verification:
+        - Confirm accountable roles are filled and known to staff
+        - Review the frequency and content of leadership reporting
+        - Check that decisions from reviews are tracked to completion
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISO/IEC 27001 (leadership)
+      limitations: Accountability on paper needs competence, time and budget behind it, which can be hard for small rural carriers with limited staff.
+      network_operations_note: Leadership decisions that change how the network is secured should be implemented through engineering and change processes that protect service continuity and regulatory obligations such as 911 availability.
+    sources: [nist-csf-2, cisa-cpg, iso-27001]
+    related:
+      - control:security-policies
+      - control:cyber-risk-management
+      - control:incident-response-ownership
+      - threat:state-sponsored-intrusion
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: cyber-risk-management
+    name: Cybersecurity risk management
+    category: Governance
+    summary: A repeatable process for identifying, assessing, prioritising and treating cyber risks to networks, services and customer data, integrated with enterprise and network reliability risk management.
+    details:
+      csf_function: Govern
+      objective: Make sure security effort goes to the risks that matter most for service continuity, customer protection and national security responsibilities.
+      threats_addressed: [state-sponsored-intrusion, ransomware, supply-chain-compromise, edge-device-exploitation, bgp-hijacking-and-route-leaks]
+      description: Risks are identified through asset and threat analysis, rated by likelihood and impact on services and customers, and treated through controls, transfer, avoidance or documented acceptance. For communications providers, impact ratings consider number of customers affected, critical customers such as public safety answering points and hospitals, and cascading effects on other sectors.
+      implementation_considerations:
+        - Use a common risk scale shared with network reliability and enterprise risk teams
+        - Include scenarios drawn from government advisories and public incident reports
+        - Consider dependencies on power, suppliers and interconnecting networks
+        - Revisit risk assessments after major network changes and incidents
+      roles:
+        - Risk management function
+        - Security leadership
+        - Network engineering and planning
+        - Business unit and service owners
+      evidence:
+        - Risk register with owners, ratings and treatment plans
+        - Records of risk acceptance decisions
+        - Periodic risk review reports
+      verification:
+        - Confirm that high-rated risks have treatment plans with deadlines
+        - Check that the register reflects recent advisories and incidents
+        - Sample whether accepted risks were approved at the right level
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern - risk management strategy)
+        - NIST SP 800-53 Rev. 5 (risk assessment controls)
+        - ISO/IEC 27001
+      limitations: Risk ratings involve judgement and can create false precision; they are a tool for prioritisation, not a prediction.
+      network_operations_note: Risk treatments that require network changes should be scheduled through change management and maintenance windows so that reducing one risk does not create an outage risk.
+    sources: [nist-csf-2, nist-sp-800-53, iso-27001]
+    related:
+      - control:executive-accountability
+      - control:asset-inventory
+      - control:supply-chain-risk-management
+      - threat:state-sponsored-intrusion
+      - safety:single-points-of-failure-analysis
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: supplier-governance
+    name: Supplier governance
+    category: Governance
+    summary: Clear rules for selecting, contracting, overseeing and exiting suppliers of equipment, software and managed services, including security expectations and incident notification.
+    details:
+      csf_function: Govern
+      objective: Ensure suppliers that build, support or access the network meet defined security requirements throughout the relationship.
+      threats_addressed: [supply-chain-compromise, edge-device-exploitation, cloud-and-virtualization-risks, credential-compromise]
+      description: Supplier governance sets security requirements in contracts, such as vulnerability disclosure, timely patches, secure-by-default configurations, notification of incidents and limits on remote access. It assigns relationship owners, tiers suppliers by criticality and sets review frequency. It also checks equipment and services against federal restrictions such as the FCC Covered List.
+      implementation_considerations:
+        - Tier suppliers by the access they have and the criticality of what they provide
+        - Standardise security clauses for equipment, software, managed services and field contractors
+        - Require notice of end-of-support dates well in advance
+        - Plan exit and replacement options for critical suppliers
+      roles:
+        - Procurement and vendor management
+        - Security and network engineering
+        - Legal
+        - Supplier relationship owners
+      evidence:
+        - Supplier register with criticality tiers
+        - Contract security clauses
+        - Supplier review records and remediation tracking
+      verification:
+        - Sample contracts for required clauses
+        - Confirm reviews occur at the frequency set for each tier
+        - Check that Covered List screening is performed and recorded
+      standards:
+        - NIST SP 800-161 Rev. 1
+        - NIST Cybersecurity Framework 2.0 (Govern - supply chain risk management)
+        - ISO/IEC 27001 (supplier relationships)
+      limitations: Contracts cannot guarantee supplier behaviour, and small providers may have limited leverage over large equipment vendors.
+      network_operations_note: Supplier changes, such as replacing restricted equipment, should be planned as staged migrations with parallel running and rollback options, avoiding peak periods and protecting emergency services traffic.
+    sources: [nist-sp-800-161, nist-csf-2, fcc-covered-list]
+    related:
+      - control:supply-chain-risk-management
+      - control:privileged-access-management
+      - threat:supply-chain-compromise
+      - category:communications-equipment-manufacturing
+      - "REGULATED_BY regulation:secure-networks-act"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: regulatory-awareness
+    name: Regulatory awareness and obligations tracking
+    category: Governance
+    summary: A maintained register of the laws, regulations and commitments that apply to the provider's security, reliability and emergency communications, with owners responsible for each.
+    details:
+      csf_function: Govern
+      objective: Make sure applicable obligations - from outage reporting to customer data protection and lawful assistance - are known, owned and met.
+      threats_addressed: [misconfiguration, insider-threats, robocalls-and-caller-id-spoofing, sim-swapping-and-account-takeover]
+      description: Communications providers face a dense set of obligations, including FCC outage reporting under 47 CFR Part 4, 911 requirements, Emergency Alert System and Wireless Emergency Alerts participation, CPNI protection, STIR/SHAKEN and robocall mitigation, CALEA, Secure Networks Act restrictions, and cyber incident reporting expectations. An obligations register records each requirement, its applicability, owner and status, and is updated as rules change.
+      implementation_considerations:
+        - Assign each obligation to a named owner with a deputy
+        - Track pending rulemakings as well as current rules
+        - Link obligations to the controls and procedures that satisfy them
+        - Record the date each item was last verified against the official source
+      roles:
+        - Regulatory affairs
+        - Legal and compliance
+        - Security and network operations leadership
+      evidence:
+        - Obligations register with owners and verification dates
+        - Compliance calendars for filings and certifications
+        - Records of regulatory submissions
+      verification:
+        - Check that recent rule changes appear in the register
+        - Sample filings for timeliness
+        - Confirm owners understand their obligations
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern - organisational context)
+        - ISO/IEC 27001 (legal and contractual requirements)
+        - CSRIC best practices (as a reference for expected industry practice)
+      limitations: Knowing an obligation is not the same as meeting it, and regulatory status can change quickly; the register must be maintained.
+      network_operations_note: Changes driven by new regulations should be implemented through engineering and change processes with realistic schedules, coordinating with regulators if timelines threaten service stability.
+    sources: [fcc, ecfr, nist-csf-2, iso-27001]
+    related:
+      - "GUIDED_BY regulation:fcc-part-4-outage-reporting"
+      - "GUIDED_BY regulation:fcc-cpni-rules"
+      - "GUIDED_BY regulation:calea"
+      - "GUIDED_BY regulation:circia"
+      - "GUIDED_BY regulation:fcc-part-9-911"
+      - control:security-policies
+      - course:communications-regulation
+    last_verified: 2026-12-14
+
+  - slug: security-training
+    name: Security awareness and role-based training
+    category: Governance
+    summary: Ongoing training so that every employee recognises common threats and knows how to report them, and so that engineers, operations staff, customer care and retail teams understand the security responsibilities of their roles.
+    details:
+      csf_function: Govern
+      objective: Build a workforce that resists social engineering, follows secure practices and reports problems quickly.
+      threats_addressed: [phishing, sim-swapping-and-account-takeover, credential-compromise, insider-threats, misconfiguration]
+      description: All staff receive baseline awareness training. Role-based modules cover secure network administration for engineers, change discipline for operations staff, customer verification and fraud recognition for care and retail teams, and secure development for software teams. Training is reinforced with exercises and real examples.
+      implementation_considerations:
+        - Tailor content to roles with the highest exposure, such as care agents and network administrators
+        - Use short, frequent modules rather than one annual session
+        - Include contractors and retail partners who handle customer accounts
+        - Measure reporting behaviour, not just completion
+      roles:
+        - Security awareness lead
+        - Human resources and learning teams
+        - Line managers
+      evidence:
+        - Training completion records by role
+        - Phishing exercise and reporting metrics
+        - Curriculum documents
+      verification:
+        - Check completion rates for high-risk roles
+        - Review whether reporting rates are improving
+        - Sample staff understanding of verification procedures
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Protect - awareness and training)
+        - NIST SP 800-53 Rev. 5 (awareness and training)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Training reduces but cannot eliminate human error; technical controls must assume some attempts will succeed.
+      network_operations_note: Schedule training for operations centre and field staff around shift patterns and peak demand so that staffing for incident response and restoration is not reduced.
+    sources: [nist-csf-2, nist-sp-800-53, cisa-cpg]
+    related:
+      - threat:phishing
+      - threat:sim-swapping-and-account-takeover
+      - guidance:security-awareness
+      - control:security-policies
+      - course:introduction-to-telecom-cybersecurity
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: incident-response-ownership
+    name: Incident response ownership
+    category: Governance
+    summary: Clear assignment of who leads, decides and communicates during security incidents and major outages, including authority to isolate systems or take actions that affect service.
+    details:
+      csf_function: Govern
+      objective: Avoid delay and confusion in incidents by deciding roles and decision rights in advance.
+      threats_addressed: [ransomware, state-sponsored-intrusion, ddos-attacks, misconfiguration]
+      description: The organisation names an incident commander role, deputies, and the people who can authorise disruptive actions such as isolating network segments or diverting traffic. It defines how security incident response and network outage management work together, since a single event may be both.
+      implementation_considerations:
+        - Integrate security incident command with the network operations centre's outage process
+        - Document who can authorise actions that may affect emergency services traffic
+        - Maintain on-call rotations with backups
+        - Align with regulatory reporting owners
+      roles:
+        - Incident commander and deputies
+        - Network operations centre management
+        - Security operations leadership
+        - Legal, regulatory and communications leads
+      evidence:
+        - Incident response charter or RACI chart
+        - On-call schedules
+        - Records of decisions in past incidents
+      verification:
+        - Test decision-making in exercises
+        - Confirm on-call contacts are current
+        - Review incident records for clarity of leadership
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - NIST Cybersecurity Framework 2.0 (Govern - roles and responsibilities)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Defined roles help only if people are trained and available; turnover requires continuous maintenance.
+      network_operations_note: Decision rights should explicitly cover the trade-off between containing a threat and keeping service available, with escalation to senior leadership when 911 or priority services could be affected.
+    sources: [nist-sp-800-61, nist-csf-2]
+    related:
+      - control:incident-response-plans
+      - control:incident-escalation
+      - guidance:incident-command
+      - threat:ransomware
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: information-sharing
+    name: Threat information sharing
+    category: Governance
+    summary: Participation in trusted forums where communications providers, government partners and vendors exchange threat indicators, advisories and lessons learned.
+    details:
+      csf_function: Govern
+      objective: Learn about threats and campaigns early and contribute to the collective defence of the sector.
+      threats_addressed: [state-sponsored-intrusion, signaling-protocol-abuse, bgp-hijacking-and-route-leaks, ddos-attacks, robocalls-and-caller-id-spoofing]
+      description: Providers engage with CISA, including the National Coordinating Center for Communications, the Communications ISAC, peer operator groups and vendor security programmes. They define what information can be shared, how it is handled and how incoming intelligence is turned into action.
+      implementation_considerations:
+        - Designate staff responsible for receiving and acting on shared intelligence
+        - Agree internal rules for what can be shared externally
+        - Feed indicators into monitoring and hunting processes
+        - Participate in sector exercises and working groups
+      roles:
+        - Threat intelligence or security operations team
+        - Legal and privacy
+        - Regulatory affairs
+      evidence:
+        - Membership records
+        - Records of advisories received and actions taken
+        - Sharing procedures
+      verification:
+        - Check that recent advisories were reviewed and acted upon
+        - Confirm contacts with partners are current
+        - Review whether intelligence received led to detections
+        - blocks or configuration changes
+      standards:
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - DHS Communications Sector-Specific Plan (partnership model)
+      limitations: Shared information is only valuable if acted upon; legal and confidentiality constraints can limit what is shared.
+      network_operations_note: Indicators received through sharing should be validated before automated blocking is applied, to avoid inadvertently disrupting legitimate traffic or peers.
+    sources: [cisa-ncc, cisa-communications-sector, nist-csf-2, cisa-cpg]
+    related:
+      - org:cisa
+      - org:comms-isac
+      - threat:state-sponsored-intrusion
+      - control:security-operations
+      - "GUIDED_BY regulation:communications-ssp"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Asset management
+  - slug: asset-inventory
+    name: Asset inventory
+    category: Asset management
+    summary: An authoritative, maintained inventory of network elements, systems, software, interconnections and customer premises equipment, including versions and locations at a level suitable for internal use.
+    details:
+      csf_function: Identify
+      objective: Know what you have so you can protect, patch, monitor and restore it.
+      threats_addressed: [edge-device-exploitation, supply-chain-compromise, misconfiguration, state-sponsored-intrusion]
+      description: The inventory covers routers, switches, radio equipment, optical transport, servers, virtualised functions, management systems and software. It records ownership, criticality, software version, support status and dependencies, and is fed by automated discovery where possible.
+      implementation_considerations:
+        - Combine automated discovery with network management system data and procurement records
+        - Include virtualised and cloud-hosted network functions
+        - Record end-of-support dates
+        - Protect the inventory itself as sensitive information
+      roles:
+        - Network engineering and operations
+        - IT asset management
+        - Security
+      evidence:
+        - Inventory with last-updated dates
+        - Discovery reports
+        - Reconciliation records
+      verification:
+        - Compare discovered devices against the inventory
+        - Sample records for accuracy
+        - Check coverage of virtualised functions
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Identify - asset management)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5 (component inventory)
+      limitations: Inventories drift quickly in large networks; accuracy depends on continuous discovery and disciplined processes.
+      network_operations_note: Active discovery should be rate-limited and tested so that scanning does not overload older network elements or management interfaces.
+    sources: [nist-csf-2, cisa-cpg, nist-sp-800-53]
+    related:
+      - control:asset-ownership
+      - control:configuration-management
+      - control:vulnerability-management
+      - threat:edge-device-exploitation
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: asset-ownership
+    name: Asset ownership and criticality
+    category: Asset management
+    summary: Every important network element, system and service has a named owner and a criticality rating based on its role in delivering service, especially emergency communications.
+    details:
+      csf_function: Identify
+      objective: Ensure someone is accountable for each asset and that protection effort follows criticality.
+      threats_addressed: [misconfiguration, edge-device-exploitation, ransomware]
+      description: Owners approve changes, accept risks and coordinate patches. Criticality ratings account for customer impact, support for 911 and public safety, national security services and dependencies of other assets.
+      implementation_considerations:
+        - Define criticality criteria including emergency services support
+        - Assign ownership for shared platforms explicitly
+        - Review ownership after reorganisations
+      roles:
+        - Asset owners
+        - Network engineering leadership
+        - Security
+      evidence:
+        - Ownership and criticality fields populated in the inventory
+        - Criticality criteria document
+        - Records of owner approval for changes and risk acceptances
+      verification:
+        - Check for assets without owners
+        - Sample criticality ratings for consistency
+        - Confirm owners can explain the criticality of their assets and their role in 911 or priority services
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Identify)
+        - ISO/IEC 27001 (asset responsibility)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Criticality changes as services evolve, so ratings need periodic review.
+      network_operations_note: Criticality ratings should drive change windows, patch priority and restoration order, with the highest-criticality elements given the most careful rollout procedures.
+    sources: [nist-csf-2, iso-27001]
+    related:
+      - control:asset-inventory
+      - control:risk-based-patch-management
+      - safety:single-points-of-failure-analysis
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: technology-lifecycle-management
+    name: Technology lifecycle management
+    category: Asset management
+    summary: Planning for the full life of network equipment and software, including replacing products before they reach end of vendor support.
+    details:
+      csf_function: Identify
+      objective: Avoid depending on equipment and software that can no longer be patched or supported.
+      threats_addressed: [edge-device-exploitation, state-sponsored-intrusion, supply-chain-compromise]
+      description: Lifecycle management tracks support dates, plans refreshes in capital budgets and documents risk acceptance for any unsupported technology that must remain. It also covers legacy network technologies being retired, such as copper and older signaling systems, ensuring that security does not lapse during transitions.
+      implementation_considerations:
+        - Maintain end-of-life and end-of-support dates in the inventory
+        - Align refresh planning with capital budgets years in advance
+        - Apply compensating controls to legacy systems that cannot yet be replaced
+      roles:
+        - Network planning and engineering
+        - Finance
+        - Security
+      evidence:
+        - Lifecycle roadmap
+        - Risk acceptances for unsupported assets
+        - Capital plan entries for scheduled refreshes
+      verification:
+        - Count unsupported assets and track the trend
+        - Check that compensating controls exist for each
+        - Confirm that procurement checks support dates before purchase
+      standards:
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-53 Rev. 5 (unsupported system components)
+      limitations: Replacement is expensive and slow in large networks; prioritisation is essential.
+      network_operations_note: Equipment replacement should follow staged migration with parallel running, traffic cutover in maintenance windows and confirmed rollback, verifying 911 routing after each step.
+    sources: [cisa-comms-hardening, nist-csf-2]
+    related:
+      - control:asset-inventory
+      - threat:edge-device-exploitation
+      - technology:dsl-copper-access
+      - technology:ss7-signaling
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: configuration-management
+    name: Configuration management
+    category: Asset management
+    summary: Recording approved configurations for network elements and systems, and controlling and tracking every change to them.
+    details:
+      csf_function: Identify
+      objective: Know how every important device is supposed to be configured and detect when it differs.
+      threats_addressed: [misconfiguration, state-sponsored-intrusion, insider-threats]
+      description: Configuration management stores approved configurations in a version-controlled repository, links changes to approved change records and compares running configurations against baselines to detect drift or unauthorised modifications.
+      implementation_considerations:
+        - Back up configurations automatically and securely
+        - Use version control and peer review for configuration changes
+        - Alert on differences between running and approved configurations
+      roles:
+        - Network engineering
+        - Change management
+        - Security operations
+      evidence:
+        - Configuration repository history
+        - Drift reports
+        - Change records
+      verification:
+        - Compare sample devices against baselines
+        - Confirm drift alerts are investigated
+        - Check that changes in the repository trace to approved change records
+      standards:
+        - NIST SP 800-53 Rev. 5 (configuration management)
+        - CSRIC best practices on change management
+        - NIST Cybersecurity Framework 2.0
+      limitations: Baselines must be maintained as networks evolve, and some devices offer limited configuration export.
+      network_operations_note: Configuration retrieval should use secure management paths and be scheduled to avoid adding load on stressed elements during incidents.
+    sources: [nist-sp-800-53, fcc-csric-best-practices, nist-csf-2]
+    related:
+      - control:secure-configuration-management
+      - threat:misconfiguration
+      - safety:change-management-and-maintenance-windows
+      - incident:att-wireless-outage-2024
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: vulnerability-management
+    name: Vulnerability management
+    category: Asset management
+    summary: A continuous process for identifying, assessing and prioritising vulnerabilities in network equipment, systems and software.
+    details:
+      csf_function: Identify
+      objective: Find weaknesses before adversaries do and prioritise remediation effectively.
+      threats_addressed: [edge-device-exploitation, ransomware, state-sponsored-intrusion, cloud-and-virtualization-risks]
+      description: Vulnerability management combines vendor advisories, the CISA Known Exploited Vulnerabilities catalog, scanning and threat intelligence to identify issues. Each is prioritised by exploitation, exposure and asset criticality, and tracked to remediation or documented risk acceptance.
+      implementation_considerations:
+        - Subscribe to vendor advisories for all network equipment
+        - Prioritise known exploited vulnerabilities on internet-facing systems
+        - Track exceptions with compensating controls
+      roles:
+        - Security operations
+        - Network engineering
+        - Asset owners
+      evidence:
+        - Vulnerability tracking records
+        - Remediation timelines
+        - Exception register
+      verification:
+        - Measure time to remediate critical vulnerabilities
+        - Check KEV entries against inventory
+        - Confirm exceptions have owners
+        - compensating controls and review dates
+      standards:
+        - CISA Known Exploited Vulnerabilities catalog
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5
+      limitations: Scanning network equipment can be limited, and vendor patches may lag behind disclosures.
+      network_operations_note: Vulnerability scanning of network elements should be tested and scheduled to avoid destabilising devices, with fragile elements assessed through configuration and version review instead.
+    sources: [cisa-kev, cisa-cpg, nist-sp-800-53]
+    related:
+      - control:risk-based-patch-management
+      - control:asset-inventory
+      - threat:edge-device-exploitation
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "DOCUMENTED_IN source:cisa-kev"
+    last_verified: 2026-12-14
+
+  - slug: supply-chain-risk-management
+    name: Supply chain risk management
+    category: Asset management
+    summary: Identifying and managing the risks that come from suppliers of hardware, software, services and their sub-suppliers across the acquisition and operation lifecycle.
+    details:
+      csf_function: Identify
+      objective: Reduce the chance that a supplier weakness or compromise affects the network.
+      threats_addressed: [supply-chain-compromise, edge-device-exploitation, cloud-and-virtualization-risks]
+      description: Supply chain risk management assesses supplier security practices, provenance, foreign ownership and federal restrictions, verifies software integrity and plans alternatives for critical components. It considers dependencies on materials and manufacturing concentrated in few locations.
+      implementation_considerations:
+        - Request software bills of materials where available
+        - Verify firmware and software signatures
+        - Identify single-source and concentrated dependencies
+      roles:
+        - Procurement
+        - Security
+        - Network engineering
+      evidence:
+        - Supplier risk assessments
+        - Integrity verification records
+        - Dependency maps
+      verification:
+        - Confirm critical suppliers have current assessments
+        - Check integrity verification is performed before deployment
+        - Review whether concentrated or single-source dependencies have contingency options
+      standards:
+        - NIST SP 800-161 Rev. 1
+        - CISA 5G security and resilience resources
+        - Secure and Trusted Communications Networks Act and the FCC Covered List
+      limitations: Visibility into deeper tiers of the supply chain is often limited.
+      network_operations_note: Supplier-driven updates should be validated in a lab or test environment and rolled out gradually so that a faulty or tampered update does not affect the whole network at once.
+    sources: [nist-sp-800-161, cisa-5g-security, fcc-covered-list]
+    related:
+      - control:supplier-governance
+      - threat:supply-chain-compromise
+      - material:semiconductors
+      - course:supply-chain-security-for-networks
+      - "REGULATED_BY regulation:secure-networks-act"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Identity security
+  - slug: multifactor-authentication
+    name: Multifactor authentication
+    category: Identity security
+    summary: Requiring two or more independent proofs of identity - such as a password plus a hardware key or authenticator app - before granting access to systems, especially remote and privileged access.
+    details:
+      csf_function: Protect
+      objective: Prevent stolen or guessed passwords alone from giving access to important systems.
+      threats_addressed: [credential-compromise, phishing, ransomware, state-sponsored-intrusion, dns-attacks]
+      description: Multifactor authentication protects remote access, email, cloud consoles, network management systems and privileged accounts. Phishing-resistant methods, such as FIDO2 security keys or certificate-based authentication, are preferred for administrators and high-risk roles, because they cannot easily be relayed by fake login pages.
+      implementation_considerations:
+        - Prioritise remote access, privileged accounts and management systems
+        - Use phishing-resistant methods for network administrators
+        - Integrate network device logins with central authentication that supports multifactor checks
+        - Plan secure break-glass access for emergencies
+      roles:
+        - Identity and access management team
+        - Network engineering
+        - Security
+      evidence:
+        - Authentication policy
+        - Coverage reports showing which systems enforce MFA
+        - Break-glass procedure
+      verification:
+        - Test that MFA is enforced on in-scope systems
+        - Review exceptions and their compensating controls
+        - Confirm break-glass accounts are protected
+        - monitored and tested
+      standards:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5 (identification and authentication)
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+      limitations: Some legacy network elements cannot support MFA directly; they must be reached through intermediate systems that do.
+      network_operations_note: Keep a tested emergency access path that works if central authentication is unavailable during an outage, protected and monitored so it does not become a weakness.
+    sources: [cisa-cpg, nist-sp-800-53, cisa-comms-hardening]
+    related:
+      - threat:credential-compromise
+      - threat:phishing
+      - control:privileged-access-management
+      - control:out-of-band-management
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: least-privilege
+    name: Least privilege
+    category: Identity security
+    summary: Giving each person, system and service only the access needed to do its job, for only as long as needed.
+    details:
+      csf_function: Protect
+      objective: Limit the damage that a compromised account, mistake or malicious insider can cause.
+      threats_addressed: [insider-threats, credential-compromise, ransomware, misconfiguration]
+      description: Least privilege uses role-based access, separation of duties and command authorisation on network devices so that, for example, a field technician can view a device's status without being able to change routing policy. It applies equally to service accounts and automation.
+      implementation_considerations:
+        - Define roles aligned with network operations tasks
+        - Use command-level authorisation on network devices where supported
+        - Review service and automation account permissions
+      roles:
+        - Identity and access management
+        - Network engineering
+        - Asset owners
+      evidence:
+        - Role definitions
+        - Access review records
+        - Separation-of-duties matrix for sensitive functions
+      verification:
+        - Sample accounts for excess privileges
+        - Confirm separation of duties for sensitive functions
+        - Check service and automation accounts for broad standing privileges
+      standards:
+        - NIST SP 800-53 Rev. 5 (access control)
+        - NIST SP 800-207 Zero Trust Architecture
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Overly restrictive access can slow incident response; roles must be designed with operations input.
+      network_operations_note: Provide a controlled, audited way to elevate privileges quickly during outages so that least privilege does not delay restoration.
+    sources: [nist-sp-800-53, nist-sp-800-207]
+    related:
+      - control:privileged-access-management
+      - control:account-lifecycle-management
+      - threat:insider-threats
+      - guidance:insider-risk
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Identity security
+    summary: Special controls for the powerful accounts that can change network configurations, manage systems or access sensitive data.
+    details:
+      csf_function: Protect
+      objective: Protect, control and record the use of administrative access to network and IT systems.
+      threats_addressed: [credential-compromise, state-sponsored-intrusion, insider-threats, ransomware]
+      description: Privileged access management stores administrative credentials in a vault, issues them just-in-time, requires multifactor authentication, routes sessions through controlled jump hosts and records sessions for review. It eliminates shared administrator passwords on network devices where possible.
+      implementation_considerations:
+        - Inventory all privileged and service accounts
+        - Rotate credentials automatically
+        - Record and review sessions on critical systems
+      roles:
+        - Security
+        - Network engineering
+        - Identity and access management
+      evidence:
+        - Privileged account inventory
+        - Vault configuration
+        - Session logs
+      verification:
+        - Check for privileged accounts outside the vault
+        - Review session records for unusual activity
+        - Confirm that shared administrator passwords on network devices have been eliminated or tightly controlled
+      standards:
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - NIST SP 800-53 Rev. 5
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Privileged access tools themselves become high-value targets and must be hardened.
+      network_operations_note: Ensure that the vault and jump hosts are highly available and that a documented fallback exists so that loss of the access platform does not prevent outage restoration.
+    sources: [cisa-comms-hardening, nist-sp-800-53, cisa-cpg]
+    related:
+      - control:multifactor-authentication
+      - control:management-plane-hardening
+      - threat:credential-compromise
+      - threat:state-sponsored-intrusion
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: account-lifecycle-management
+    name: Account lifecycle management
+    category: Identity security
+    summary: Creating, changing and removing accounts in step with people joining, moving within and leaving the organisation, including contractors and partners.
+    details:
+      csf_function: Protect
+      objective: Ensure only current, authorised people hold access.
+      threats_addressed: [insider-threats, credential-compromise, sim-swapping-and-account-takeover]
+      description: Joiner, mover and leaver processes connect human resources and contractor records with identity systems so access is granted on approval and removed promptly. Periodic reviews catch accounts that were missed, including local accounts on network devices.
+      implementation_considerations:
+        - Automate deprovisioning from HR and contractor systems
+        - Include retail and care partner staff with access to customer accounts
+        - Review dormant accounts regularly
+      roles:
+        - Human resources
+        - Identity and access management
+        - Managers and asset owners
+      evidence:
+        - Joiner-mover-leaver procedure
+        - Access review records
+        - Dormant account reports
+      verification:
+        - Compare leaver lists with active accounts
+        - Sample movers for removed access
+        - Check local accounts on a sample of network elements
+      standards:
+        - NIST SP 800-53 Rev. 5 (account management)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-207 Zero Trust Architecture (identity governance)
+      limitations: Local accounts on network elements and third-party systems are easily missed without central authentication.
+      network_operations_note: Remove access for departing network staff without disabling shared automation or service accounts that production systems depend on; migrate such dependencies first.
+    sources: [nist-sp-800-53, cisa-cpg]
+    related:
+      - control:least-privilege
+      - threat:insider-threats
+      - guidance:personnel-security
+      - guidance:contractor-management
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Network protection
+  - slug: out-of-band-management
+    name: Out-of-band management
+    category: Network protection
+    summary: A separate, dedicated network path for managing network equipment that remains available when the production network is down and is isolated from customer and corporate traffic.
+    details:
+      csf_function: Protect
+      objective: Keep reliable, secure administrative access to network elements during outages and protect management traffic from exposure.
+      threats_addressed: [misconfiguration, state-sponsored-intrusion, edge-device-exploitation, ddos-attacks]
+      description: Out-of-band management uses physically or logically separate links - such as dedicated management networks, console servers and alternative carriers - to reach devices. It allows engineers to recover from changes that break in-band connectivity and keeps management interfaces off networks that adversaries can reach.
+      implementation_considerations:
+        - Use diverse connectivity for out-of-band paths at critical sites
+        - Protect console servers with strong authentication and logging
+        - Test out-of-band access regularly
+      roles:
+        - Network engineering
+        - Network operations centre
+        - Security
+      evidence:
+        - Out-of-band architecture description
+        - Access test records
+        - Inventory of console servers and out-of-band links
+      verification:
+        - Test reaching critical devices with the in-band network unavailable
+        - Review access logs for out-of-band systems
+        - Confirm out-of-band paths do not share power or fibre routes with in-band management
+      standards:
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - CSRIC best practices
+        - NIST SP 800-53 Rev. 5 (remote maintenance and access)
+      limitations: Out-of-band networks add cost and must themselves be secured and maintained.
+      network_operations_note: Out-of-band paths are a key recovery tool; confirm they do not share failure points, such as the same power or fibre route, with the production network they are meant to rescue.
+    sources: [cisa-comms-hardening, fcc-csric-best-practices]
+    related:
+      - control:management-plane-hardening
+      - threat:misconfiguration
+      - incident:rogers-outage-2022
+      - safety:redundancy-and-diversity
+      - facility:network-operations-centers
+    last_verified: 2026-12-14
+
+  - slug: management-plane-hardening
+    name: Management plane hardening
+    category: Network protection
+    summary: Securing the interfaces, protocols and systems used to configure and control network equipment.
+    details:
+      csf_function: Protect
+      objective: Prevent unauthorised parties from controlling network devices.
+      threats_addressed: [state-sponsored-intrusion, edge-device-exploitation, credential-compromise]
+      description: Management plane hardening restricts management access to approved sources, disables insecure protocols, uses encrypted management protocols, requires strong authentication, limits exposed services and logs all administrative activity. These measures are central to public guidance on PRC-affiliated activity against telecommunications providers.
+      implementation_considerations:
+        - Allow management only from dedicated management networks and jump hosts
+        - Disable unencrypted and unused management services
+        - Use secure versions of network management protocols
+      roles:
+        - Network engineering
+        - Security
+        - Network operations centre
+      evidence:
+        - Hardening standards
+        - Configuration audit results
+        - List of approved management source networks
+      verification:
+        - Audit devices for exposed management interfaces
+        - Confirm insecure protocols are disabled
+        - Review access-control lists on management interfaces
+      standards:
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - NIST SP 800-53 Rev. 5
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Older devices may lack support for secure protocols, requiring compensating controls or replacement.
+      network_operations_note: Apply hardening changes in stages, verifying management reachability after each step, so administrators do not lock themselves out of devices carrying live traffic.
+    sources: [cisa-comms-hardening, nist-sp-800-53]
+    related:
+      - threat:state-sponsored-intrusion
+      - threat:edge-device-exploitation
+      - control:out-of-band-management
+      - control:privileged-access-management
+      - technology:network-management-protocols
+      - incident:salt-typhoon-2024
+    last_verified: 2026-12-14
+
+  - slug: network-segmentation
+    name: Network segmentation
+    category: Network protection
+    summary: Dividing networks into zones with controlled connections between them, such as separating corporate IT, network management, customer traffic and sensitive systems.
+    details:
+      csf_function: Protect
+      objective: Limit how far an intruder or malware can spread and protect critical functions.
+      threats_addressed: [ransomware, state-sponsored-intrusion, cloud-and-virtualization-risks, insider-threats]
+      description: Segmentation places corporate IT, operations support systems, network management, signaling, lawful intercept and customer-facing services in separate zones, with only required flows permitted between them and those flows monitored.
+      implementation_considerations:
+        - Document zones and allowed flows
+        - Separate corporate IT from network management environments
+        - Use micro-segmentation for virtualised network functions
+      roles:
+        - Network and security architecture
+        - Network engineering
+        - Security operations
+      evidence:
+        - Zone definitions
+        - Firewall rule reviews
+        - Documented allowed flows between zones
+      verification:
+        - Test that disallowed flows are blocked
+        - Review rules for unnecessary access
+        - Confirm that changes to zone rules follow change management
+      standards:
+        - NIST SP 800-207 Zero Trust Architecture
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5
+      limitations: Segmentation adds complexity and must be maintained as networks change.
+      network_operations_note: Introduce new segmentation rules in monitoring mode first, then enforce in maintenance windows, confirming that signaling, 911 routing and monitoring flows are not interrupted.
+    sources: [nist-sp-800-207, cisa-cpg, nist-sp-800-53]
+    related:
+      - threat:ransomware
+      - control:zero-trust-architecture
+      - control:lawful-intercept-protection
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: encryption-in-transit
+    name: Encryption in transit
+    category: Data protection
+    summary: Protecting data and management traffic as it moves across networks using strong, well-implemented encryption.
+    details:
+      csf_function: Protect
+      objective: Prevent interception or tampering of sensitive traffic.
+      threats_addressed: [state-sponsored-intrusion, signaling-protocol-abuse, credential-compromise]
+      description: Encryption protects management sessions, inter-site links carrying sensitive data, signaling interfaces where standards allow, and customer data in transit. Providers plan for migration to post-quantum cryptography as NIST standards are adopted.
+      implementation_considerations:
+        - Encrypt all management and control traffic
+        - Use standards-based encryption for inter-operator interfaces where supported
+        - Inventory cryptography in preparation for post-quantum migration
+      roles:
+        - Security architecture
+        - Network engineering
+        - Public key infrastructure and certificate management team
+      evidence:
+        - Encryption standards
+        - Cryptographic inventory
+        - Certificate inventory with expiry dates
+      verification:
+        - Confirm management protocols are encrypted
+        - Review certificate and key management
+        - Check for unencrypted management or sensitive traffic during periodic reviews
+      standards:
+        - NIST post-quantum cryptography standards (FIPS 203, 204, 205)
+        - 3GPP security specifications
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+      limitations: Encryption does not help if endpoints are compromised, and key management is complex.
+      network_operations_note: Plan certificate renewal and cryptographic changes carefully; expired certificates and mismatched settings can cause outages, so monitor expiry and test changes.
+    sources: [nist-pqc, 3gpp, cisa-comms-hardening]
+    related:
+      - technology:post-quantum-cryptography
+      - threat:state-sponsored-intrusion
+      - control:management-plane-hardening
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Routing and signaling protection
+  - slug: rpki-route-origin-validation
+    name: RPKI route origin validation
+    category: Routing and signaling protection
+    summary: Using the Resource Public Key Infrastructure to publish which networks may announce your address space and to reject announcements that do not match.
+    details:
+      csf_function: Protect
+      objective: Reduce the impact of BGP hijacks and accidental mis-originations.
+      threats_addressed: [bgp-hijacking-and-route-leaks]
+      description: Providers create Route Origin Authorizations for their address space with their regional Internet registry and configure routers to validate received routes against RPKI data, rejecting invalid ones. This is promoted by NIST SP 800-189 and MANRS.
+      implementation_considerations:
+        - Create ROAs for all address space, including customer-assigned blocks
+        - Run redundant validators
+        - Monitor validation results before enforcing rejection
+      roles:
+        - IP engineering
+        - Network operations
+        - Customer provisioning teams that manage customer address space
+      evidence:
+        - ROA records
+        - Router validation configuration
+        - Validator monitoring records
+      verification:
+        - Check ROA coverage of address space
+        - Confirm invalid routes are rejected
+        - Review handling of RPKI-invalid announcements involving owned address space
+      standards:
+        - NIST SP 800-189
+        - IETF RFC 6811
+        - MANRS actions
+      limitations: Origin validation does not prevent all path manipulation or leaks; it must be combined with filtering.
+      network_operations_note: Ensure ROAs are correct before enforcing invalid rejection, since wrong ROAs can make your own or customers' prefixes unreachable; roll out enforcement in stages.
+    sources: [nist-sp-800-189, ietf, manrs]
+    related:
+      - threat:bgp-hijacking-and-route-leaks
+      - technology:bgp-interdomain-routing
+      - control:bgp-route-filtering
+      - org:arin
+      - "GUIDED_BY regulation:nist-sp-800-189"
+      - course:routing-security-rpki
+    last_verified: 2026-12-14
+
+  - slug: bgp-route-filtering
+    name: BGP route filtering
+    category: Routing and signaling protection
+    summary: Filtering the routes accepted from and sent to customers and peers so that only expected announcements propagate.
+    details:
+      csf_function: Protect
+      objective: Prevent route leaks and hijacks from entering or leaving your network.
+      threats_addressed: [bgp-hijacking-and-route-leaks, misconfiguration]
+      description: Providers build prefix filters from registry data and agreements, apply maximum-prefix limits, filter bogons and use routing policy features that prevent leaks. Outbound filtering ensures the network only announces what it should.
+      implementation_considerations:
+        - Automate filter generation from registry data
+        - Apply max-prefix limits
+        - Adopt BGP roles where supported
+      roles:
+        - IP engineering
+        - Peering coordinators
+        - Network operations centre
+      evidence:
+        - Filter policies
+        - Automation records
+        - Max-prefix event records
+      verification:
+        - Audit filters on customer and peer sessions
+        - Review max-prefix events
+        - Check outbound filters prevent announcing routes learned from one peer to another unintentionally
+      standards:
+        - NIST SP 800-189
+        - IETF RFC 7454 and RFC 9234
+        - MANRS actions
+      limitations: Filters depend on accurate registry data, which is not always maintained.
+      network_operations_note: Test filter updates and deploy them gradually; an overly strict filter can blackhole legitimate customer traffic.
+    sources: [nist-sp-800-189, ietf, manrs]
+    related:
+      - control:rpki-route-origin-validation
+      - control:routing-monitoring
+      - threat:bgp-hijacking-and-route-leaks
+      - technology:internet-exchange-peering
+      - "GUIDED_BY regulation:nist-sp-800-189"
+    last_verified: 2026-12-14
+
+  - slug: signaling-firewalls
+    name: Signaling firewalls
+    category: Routing and signaling protection
+    summary: Filtering SS7, Diameter and 5G interconnect signaling at the network edge to block messages that are not appropriate from external partners.
+    details:
+      csf_function: Protect
+      objective: Prevent abuse of signaling interconnects for location tracking, interception or fraud.
+      threats_addressed: [signaling-protocol-abuse, sim-swapping-and-account-takeover]
+      description: Signaling firewalls inspect inter-operator signaling, block categories of messages that should not come from outside, and check plausibility, such as whether a roaming request matches a subscriber's last known location. Industry guidance from GSMA defines categories and recommended filtering.
+      implementation_considerations:
+        - Deploy for SS7, Diameter and 5G interconnects
+        - Start in monitoring mode to understand legitimate traffic
+        - Coordinate with roaming partners
+      roles:
+        - Core network engineering
+        - Fraud and security teams
+        - Roaming and interconnect management
+      evidence:
+        - Firewall rule sets
+        - Blocking reports
+        - Coverage map of interconnect points
+      verification:
+        - Test that prohibited message categories are blocked
+        - Review false positives affecting roaming
+        - Confirm rules are updated after signaling monitoring findings
+      standards:
+        - GSMA FS-series signaling security guidelines
+        - CSRIC reports on signaling security
+        - 3GPP security specifications for 5G interconnect
+      limitations: Filtering cannot distinguish all malicious from legitimate messages; monitoring remains necessary.
+      network_operations_note: Roll out blocking rules gradually after monitoring to avoid breaking roaming or emergency-related signaling for inbound roamers.
+    sources: [gsma, csric, 3gpp]
+    related:
+      - threat:signaling-protocol-abuse
+      - technology:ss7-signaling
+      - technology:diameter-signaling
+      - control:signaling-monitoring
+      - segment:wireless
+    last_verified: 2026-12-14
+
+  - slug: dnssec-and-resolver-protection
+    name: DNSSEC and resolver protection
+    category: Routing and signaling protection
+    summary: Signing DNS zones and validating responses, and protecting recursive resolvers from abuse and attack.
+    details:
+      csf_function: Protect
+      objective: Ensure customers receive authentic DNS answers and that resolvers stay available.
+      threats_addressed: [dns-attacks, ddos-attacks]
+      description: Providers sign their authoritative zones with DNSSEC, enable validation on recursive resolvers, restrict resolvers to customers, apply rate limiting and run resolvers with redundancy and capacity. Registrar accounts are protected with locks and multifactor authentication.
+      implementation_considerations:
+        - Automate DNSSEC key management
+        - Restrict recursive service to customer address space
+        - Distribute resolvers across sites
+      roles:
+        - DNS engineering
+        - Security
+        - Domain registrar account owners
+      evidence:
+        - DNSSEC signing configuration
+        - Resolver access policies
+        - Registrar lock and authentication settings
+      verification:
+        - Validate signatures externally
+        - Test resolver access restrictions
+        - Monitor DNSSEC validation failures and key expiry
+      standards:
+        - NIST SP 800-81
+        - IETF DNSSEC specifications
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: DNSSEC does not encrypt queries and requires careful key management.
+      network_operations_note: Key rollovers and validation changes can cause widespread resolution failures if mishandled; schedule them carefully with monitoring and rollback plans.
+    sources: [nist-sp-800-81, ietf]
+    related:
+      - threat:dns-attacks
+      - technology:dns-infrastructure
+      - control:ddos-mitigation
+      - course:internet-routing-and-dns
+    last_verified: 2026-12-14
+
+  - slug: stir-shaken-call-authentication
+    name: STIR/SHAKEN call authentication
+    category: Routing and signaling protection
+    summary: A framework that lets the originating provider digitally sign caller ID information and lets the terminating provider verify it.
+    details:
+      csf_function: Protect
+      objective: Reduce caller ID spoofing and help identify sources of illegal robocalls.
+      threats_addressed: [robocalls-and-caller-id-spoofing]
+      description: Voice providers sign calls on their IP networks with an attestation level reflecting how well they know the caller and verify signatures on calls they receive. FCC rules implementing the TRACED Act require implementation and robocall mitigation programmes, with requirements extended over time to more types of provider.
+      implementation_considerations:
+        - Sign all eligible originated calls with accurate attestation
+        - Verify and display results to customers where appropriate
+        - Maintain Robocall Mitigation Database filings
+      roles:
+        - Voice engineering
+        - Regulatory affairs
+        - Fraud operations
+      evidence:
+        - Signing and verification configuration
+        - Robocall Mitigation Database filing
+        - Traceback response records
+      verification:
+        - Monitor attestation rates
+        - Review traceback responses
+        - Confirm the Robocall Mitigation Database filing is current
+      standards:
+        - IETF STIR RFCs 8224, 8225 and 8226
+        - ATIS SHAKEN framework (ATIS-1000074)
+        - FCC STIR/SHAKEN rules
+      limitations: STIR/SHAKEN works across IP interconnections; calls crossing non-IP segments may lose signatures.
+      network_operations_note: Changes to signing services must be highly available; failure must not block call completion, especially 911 calls, which are not subject to blocking.
+    sources: [fcc-stir-shaken, ietf, atis]
+    related:
+      - threat:robocalls-and-caller-id-spoofing
+      - technology:ims-and-voip
+      - "REGULATED_BY regulation:stir-shaken-traced-act"
+      - org:atis
+    last_verified: 2026-12-14
+
+  - slug: sim-swap-and-port-out-protection
+    name: SIM swap and port-out protection
+    category: Identity security
+    summary: Strong customer verification and safeguards before moving a phone number to a new SIM or another provider.
+    details:
+      csf_function: Protect
+      objective: Prevent criminals from hijacking customers' phone numbers.
+      threats_addressed: [sim-swapping-and-account-takeover, insider-threats]
+      description: Providers require secure authentication for SIM changes and port-outs, offer account locks and PINs, notify customers of requests, and restrict and monitor employee ability to perform changes. FCC rules adopted in 2023 set requirements; current compliance status must be re-verified.
+      implementation_considerations:
+        - Avoid authentication based on information easily found or stolen
+        - Notify customers immediately of SIM change and port requests
+        - Apply extra checks to high-risk changes
+      roles:
+        - Customer care and retail operations
+        - Fraud operations
+        - Regulatory affairs
+      evidence:
+        - Authentication procedures
+        - Notification logs
+        - Employee override approvals and audit records
+      verification:
+        - Test verification steps
+        - Review fraud metrics
+        - Review employee activity for unusual volumes of SIM changes
+      standards:
+        - FCC CPNI rules and SIM change protections
+        - NIST Cybersecurity Framework 2.0
+        - CISA guidance on phishing-resistant multifactor authentication
+      limitations: Determined social engineering and insider collusion may still succeed.
+      network_operations_note: Protections must allow genuine customers with lost or damaged phones to regain service quickly, especially in emergencies.
+    sources: [fcc, nist-csf-2]
+    related:
+      - threat:sim-swapping-and-account-takeover
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+      - control:behavioral-analytics
+      - segment:wireless
+    last_verified: 2026-12-14
+
+  - slug: secure-configuration-management
+    name: Secure configuration baselines
+    category: Network protection
+    summary: Defining and enforcing hardened configuration standards for each type of network element and system.
+    details:
+      csf_function: Protect
+      objective: Ensure devices are deployed and kept in a secure state.
+      threats_addressed: [misconfiguration, edge-device-exploitation, cloud-and-virtualization-risks]
+      description: Secure baselines specify settings such as disabled services, logging, authentication, and encryption. Automated checks compare devices to baselines, and templates make new deployments secure by default.
+      implementation_considerations:
+        - Base standards on vendor and government guidance
+        - Automate compliance checking
+        - Apply baselines to virtualised and cloud resources
+      roles:
+        - Network engineering
+        - Security architecture
+        - Cloud platform engineering
+      evidence:
+        - Baseline documents
+        - Compliance reports
+        - Device templates used for new deployments
+      verification:
+        - Audit devices against baselines
+        - Track remediation of deviations
+        - Confirm new deployments start from approved templates
+      standards:
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - NIST SP 800-53 Rev. 5
+        - NIST SP 1800-33 5G Cybersecurity (for virtualised functions)
+      limitations: Baselines need regular updates as software and threats change.
+      network_operations_note: Apply baseline remediations through change control with testing, especially for core elements, so security fixes do not cause outages.
+    sources: [cisa-comms-hardening, nist-sp-800-53]
+    related:
+      - control:configuration-management
+      - threat:misconfiguration
+      - control:management-plane-hardening
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: risk-based-patch-management
+    name: Risk-based patch management
+    category: Vulnerability management
+    summary: Applying security updates in priority order based on exploitation, exposure and criticality, with testing appropriate to network equipment.
+    details:
+      csf_function: Protect
+      objective: Close vulnerabilities quickly where risk is highest without destabilising the network.
+      threats_addressed: [edge-device-exploitation, ransomware, state-sponsored-intrusion]
+      description: Patch management prioritises known exploited and internet-facing vulnerabilities, tests updates in labs, deploys in stages and applies mitigations when patches are not yet possible.
+      implementation_considerations:
+        - Set remediation timeframes by severity and exposure
+        - Maintain lab environments for testing
+        - Use mitigations when patching must wait
+      roles:
+        - Network engineering
+        - Security operations
+        - Change management
+      evidence:
+        - Patch records
+        - Test results
+        - Records of mitigations applied when patching was deferred
+      verification:
+        - Measure time to patch
+        - Check KEV remediation status
+        - Confirm redundant elements were not patched simultaneously
+      standards:
+        - CISA Known Exploited Vulnerabilities catalog
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5 (flaw remediation)
+      limitations: Some network elements require reboots or service interruption to patch.
+      network_operations_note: Schedule patches in maintenance windows with traffic rerouted around the element being updated and rollback ready; never patch redundant pairs at the same time.
+    sources: [cisa-kev, cisa-cpg]
+    related:
+      - control:vulnerability-management
+      - threat:edge-device-exploitation
+      - safety:change-management-and-maintenance-windows
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14
+
+  - slug: secure-backups
+    name: Secure backups
+    category: Data protection
+    summary: Regular, protected backups of configurations, systems and data needed to restore services.
+    details:
+      csf_function: Protect
+      objective: Make sure critical systems and configurations can be restored after loss or compromise.
+      threats_addressed: [ransomware, misconfiguration, state-sponsored-intrusion]
+      description: Backups cover network element configurations, OSS/BSS data, management systems and directory services. They are encrypted, access-controlled and kept separate from production credentials.
+      implementation_considerations:
+        - Back up network configurations automatically
+        - Separate backup credentials from production
+        - Protect backup integrity
+      roles:
+        - IT operations
+        - Network engineering
+        - Security
+      evidence:
+        - Backup schedules and logs
+        - Access controls
+        - Backup encryption settings
+      verification:
+        - Confirm backups succeed
+        - Test integrity
+        - Confirm backup credentials differ from production administrator credentials
+      standards:
+        - CISA #StopRansomware Guide
+        - NIST SP 800-53 Rev. 5 (system backup)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Backups do not help if they are compromised or never tested.
+      network_operations_note: Schedule backup jobs to minimise load on network elements and management systems during peak periods.
+    sources: [cisa-stopransomware, nist-sp-800-53]
+    related:
+      - control:offline-backups
+      - control:restoration-testing
+      - threat:ransomware
+      - control:business-continuity
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: zero-trust-architecture
+    name: Zero trust architecture
+    category: Network protection
+    summary: Designing access so that no user, device or system is trusted just because of where it sits on the network, and every request is verified.
+    details:
+      csf_function: Protect
+      objective: Reduce reliance on perimeter defences and limit lateral movement.
+      threats_addressed: [state-sponsored-intrusion, cloud-and-virtualization-risks, credential-compromise, insider-threats]
+      description: Zero trust uses strong identity, device health checks, fine-grained authorisation and continuous monitoring for access to applications, management systems and network functions, including service-to-service communication in cloud-native cores.
+      implementation_considerations:
+        - Start with management access and high-value systems
+        - Apply to cloud-native network functions
+        - Plan incremental adoption
+      roles:
+        - Security architecture
+        - Identity and access management
+        - Network engineering
+      evidence:
+        - Zero trust roadmap
+        - Policy definitions
+        - Inventory of resources protected by policy enforcement points
+      verification:
+        - Test access decisions
+        - Review policy coverage
+        - Confirm service-to-service communication in cloud-native functions is authenticated
+      standards:
+        - NIST SP 800-207 Zero Trust Architecture
+        - NIST SP 1800-33 5G Cybersecurity
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+      limitations: Zero trust is a long-term journey; legacy systems may not support it.
+      network_operations_note: Ensure policy decision points are resilient so that their failure does not block critical operations or emergency access.
+    sources: [nist-sp-800-207, nist-sp-1800-33]
+    related:
+      - control:network-segmentation
+      - control:least-privilege
+      - technology:cloud-native-network-functions
+      - threat:state-sponsored-intrusion
+    last_verified: 2026-12-14
+
+  - slug: timing-resilience
+    name: Timing resilience
+    category: Network protection
+    summary: Ensuring networks keep accurate time even if satellite timing sources are disrupted.
+    details:
+      csf_function: Protect
+      objective: Protect services that depend on precise timing from GNSS disruption.
+      threats_addressed: [gnss-jamming-and-spoofing, rf-interference-and-jamming]
+      description: Timing resilience combines multiple time sources, holdover oscillators, terrestrial timing distribution and monitoring of source integrity, guided by the NIST Foundational PNT Profile.
+      implementation_considerations:
+        - Map timing dependencies
+        - Provide terrestrial alternatives
+        - Monitor GNSS signal integrity
+      roles:
+        - Network synchronisation engineering
+        - Network operations
+        - Radio access engineering
+      evidence:
+        - Timing architecture
+        - Holdover test results
+        - Timing dependency map
+      verification:
+        - Test performance without GNSS
+        - Monitor alarms
+        - Confirm alarms for time source divergence are monitored
+      standards:
+        - NIST IR 8323 Rev. 1 Foundational PNT Profile
+        - ITU-T synchronisation recommendations
+        - GPS.gov resilience resources
+      limitations: Holdover time is finite; extended disruptions require terrestrial sources.
+      network_operations_note: Test failover between timing sources in controlled conditions to avoid inducing synchronisation errors in live traffic.
+    sources: [nist-ir-8323, itu-t, gps-gov]
+    related:
+      - threat:gnss-jamming-and-spoofing
+      - technology:timing-and-synchronization
+      - material:timing-signals-gnss
+      - band:gnss-l-band
+    last_verified: 2026-12-14
+
+  - slug: lawful-intercept-protection
+    name: Lawful intercept system protection
+    category: Data protection
+    summary: Strict security for systems used to assist law enforcement under CALEA and court orders.
+    details:
+      csf_function: Protect
+      objective: Prevent unauthorised access to lawful intercept capabilities and associated data.
+      threats_addressed: [state-sponsored-intrusion, insider-threats]
+      description: Protection includes isolation, strong authentication, least privilege, separation of duties, logging and monitoring. Public statements by U.S. agencies in 2024 described PRC-affiliated actors copying information subject to U.S. law enforcement requests.
+      implementation_considerations:
+        - Isolate lawful intercept systems from other networks
+        - Require multiple approvals for configuration changes
+        - Monitor all access closely
+      roles:
+        - Lawful assistance team
+        - Security
+        - Legal
+      evidence:
+        - Access control records
+        - Audit logs
+        - Change approvals with multiple sign-offs
+      verification:
+        - Review access logs
+        - Test isolation
+        - Confirm accounts with access are reviewed frequently and justified
+      standards:
+        - CALEA requirements
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - NIST SP 800-53 Rev. 5 (access control and audit)
+      limitations: Highly sensitive systems require specialised expertise and strict confidentiality.
+      network_operations_note: Changes to lawful intercept systems require careful coordination to maintain legal obligations while improving security.
+    sources: [cisa-comms-hardening, fcc]
+    related:
+      - technology:lawful-intercept-systems
+      - threat:state-sponsored-intrusion
+      - "REGULATED_BY regulation:calea"
+      - incident:salt-typhoon-2024
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Monitoring and detection
+  - slug: centralized-security-logging
+    name: Centralised security logging
+    category: Monitoring and detection
+    summary: Collecting security-relevant logs from network devices, management systems, servers and cloud platforms into a protected central store where they can be searched, correlated and retained.
+    details:
+      csf_function: Detect
+      objective: Provide the visibility needed to detect intrusions into network infrastructure and to investigate incidents after the fact.
+      threats_addressed: [state-sponsored-intrusion, edge-device-exploitation, credential-compromise, insider-threats, ransomware]
+      description: Logs from routers, switches, firewalls, authentication servers, privileged access tools, OSS/BSS platforms and cloud control planes are forwarded securely to a central platform. Retention is long enough to investigate slow, stealthy intrusions, and logs are protected from tampering. Public guidance responding to PRC-affiliated activity against telecommunications providers places strong emphasis on this kind of visibility for network devices, not only servers.
+      implementation_considerations:
+        - Prioritise logs from network device management activity, authentication and configuration changes
+        - Forward logs over protected management paths and synchronise time sources across devices
+        - Set retention to support long-running investigations, consistent with privacy and legal requirements
+        - Store logs where an intruder with network administrator access cannot alter them
+      roles:
+        - Security operations centre
+        - Network engineering
+        - IT operations
+        - Privacy and legal
+      evidence:
+        - Log source inventory with coverage of critical device types
+        - Retention settings
+        - Records of log pipeline health checks
+      verification:
+        - Compare the log source list against the asset inventory to find gaps
+        - Confirm that a test configuration change on a network device appears centrally within the expected time
+        - Check that retention matches the documented requirement
+      standards:
+        - CISA Enhanced Visibility and Hardening Guidance for Communications Infrastructure
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5 (audit and accountability)
+      limitations: Logging produces value only when someone reviews and correlates it; volume can overwhelm teams without careful prioritisation, and some legacy devices log very little.
+      network_operations_note: Increase logging levels on network elements gradually and watch CPU and memory, since verbose logging on busy routers can affect forwarding performance; avoid enabling debug-level logging on production equipment outside controlled troubleshooting.
+    sources: [cisa-comms-hardening, cisa-cpg, nist-sp-800-53]
+    related:
+      - threat:state-sponsored-intrusion
+      - control:security-operations
+      - control:behavioral-analytics
+      - control:management-plane-hardening
+      - incident:salt-typhoon-2024
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-sp-800-53"
+    last_verified: 2026-12-14
+
+  - slug: network-traffic-monitoring
+    name: Network traffic monitoring
+    category: Monitoring and detection
+    summary: Observing traffic volumes, flows and performance across the network to detect attacks, interference, failures and unusual behaviour.
+    details:
+      csf_function: Detect
+      objective: Spot abnormal traffic and service degradation quickly enough to respond before customers are badly affected.
+      threats_addressed: [ddos-attacks, state-sponsored-intrusion, rf-interference-and-jamming, gnss-jamming-and-spoofing, edge-device-exploitation]
+      description: Providers combine flow telemetry, performance counters, radio key performance indicators and timing alarms to build baselines and alert on deviations. Security-focused monitoring watches management-network traffic and flows between zones, while network operations monitoring watches capacity, interference and synchronisation.
+      implementation_considerations:
+        - Establish baselines for normal traffic by link, service and time of day
+        - Monitor management networks and zone boundaries as well as customer traffic
+        - Bring radio interference and timing alarms into the same view as traffic alerts
+        - Integrate monitoring with DDoS mitigation triggers
+      roles:
+        - Network operations centre
+        - Security operations centre
+        - Radio and transport engineering
+      evidence:
+        - Monitoring coverage map at an internal level of detail
+        - Alert definitions and thresholds
+        - Records of alerts investigated
+      verification:
+        - Review whether past incidents were detected by monitoring or by customers first
+        - Test alert thresholds against simulated traffic changes in a lab
+        - Check that new network segments are added to monitoring
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect - continuous monitoring)
+        - NIST SP 800-189 (DDoS detection)
+        - CSRIC best practices on network monitoring
+      limitations: Encrypted traffic limits what can be inspected, and monitoring at very high data rates relies on sampling that can miss low-volume activity.
+      network_operations_note: Use passive collection such as flow export and mirrored traffic where possible; collection must never sit in-line in a way that can drop production or emergency traffic if the monitoring system fails.
+    sources: [nist-csf-2, nist-sp-800-189, fcc-csric-best-practices]
+    related:
+      - threat:ddos-attacks
+      - control:ddos-mitigation
+      - control:security-operations
+      - facility:network-operations-centers
+      - safety:alarm-and-event-management
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: routing-monitoring
+    name: Routing monitoring
+    category: Monitoring and detection
+    summary: Watching how the provider's address space and routes appear across the global Internet and inside its own network, so hijacks, leaks and routing errors are detected quickly.
+    details:
+      csf_function: Detect
+      objective: Detect unexpected route announcements, path changes and routing instability affecting the provider or its customers.
+      threats_addressed: [bgp-hijacking-and-route-leaks, misconfiguration, ddos-attacks]
+      description: Routing monitoring uses external vantage points and route collectors, internal BGP telemetry and RPKI validation results to alert on new origins for owned prefixes, more-specific announcements, unexpected path changes and sudden shifts in route counts. Alerts feed directly to network operations with documented response procedures.
+      implementation_considerations:
+        - Register all owned and customer prefixes with external monitoring services
+        - Alert on RPKI-invalid announcements involving owned address space
+        - Monitor internal routing tables for unexpected withdrawals during changes
+        - Maintain operator contact information to act on alerts quickly
+      roles:
+        - IP engineering
+        - Network operations centre
+        - Peering coordinators
+      evidence:
+        - Monitored prefix list
+        - Alert history and response records
+        - Response procedure for routing incidents
+      verification:
+        - Confirm all prefixes are monitored, including newly allocated ones
+        - Review time from alert to response in recent events
+        - Exercise the routing incident procedure periodically
+      standards:
+        - NIST SP 800-189
+        - MANRS actions (coordination and global validation)
+        - CSRIC best practices on routing security
+      limitations: Monitoring detects problems but cannot by itself stop another network from announcing routes; resolution depends on cooperation from others.
+      network_operations_note: Automated responses to routing alerts, such as announcing more-specific routes, should be limited to well-tested scenarios with human approval, because hasty routing changes can worsen an outage.
+    sources: [nist-sp-800-189, manrs, fcc-csric-best-practices]
+    related:
+      - threat:bgp-hijacking-and-route-leaks
+      - control:rpki-route-origin-validation
+      - control:bgp-route-filtering
+      - technology:bgp-interdomain-routing
+      - incident:facebook-bgp-outage-2021
+      - "GUIDED_BY regulation:nist-sp-800-189"
+    last_verified: 2026-12-14
+
+  - slug: signaling-monitoring
+    name: Signaling monitoring
+    category: Monitoring and detection
+    summary: Analysing SS7, Diameter and 5G signaling traffic to detect abuse such as unusual location queries, interception attempts and fraud.
+    details:
+      csf_function: Detect
+      objective: Identify signaling abuse that gets past filtering, and provide evidence to tune signaling firewalls.
+      threats_addressed: [signaling-protocol-abuse, sim-swapping-and-account-takeover, robocalls-and-caller-id-spoofing]
+      description: Signaling monitoring baselines normal message patterns from each interconnect partner, flags suspicious message sequences and volumes, and correlates events with subscriber activity. Findings are shared with roaming partners and industry groups to address abusive sources.
+      implementation_considerations:
+        - Cover all interconnect points, including roaming hubs
+        - Correlate signaling anomalies with fraud and customer complaint data
+        - Retain signaling records consistent with privacy and legal requirements
+        - Share sanitised indicators with industry
+      roles:
+        - Core network security team
+        - Fraud operations
+        - Roaming and interconnect management
+      evidence:
+        - Monitoring coverage of interconnects
+        - Alert and investigation records
+        - Records of indicators shared
+      verification:
+        - Check coverage of new interconnects
+        - Review whether alerts lead to filter updates
+        - Measure false positive rates
+      standards:
+        - GSMA FS-series signaling security guidelines
+        - CSRIC reports on signaling security
+        - MITRE FiGHT (5G Hierarchy of Threats)
+      limitations: Distinguishing abuse from unusual but legitimate roaming behaviour is difficult, and signaling records contain sensitive subscriber data requiring strict handling.
+      network_operations_note: Use passive taps or copies of signaling traffic so monitoring never adds latency or failure points to call setup, roaming or emergency call signaling.
+    sources: [gsma, csric, mitre-fight]
+    related:
+      - threat:signaling-protocol-abuse
+      - control:signaling-firewalls
+      - technology:ss7-signaling
+      - technology:diameter-signaling
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+    last_verified: 2026-12-14
+
+  - slug: security-operations
+    name: Security operations
+    category: Monitoring and detection
+    summary: A team and process - in-house, outsourced or hybrid - that monitors security alerts, investigates suspicious activity and coordinates response around the clock.
+    details:
+      csf_function: Detect
+      objective: Turn telemetry into timely detection and action on security threats.
+      threats_addressed: [state-sponsored-intrusion, ransomware, edge-device-exploitation, credential-compromise, ddos-attacks]
+      description: A security operations centre triages alerts, hunts for threats using intelligence and advisories, and escalates incidents. For communications providers it works closely with the network operations centre, because many security events show up first as network anomalies and many responses require network changes.
+      implementation_considerations:
+        - Define joint procedures between security and network operations centres
+        - Use threat hunting informed by government advisories
+        - Measure detection and response times
+        - Use managed security services where in-house staffing is limited, with clear responsibilities
+      roles:
+        - Security operations centre analysts and leads
+        - Network operations centre
+        - Threat intelligence
+        - Managed security service provider where used
+      evidence:
+        - Operating procedures and playbooks
+        - Alert metrics
+        - Threat hunting reports
+      verification:
+        - Review metrics for time to detect and respond
+        - Test escalation paths in exercises
+        - Sample alert handling for quality
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect and Respond)
+        - NIST SP 800-61 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Security operations depend on skilled staff, good telemetry and well-tuned detections; alert fatigue is common.
+      network_operations_note: Security analysts should not make changes to production network elements directly; containment actions are coordinated through the network operations centre so that service impacts are assessed first.
+    sources: [nist-csf-2, nist-sp-800-61, cisa-cpg]
+    related:
+      - control:centralized-security-logging
+      - control:incident-escalation
+      - category:managed-security-services
+      - facility:network-operations-centers
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-14
+
+  - slug: behavioral-analytics
+    name: Behavioural analytics
+    category: Monitoring and detection
+    summary: Using patterns of normal behaviour by users, accounts, customers and traffic to detect unusual activity that may indicate compromise, fraud or misuse.
+    details:
+      csf_function: Detect
+      objective: Detect threats that look like legitimate activity, such as stolen credentials, insider misuse, fraud and illegal robocall campaigns.
+      threats_addressed: [insider-threats, credential-compromise, sim-swapping-and-account-takeover, robocalls-and-caller-id-spoofing]
+      description: Analytics flag unusual login patterns, administrators accessing devices they normally do not, employees performing many SIM changes, and calling patterns typical of illegal robocalls. Alerts are investigated by security, fraud or care teams as appropriate.
+      implementation_considerations:
+        - Start with high-value use cases such as privileged access and SIM changes
+        - Tune models to reduce false positives
+        - Respect privacy and employee monitoring rules
+        - Document how alerts are investigated and by whom
+      roles:
+        - Security operations
+        - Fraud operations
+        - Privacy and legal
+        - Human resources for insider cases
+      evidence:
+        - Use case definitions
+        - Alert and investigation records
+        - Privacy assessments
+      verification:
+        - Review detection of past fraud and misuse cases
+        - Measure false positive rates
+        - Confirm privacy review was completed
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect)
+        - NIST SP 800-53 Rev. 5 (system monitoring)
+        - FCC rules on call blocking and redress (for robocall analytics)
+      limitations: Analytics produce probabilities, not proof; investigation and human judgement remain essential, and models must be retuned as behaviour changes.
+      network_operations_note: Automated blocking based on analytics, such as call blocking, must offer redress for wrongly blocked parties and must never block 911 or other emergency calls.
+    sources: [nist-csf-2, nist-sp-800-53, fcc-stir-shaken]
+    related:
+      - threat:insider-threats
+      - threat:sim-swapping-and-account-takeover
+      - threat:robocalls-and-caller-id-spoofing
+      - control:centralized-security-logging
+      - technology:ai-network-automation
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Incident response
+  - slug: incident-response-plans
+    name: Incident response plans
+    category: Incident response
+    summary: Documented, exercised plans for handling cybersecurity incidents, integrated with network outage management and emergency procedures.
+    details:
+      csf_function: Respond
+      objective: Respond to incidents quickly, consistently and with minimal harm to customers and services.
+      threats_addressed: [ransomware, state-sponsored-intrusion, ddos-attacks, supply-chain-compromise, edge-device-exploitation]
+      description: Plans define incident classification, roles, escalation, containment strategies, evidence handling, communications and regulatory reporting. Playbooks address scenarios such as ransomware in business systems, intrusion into network infrastructure, DDoS, routing incidents and supplier compromise. They align with the network operations centre's outage procedures.
+      implementation_considerations:
+        - Classify incidents by impact on service, emergency communications, customers and data
+        - Include playbooks for the main threat scenarios
+        - Integrate regulatory reporting steps, such as FCC outage reporting and CPNI breach notification
+        - Keep printed or offline copies for use when systems are unavailable
+      roles:
+        - Incident response lead
+        - Network operations centre
+        - Legal, regulatory and communications teams
+        - Executive leadership
+      evidence:
+        - Approved plan and playbooks
+        - Exercise records
+        - Post-incident reviews
+      verification:
+        - Exercise the plan at least annually
+        - Confirm contacts and playbooks are current
+        - Check that lessons from incidents are incorporated
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - CISA #StopRansomware Guide
+        - NIST Cybersecurity Framework 2.0 (Respond)
+      limitations: Plans must be practised; an unexercised plan often fails under pressure.
+      network_operations_note: Containment steps in plans should state their expected service impact and require network operations agreement before execution, with explicit protection of 911 and priority services traffic.
+    sources: [nist-sp-800-61, cisa-stopransomware, nist-csf-2]
+    related:
+      - control:incident-response-ownership
+      - control:incident-escalation
+      - control:communications-planning
+      - threat:ransomware
+      - "REGULATED_BY regulation:fcc-part-4-outage-reporting"
+      - "GUIDED_BY regulation:circia"
+    last_verified: 2026-12-14
+
+  - slug: incident-escalation
+    name: Incident escalation and reporting
+    category: Incident response
+    summary: Clear paths for escalating incidents internally and for reporting them to regulators, government partners, law enforcement and customers within required timeframes.
+    details:
+      csf_function: Respond
+      objective: Ensure the right people know about incidents quickly and that external obligations are met.
+      threats_addressed: [ransomware, state-sponsored-intrusion, phishing, misconfiguration]
+      description: Escalation criteria trigger notification of leadership, legal and regulatory teams. External reporting may include FCC Network Outage Reporting System filings for qualifying outages, CPNI breach notifications, voluntary or required reports to CISA and the FBI, and notifications to affected customers such as public safety answering points. CIRCIA reporting requirements depend on CISA's final rule, whose status must be re-verified.
+      implementation_considerations:
+        - Document thresholds and timeframes for each reporting obligation
+        - Maintain current contacts for regulators and government partners
+        - Assign owners for each type of report
+        - Provide templates for initial and follow-up reports
+      roles:
+        - Incident response lead
+        - Regulatory affairs
+        - Legal
+        - Customer communications
+      evidence:
+        - Escalation matrix
+        - Reporting templates
+        - Records of past reports and timeliness
+      verification:
+        - Test escalation in exercises
+        - Review timeliness of past reports
+        - Confirm contacts are current
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - FCC network outage reporting rules (47 CFR Part 4)
+        - FCC CPNI breach notification rules
+      limitations: Regulatory requirements change and overlap; the escalation matrix needs regular legal review.
+      network_operations_note: Outage reports include 911 special facility notification duties; escalation procedures should ensure PSAPs are informed promptly of outages affecting them.
+    sources: [nist-sp-800-61, fcc-part4-nors, fcc]
+    related:
+      - control:incident-response-plans
+      - "REGULATED_BY regulation:fcc-part-4-outage-reporting"
+      - "GUIDED_BY regulation:circia"
+      - "REGULATED_BY regulation:fcc-cpni-rules"
+      - safety:outage-reporting-and-analysis
+    last_verified: 2026-12-14
+
+  - slug: ddos-mitigation
+    name: DDoS mitigation
+    category: Incident response
+    summary: Capabilities and procedures to absorb, filter or divert denial-of-service attacks so that services stay available.
+    details:
+      csf_function: Respond
+      objective: Restore and maintain service availability during DDoS attacks.
+      threats_addressed: [ddos-attacks, dns-attacks]
+      description: Mitigation combines network capacity, on-premise and cloud scrubbing services, traffic filtering, rate limiting and upstream cooperation. Playbooks define when and how mitigation is triggered and how critical traffic is protected.
+      implementation_considerations:
+        - Establish mitigation contracts and test activation
+        - Define triggers and authority to divert traffic
+        - Protect DNS and other critical services specifically
+        - Coordinate with upstream providers and peers
+      roles:
+        - Network operations centre
+        - Security operations
+        - IP engineering
+      evidence:
+        - Mitigation playbooks
+        - Contracts and service levels
+        - Activation test records
+      verification:
+        - Test mitigation activation periodically
+        - Review performance in past attacks
+        - Confirm contact details for upstream providers are current
+      standards:
+        - NIST SP 800-189
+        - CSRIC best practices on DDoS
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Very large attacks can exceed available capacity, and filtering may affect legitimate traffic.
+      network_operations_note: Mitigation should be designed so that emergency and priority traffic is preserved and so that diverting traffic to scrubbing does not create new single points of failure.
+    sources: [nist-sp-800-189, fcc-csric-best-practices]
+    related:
+      - threat:ddos-attacks
+      - control:network-traffic-monitoring
+      - control:dnssec-and-resolver-protection
+      - incident:dyn-ddos-2016
+      - "GUIDED_BY regulation:nist-sp-800-189"
+    last_verified: 2026-12-14
+
+  - slug: communications-planning
+    name: Crisis communications planning
+    category: Incident response
+    summary: Planning how the provider communicates with customers, public safety, regulators, partners and the public during incidents and outages.
+    details:
+      csf_function: Respond
+      objective: Provide timely, accurate and consistent information during incidents, including to customers who rely on the network for emergency communications.
+      threats_addressed: [ransomware, state-sponsored-intrusion, severe-weather-and-natural-hazards, misconfiguration]
+      description: Communications plans define spokespeople, approval processes, channels, templates and audiences. They address the challenge that normal communication channels may themselves be affected and include alternative methods for reaching critical customers and authorities.
+      implementation_considerations:
+        - Pre-approve templates for common scenarios
+        - Maintain alternate communication channels
+        - Coordinate messages with government partners during major events
+        - Include accessibility and multilingual considerations
+      roles:
+        - Corporate communications
+        - Customer care
+        - Regulatory affairs
+        - Incident response lead
+      evidence:
+        - Communications plan
+        - Templates
+        - Contact lists
+      verification:
+        - Exercise communications in incident drills
+        - Review messaging after real events
+        - Test alternate channels
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - ISO 22301
+        - NIST Cybersecurity Framework 2.0 (Respond - incident communication)
+      limitations: Communication during incidents is constrained by uncertainty and legal considerations.
+      network_operations_note: Customer messages should include guidance on reaching emergency services during outages, such as alternative methods to contact 911.
+    sources: [nist-sp-800-61, iso-22301, fcc-911]
+    related:
+      - guidance:crisis-communications
+      - control:incident-response-plans
+      - control:incident-escalation
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-14
+
+  # ---------------------------------------------------------------- Recovery
+  - slug: business-continuity
+    name: Business continuity and network resilience planning
+    category: Recovery
+    summary: Plans and capabilities to keep critical services running, or restore them quickly, after disasters, attacks and major failures.
+    details:
+      csf_function: Recover
+      objective: Maintain essential communications services during disruptive events.
+      threats_addressed: [severe-weather-and-natural-hazards, power-dependency-failures, physical-attacks-and-cable-damage, ransomware]
+      description: Continuity planning uses business impact analysis to set recovery objectives, builds redundancy and diversity into networks, maintains backup power, deployable assets and spares, and arranges mutual aid and roaming agreements. Plans address priority restoration for emergency services and Telecommunications Service Priority circuits.
+      implementation_considerations:
+        - Define recovery objectives for critical services
+        - Ensure geographic and route diversity for critical traffic
+        - Maintain deployable equipment and spares
+        - Coordinate with emergency management and other utilities
+      roles:
+        - Business continuity manager
+        - Network engineering and operations
+        - Emergency management liaison
+      evidence:
+        - Business impact analysis
+        - Continuity plans
+        - Mutual aid agreements
+      verification:
+        - Exercise plans regularly
+        - Review performance in real events
+        - Confirm deployable assets are ready
+      standards:
+        - ISO 22301
+        - CSRIC best practices
+        - NIST Cybersecurity Framework 2.0 (Recover)
+      limitations: Some events exceed planned capacity, and continuity depends on other sectors such as power and transportation.
+      network_operations_note: Continuity investments should be prioritised by criticality and coordinated with restoration priority programmes, and tested without unnecessarily interrupting live service.
+    sources: [iso-22301, fcc-csric-best-practices, nist-csf-2, cisa-priority-services]
+    related:
+      - guidance:continuity-of-operations
+      - safety:redundancy-and-diversity
+      - safety:backup-power
+      - threat:severe-weather-and-natural-hazards
+      - "GUIDED_BY regulation:iso-22301"
+      - "REGULATED_BY regulation:mandatory-disaster-response-initiative"
+    last_verified: 2026-12-14
+
+  - slug: restoration-testing
+    name: Restoration testing
+    category: Recovery
+    summary: Regularly testing that backups, failover systems and backup power actually work as intended.
+    details:
+      csf_function: Recover
+      objective: Gain confidence that recovery capabilities will work when needed.
+      threats_addressed: [ransomware, power-dependency-failures, misconfiguration]
+      description: Testing includes restoring systems from backups, failing over between redundant network elements and sites, running generators under load and verifying that restored systems function correctly.
+      implementation_considerations:
+        - Test on a schedule and after major changes
+        - Include restoration of management and support systems
+        - Record results and fix failures
+      roles:
+        - IT operations
+        - Network engineering
+        - Facilities
+      evidence:
+        - Test plans and results
+        - Remediation tracking
+        - Generator load test records
+      verification:
+        - Review test frequency and coverage
+        - Confirm failures are remediated
+        - Measure restore times against objectives
+      standards:
+        - CISA #StopRansomware Guide
+        - ISO 22301
+        - NIST SP 800-53 Rev. 5 (contingency plan testing)
+      limitations: Tests may not capture all real-world conditions.
+      network_operations_note: Failover tests on production networks should be scheduled in maintenance windows with rollback plans and notification to operations, and must not reduce redundancy for 911 traffic without safeguards.
+    sources: [cisa-stopransomware, iso-22301]
+    related:
+      - control:secure-backups
+      - control:offline-backups
+      - safety:backup-power
+      - threat:ransomware
+    last_verified: 2026-12-14
+
+  - slug: recovery-exercises
+    name: Recovery exercises
+    category: Recovery
+    summary: Exercises that rehearse recovery from major incidents and disasters with internal teams and external partners.
+    details:
+      csf_function: Recover
+      objective: Build skill, coordination and confidence for recovery operations.
+      threats_addressed: [ransomware, severe-weather-and-natural-hazards, state-sponsored-intrusion, physical-attacks-and-cable-damage]
+      description: Exercises range from tabletop discussions to full-scale drills, covering scenarios such as ransomware, nationwide outages, hurricanes and cable cuts. They involve operations, security, leadership, and where appropriate government partners and other providers.
+      implementation_considerations:
+        - Choose scenarios informed by real incidents
+        - Include external partners such as emergency management
+        - Track actions to completion
+      roles:
+        - Business continuity manager
+        - Incident response lead
+        - Operations and security teams
+      evidence:
+        - Exercise plans and reports
+        - Action trackers
+        - Attendance records
+      verification:
+        - Confirm exercises occur at planned frequency
+        - Check actions are closed
+        - Review participation of key roles
+      standards:
+        - ISO 22301
+        - NIST SP 800-61 Rev. 3
+        - CISA emergency communications exercise resources
+      limitations: Exercises take time and resources and can be scripted too narrowly.
+      network_operations_note: Exercises should be designed so that drills do not affect live service; any live components require operations approval and safeguards.
+    sources: [iso-22301, nist-sp-800-61, cisa-ecd]
+    related:
+      - guidance:drills-and-exercises
+      - control:incident-response-plans
+      - control:business-continuity
+      - "GUIDED_BY regulation:iso-22301"
+    last_verified: 2026-12-14
+
+  - slug: offline-backups
+    name: Offline and immutable backups
+    category: Recovery
+    summary: Backups that are disconnected from networks or cannot be altered, so attackers cannot destroy them.
+    details:
+      csf_function: Recover
+      objective: Ensure a clean copy of critical systems and configurations survives a destructive attack.
+      threats_addressed: [ransomware, state-sponsored-intrusion, insider-threats]
+      description: Offline or immutable backups cover critical network configurations, golden images of network elements, OSS/BSS data and identity systems. Access is tightly controlled and separate from normal administration.
+      implementation_considerations:
+        - Identify systems essential for restoration
+        - Use immutability features or physical separation
+        - Separate administrative credentials
+      roles:
+        - IT operations
+        - Network engineering
+        - Security
+      evidence:
+        - Backup scope list
+        - Storage description
+        - Restore test records from offline copies
+      verification:
+        - Test restores from offline copies
+        - Confirm separation of credentials
+        - Review scope against critical systems
+      standards:
+        - CISA #StopRansomware Guide
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-53 Rev. 5 (system backup)
+      limitations: Offline backups may be less current and slower to restore.
+      network_operations_note: Include golden images and configurations for network elements so that devices can be rebuilt to known-good states without depending on compromised management systems.
+    sources: [cisa-stopransomware, cisa-cpg]
+    related:
+      - control:secure-backups
+      - control:restoration-testing
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-14

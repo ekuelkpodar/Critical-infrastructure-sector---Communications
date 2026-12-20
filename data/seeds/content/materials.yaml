@@ -1,0 +1,202 @@
+# Critical inputs and components for the Communications Sector (supply chain / raw materials module).
+# Category-level, educational descriptions only; no statistics are stated here - quantitative data
+# belongs in statistical_observations with provenance. "Material" is used broadly: it covers physical
+# raw materials, components, and essential non-physical inputs such as spectrum, power, timing,
+# rights-of-way and skilled people.
+table: materials
+items:
+  - slug: radio-spectrum
+    name: Radio spectrum
+    category: Essential non-physical inputs
+    summary: The range of radio frequencies used to carry wireless signals. Spectrum is finite and shared, so governments license and coordinate its use.
+    details:
+      what_it_is: Electromagnetic frequencies, from very low frequencies to millimetre waves, that can carry information by radio. In the United States the FCC manages non-federal use and NTIA manages federal use; internationally the ITU Radio Regulations coordinate allocations.
+      role_in_communications_sector: Every wireless, satellite, broadcast and public safety radio service depends on access to suitable spectrum. Lower frequencies cover more distance; higher frequencies carry more data.
+      typical_sources: [FCC licenses including auctions, Unlicensed bands under FCC rules, Shared access frameworks such as CBRS, Federal assignments coordinated by NTIA, International coordination through the ITU]
+      dependent_systems: [Mobile networks, Broadcast radio and television, Satellite communications, Land mobile radio, Wi-Fi, GNSS timing and positioning]
+      resilience_considerations: Harmful interference and jamming can deny spectrum to users. Spectrum policy decisions about reallocation and sharing affect long-term capacity. Monitoring, interference resolution and diverse technologies reduce dependence on any single band.
+    sources: [fcc-allocations, ntia-spectrum-chart, itu-rr, applied-insight-editorial]
+    related: ["USED_IN segment:wireless", "USED_IN segment:broadcasting", "USED_IN segment:satellite", "category:spectrum-management-and-engineering", "threat:rf-interference-and-jamming", "band:c-band-3-7-ghz", "org:fcc", "org:ntia"]
+    last_verified: 2026-12-14
+
+  - slug: optical-fiber-glass
+    name: Optical fiber glass
+    category: Physical materials
+    summary: Ultra-pure silica glass drawn into hair-thin strands that carry light signals over long distances.
+    details:
+      what_it_is: High-purity fused silica with carefully controlled dopants, made into preforms and drawn into fiber, then coated and cabled.
+      role_in_communications_sector: Optical fiber is the transmission medium for backbone, metro, access, undersea and data center networks.
+      typical_sources: [Preform and fiber manufacturers, Cable manufacturers that buy fiber, Specialty fiber producers]
+      dependent_systems: [Fiber to the premises, Long-haul and metro transport, Submarine cables, Cell site backhaul, Data center interconnection]
+      resilience_considerations: Fiber demand from broadband programs and data centers can lengthen lead times. Preform manufacturing is concentrated among relatively few producers. Planning spares and diversified suppliers helps maintain repair capability.
+    sources: [ntia-bead, applied-insight-editorial]
+    related: ["USED_IN segment:wireline", "USED_IN segment:undersea-cables", "category:optical-fiber-and-cable-manufacturing", "technology:fiber-to-the-premises", "org:corning", "guidance:spares-and-inventory-buffers"]
+    last_verified: 2026-12-14
+
+  - slug: copper
+    name: Copper
+    category: Physical materials
+    summary: An electrically conductive metal used in telephone lines, coaxial cable, power systems, grounding and electronics.
+    details:
+      what_it_is: A widely traded base metal used in wire, cable, connectors and electronic components.
+      role_in_communications_sector: Copper carries legacy telephone and DSL service, coaxial cable signals and DC power, and is used throughout equipment and grounding systems.
+      typical_sources: [Domestic and imported refined copper, Wire and cable manufacturers, Recycled copper]
+      dependent_systems: [DSL and legacy voice, Hybrid fiber-coax, Power systems and grounding, Electronics]
+      resilience_considerations: Copper theft from communications plant causes outages and repair costs. Copper retirement reduces exposure over time but must be managed carefully. Prices follow global metals markets.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["USED_IN segment:wireline", "USED_IN segment:cable", "technology:dsl-copper-access", "guidance:copper-and-equipment-theft", "category:optical-fiber-and-cable-manufacturing"]
+    last_verified: 2026-12-14
+
+  - slug: semiconductors
+    name: Semiconductors
+    category: Components
+    summary: Integrated circuits - processors, memory, radio chips and optical components - at the heart of every network device.
+    details:
+      what_it_is: Chips made from silicon and compound semiconductors through complex fabrication processes, used for processing, memory, radio and power functions.
+      role_in_communications_sector: Routers, base stations, optical modules, handsets and customer equipment all rely on semiconductors.
+      typical_sources: [Global foundries and integrated device manufacturers, Specialist radio frequency chipmakers, Packaging and test facilities]
+      dependent_systems: [Radio access equipment, Core network servers, Optical transport, Customer devices]
+      resilience_considerations: Global chip shortages have shown how supply disruptions delay network builds. Concentration of advanced manufacturing in a few regions and export controls add risk; supply chain risk management and multi-sourcing help.
+    sources: [nist-sp-800-161, applied-insight-editorial]
+    related: ["category:communications-equipment-manufacturing", "threat:supply-chain-compromise", "PROTECTED_BY control:supply-chain-risk-management", "material:gallium-and-germanium", "org:qualcomm"]
+    last_verified: 2026-12-14
+
+  - slug: gallium-and-germanium
+    name: Gallium and germanium
+    category: Critical minerals
+    summary: Minor metals used in high-frequency and optical semiconductors, such as gallium nitride radio amplifiers and germanium in fiber optics and infrared components.
+    details:
+      what_it_is: Gallium is recovered mostly as a by-product of alumina and zinc processing; germanium is recovered mainly as a by-product of zinc processing and from coal fly ash. Both are listed by the U.S. government as critical minerals.
+      role_in_communications_sector: Gallium nitride and gallium arsenide are used in radio frequency amplifiers for base stations and satellites; germanium is used as a dopant in optical fiber and in some photonics components.
+      typical_sources: [Imported refined gallium and germanium, By-product recovery from aluminium and zinc processing, Recycling of manufacturing scrap]
+      dependent_systems: [5G and radar RF amplifiers, Satellite transponders, Optical fiber, Photonic devices]
+      resilience_considerations: USGS Mineral Commodity Summaries report significant U.S. import reliance for these metals. China announced export controls on gallium and germanium in July 2023, effective 1 August 2023, highlighting supply concentration risk. Diversified sourcing, recycling and stockpiling are mitigation options.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["material:semiconductors", "material:indium-phosphide-photonics", "category:communications-equipment-manufacturing", "guidance:supplier-diversification", "org:usgs"]
+    last_verified: 2026-12-14
+
+  - slug: rare-earth-elements
+    name: Rare earth elements
+    category: Critical minerals
+    summary: A group of metals used in magnets, optical amplifiers and electronic components.
+    details:
+      what_it_is: Seventeen elements including the lanthanides plus scandium and yttrium, used in magnets, phosphors, lasers and amplifiers.
+      role_in_communications_sector: Erbium-doped fiber amplifiers boost signals in long-haul fiber; rare earth magnets appear in motors, speakers and some electronic components.
+      typical_sources: [Imported rare earth oxides and metals, Domestic mining and processing in development, Recycling]
+      dependent_systems: [Optical amplifiers, Electronics, Cooling fans and motors]
+      resilience_considerations: Processing is concentrated globally, so supply disruptions or trade restrictions can affect component availability. USGS tracks supply and import reliance.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["technology:optical-transport-dwdm", "category:communications-equipment-manufacturing", "guidance:supplier-diversification", "org:usgs"]
+    last_verified: 2026-12-14
+
+  - slug: electric-power
+    name: Electric power
+    category: Essential non-physical inputs
+    summary: Communications networks run on electricity. Loss of commercial power is one of the most common causes of communications outages during disasters.
+    details:
+      what_it_is: Electricity supplied by utilities, supplemented by on-site batteries, generators and sometimes renewable systems.
+      role_in_communications_sector: Powers every network element from cell sites to data centers, and powers customer equipment such as modems and fiber terminals.
+      typical_sources: [Electric utilities, On-site generators, Battery systems, Solar and fuel cells at some sites]
+      dependent_systems: [All network equipment, Cooling systems, Customer premises equipment]
+      resilience_considerations: Communications and energy are mutually dependent. Backup power duration, fuel logistics and restoration priority coordination with utilities determine how long networks survive extended outages.
+    sources: [cisa-communications-sector, dhs-communications-ssp, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "threat:power-dependency-failures", "safety:backup-power", "material:backup-fuel-and-batteries", "guidance:interdependency-planning", "facility:cell-sites"]
+    last_verified: 2026-12-14
+
+  - slug: backup-fuel-and-batteries
+    name: Backup fuel and batteries
+    category: Physical materials
+    summary: Diesel, propane and battery systems that keep networks running when commercial power fails.
+    details:
+      what_it_is: Stored energy in fuel tanks and batteries at network sites, plus fuel delivery arrangements.
+      role_in_communications_sector: Provides power continuity for central offices, cell sites, headends and data centers.
+      typical_sources: [Fuel distributors, Battery manufacturers, Portable generator fleets]
+      dependent_systems: [Generators, DC power plants, Uninterruptible power supplies]
+      resilience_considerations: During regional disasters, fuel deliveries can be limited by road access and competing demands. Batteries degrade and need testing. Pre-arranged fuel contracts and credentials for fuel crews improve resilience.
+    sources: [fcc-csric-best-practices, applied-insight-editorial]
+    related: ["safety:backup-power", "material:electric-power", "threat:severe-weather-and-natural-hazards", "guidance:natural-hazard-preparedness", "facility:central-offices"]
+    last_verified: 2026-12-14
+
+  - slug: rights-of-way-and-pole-attachments
+    name: Rights-of-way and pole attachments
+    category: Essential non-physical inputs
+    summary: Legal permission to place cables along roads, railways and utility poles, without which networks cannot be built.
+    details:
+      what_it_is: The legal permission to place cables, conduit and equipment along public roads, railways, utility corridors and private land, and to attach cables to poles or pull them through ducts owned by electric utilities, other carriers and municipalities. Section 224 of the Communications Act gives the FCC authority over pole attachment rates, terms and conditions except in states that certify they regulate attachments themselves.
+      role_in_communications_sector: Without rights-of-way and pole access, fiber and cable networks cannot be built or extended. The time and cost of permits and make-ready work on poles are among the main factors in how quickly broadband reaches unserved areas.
+      typical_sources: [State and local right-of-way permits, Electric utility and telephone pole owners, State departments of transportation, Railroad corridors, Federal land management agencies, Private easements]
+      dependent_systems: [Fiber and cable networks, Small cells on poles and streetlights, Long-haul fiber routes, Tower sites and access roads]
+      resilience_considerations: Permitting and make-ready delays slow both new builds and permanent repairs after disasters. Because several networks often share the same poles, trenches, bridges and rail corridors, a single event can cut routes that appear independent on paper, so diversity planning has to look at physical paths, not just provider names.
+    sources: [fcc, ntia-bead, applied-insight-editorial]
+    related: ["USED_IN segment:wireline", "USED_IN segment:cable", "category:network-construction", "safety:geographic-route-diversity", "regulation:communications-act-1934"]
+    last_verified: 2026-12-14
+
+  - slug: skilled-workforce
+    name: Skilled workforce
+    category: Essential non-physical inputs
+    summary: Technicians, engineers and operators who build, run and repair networks.
+    details:
+      what_it_is: The people with specialised skills who design, build, operate, secure and repair networks - tower climbers, fiber splicers, line workers, radio frequency engineers, network and core engineers, NOC technicians, broadcast engineers, 911 telecommunicators and cybersecurity analysts. Many of these skills take years of training and on-the-job experience to develop.
+      role_in_communications_sector: No network runs itself. Skilled crews turn equipment and fiber into working service, keep it running through software changes and equipment failures, and restore it after storms, cable cuts and cyber incidents. As networks move to software and cloud platforms, demand is growing for staff who combine network, software and security skills.
+      typical_sources: [Carriers' own employees, Construction and engineering contractors, Community college and technical school programs, Registered apprenticeships, Military veterans with communications experience, Vendor training and certification programs]
+      dependent_systems: [Network construction and broadband buildouts, Network operations and maintenance, Disaster restoration, Security operations, 911 centers and public safety radio]
+      resilience_considerations: Workforce availability can limit how quickly broadband programs build and how fast networks are restored after widespread damage. During disasters, repair crews need credentials and access to restricted areas, fuel and lodging, which emergency managers and carriers plan for in advance. Knowledge concentration in a few experienced staff, fatigue during long restorations and retirement of staff familiar with legacy systems are human-factor risks; documentation, cross-training and mutual aid arrangements reduce them.
+    sources: [bls-ces, applied-insight-editorial]
+    related: ["category:network-construction", "guidance:workforce-resilience", "safety:human-factors-in-operations", "course:introduction-to-the-communications-sector"]
+    last_verified: 2026-12-14
+
+  - slug: timing-signals-gnss
+    name: Timing signals and GNSS
+    category: Essential non-physical inputs
+    summary: Precise time and frequency references, often from GPS satellites, that keep networks synchronised.
+    details:
+      what_it_is: Precise time-of-day, phase and frequency references. Many networks take time from the Global Positioning System (GPS) or other global navigation satellite systems (GNSS), distribute it with protocols such as the Precision Time Protocol and Network Time Protocol, and keep it stable with local oscillators and atomic clocks during interruptions.
+      role_in_communications_sector: Cellular radio networks, especially LTE TDD and 5G, need tight phase synchronisation so neighbouring cells do not interfere with each other. Transport networks, billing and logging systems, security tools and many network protocols depend on accurate time. Communications networks in turn distribute time to other sectors.
+      typical_sources: [GPS and other GNSS receivers at network sites, Network-distributed timing using PTP and NTP, Local rubidium or quartz holdover oscillators, Caesium and other primary reference clocks, National time services]
+      dependent_systems: [Cell sites and radio access networks, Optical and packet transport, Mobile core and IMS, Security logging and certificate validation, Financial trading and electric grid systems that rely on network time]
+      resilience_considerations: GNSS signals arrive at very low power and can be disrupted by interference, jamming, spoofing, antenna faults and space weather. Executive Order 13905 (2020) directed federal work on responsible use of positioning, navigation and timing services. Good practice includes multiple independent time sources, holdover oscillators sized for realistic outages, monitoring for time anomalies, and protecting timing distribution from tampering.
+    sources: [gps-gov, applied-insight-editorial]
+    related: ["technology:timing-and-synchronization", "threat:gnss-jamming-and-spoofing", "PROTECTED_BY control:timing-resilience", "band:gnss-l-band"]
+    last_verified: 2026-12-14
+
+  - slug: orbital-slots-and-launch
+    name: Orbital slots and launch services
+    category: Essential non-physical inputs
+    summary: Access to orbital positions and to rockets that put satellites into space.
+    details:
+      what_it_is: The combination of rights to operate satellites in particular orbits and frequencies - coordinated internationally through ITU filings and authorised nationally by regulators such as the FCC - and the commercial launch services that place spacecraft in orbit. For geostationary satellites, orbital positions along the equator are a limited resource; for low Earth orbit constellations, coordination concerns spectrum sharing, orbital shells and collision avoidance.
+      role_in_communications_sector: A satellite service cannot exist without orbital and spectrum rights and a launch. Launch cadence also governs how quickly constellations can be deployed, replenished and replaced after failures.
+      typical_sources: [ITU Radio Regulations coordination procedures, FCC space station licensing and market access grants, Commercial launch providers, Government launch ranges and licensing]
+      dependent_systems: [Satellite broadband, Satellite video distribution, Mobile satellite services, Direct-to-device satellite services, Government and emergency satellite communications]
+      resilience_considerations: Launch failures, limited launch capacity and range scheduling can delay deployment or replacement. Congestion in popular orbits raises collision and debris risks, and space weather can damage spacecraft. Operators reduce risk with in-orbit spares, diverse launch providers, collision-avoidance coordination and responsible end-of-life disposal.
+    sources: [itu-rr, fcc, applied-insight-editorial]
+    related: ["USED_IN segment:satellite", "technology:leo-satellite-constellations", "category:satellite-ground-segment-services", "org:spacex-starlink"]
+    last_verified: 2026-12-14
+
+  - slug: network-software
+    name: Network software
+    category: Components
+    summary: Operating systems, network functions and management software that run modern networks.
+    details:
+      what_it_is: The operating systems, protocol stacks, virtualised and cloud-native network functions, orchestration platforms, and operations and business support systems that control how networks behave. Software increasingly replaces purpose-built hardware, so a modern network is in large part a software system running on general-purpose servers.
+      role_in_communications_sector: Software implements routing, switching, mobility management, voice, provisioning, billing and monitoring. Updates add features and fix vulnerabilities, but every change also carries risk, because the same software often runs across an entire network.
+      typical_sources: [Equipment vendors' embedded software, Commercial network software companies, Open-source projects, Cloud platform providers, Carriers' in-house development teams]
+      dependent_systems: [Routers and switches, Mobile packet core and IMS, Radio access network controllers, OSS and BSS, Network management and automation tools]
+      resilience_considerations: Several large outages around the world have been traced to software updates or configuration changes rather than physical damage. Secure development practices, software bills of materials, staged rollouts with rollback plans, independent testing and configuration validation reduce risk. NIST SP 800-161 describes supply chain risk management practices that apply to software as well as hardware.
+    sources: [nist-sp-800-161, applied-insight-editorial]
+    related: ["category:network-software-and-oss-vendors", "technology:sdn-and-nfv", "threat:misconfiguration", "PROTECTED_BY control:configuration-management"]
+    last_verified: 2026-12-14
+
+  - slug: indium-phosphide-photonics
+    name: Indium phosphide and photonics
+    category: Components
+    summary: Compound semiconductor materials used to make lasers and photodetectors for optical networks.
+    details:
+      what_it_is: Indium phosphide (InP) is a compound semiconductor whose properties suit lasers, modulators and photodetectors operating at the wavelengths used in fiber-optic communications. It is the basis of many optical transceivers and photonic integrated circuits, alongside silicon photonics and other materials.
+      role_in_communications_sector: InP lasers and detectors convert electrical signals to light and back in transceivers used in long-haul, metro, access and data center networks, including coherent optics that carry very high data rates per wavelength.
+      typical_sources: [Specialist compound semiconductor fabs, Integrated photonics manufacturers, Indium refined from zinc processing by-products, Wafer substrate suppliers]
+      dependent_systems: [Optical transceivers, Coherent optical modules, Passive optical network equipment, Data center interconnects, Submarine line terminal equipment]
+      resilience_considerations: Indium is recovered mainly as a by-product of zinc refining, and USGS reports on U.S. import reliance for it. InP wafer and device manufacturing is concentrated among a limited number of specialised fabs. Qualifying alternative suppliers, maintaining spares and tracking component end-of-life notices help network operators manage the risk.
+    sources: [usgs-nmic, applied-insight-editorial]
+    related: ["technology:optical-transport-dwdm", "material:gallium-and-germanium", "category:communications-equipment-manufacturing", "org:ciena"]
+    last_verified: 2026-12-14

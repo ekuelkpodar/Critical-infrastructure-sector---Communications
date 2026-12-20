@@ -1,0 +1,109 @@
+table: assessment_templates
+items:
+  - slug: communications-sector-maturity-v1
+    name: Communications sector security and resilience self-assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment for communications providers across thirteen domains, from routing and signaling security to emergency communications and network reliability. It is a platform-specific learning tool - not an FCC, CISA or NIST assessment, an audit or a regulatory compliance determination.
+    sources: [nist-csf-2, cisa-cpg, cisa-comms-hardening, fcc-csric-best-practices, applied-insight-editorial]
+    last_verified: 2026-12-14
+    details:
+      disclaimer: "This maturity model is specific to the Communications Intelligence Atlas and is for education and internal discussion only. It is not an official FCC, CISA or NIST assessment, does not certify anything and does not determine legal or regulatory compliance. Do not enter sensitive operational details such as network topology, site locations, device configurations, credentials or vulnerability information: a level and a short non-sensitive note are all that is needed."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: governance
+          name: Governance
+          practices:
+            - {key: gov-1, text: "Senior leadership has assigned accountability for cybersecurity and network resilience, including network infrastructure as well as corporate IT.", evidence: "Named accountable executive; charter or policy approval record"}
+            - {key: gov-2, text: "Security policies cover corporate IT, network infrastructure, operations support systems and customer data, and are reviewed on a schedule.", evidence: "Current policy set with review dates"}
+            - {key: gov-3, text: "Cyber risk is assessed and reported alongside network reliability, regulatory and business risk, including impact on emergency communications.", evidence: "Risk register entries; leadership reporting"}
+            - {key: gov-4, text: "Applicable obligations - such as outage reporting, 911, alerting, CPNI, CALEA and robocall mitigation - are identified, owned and tracked.", evidence: "Obligations register with owners and last-verified dates"}
+        - key: asset-management
+          name: Asset management
+          practices:
+            - {key: am-1, text: "An authoritative inventory of network elements, systems, software and virtualised network functions is maintained, with software versions.", evidence: "Inventory with owners and last-reviewed dates"}
+            - {key: am-2, text: "Every critical asset has a named owner and a criticality rating that accounts for support of 911 and public safety services.", evidence: "Ownership and criticality fields populated"}
+            - {key: am-3, text: "End-of-support dates are tracked and unsupported equipment is replaced on a plan or covered by documented compensating controls.", evidence: "Lifecycle roadmap; documented risk acceptances"}
+            - {key: am-4, text: "Approved configurations are stored under version control and running configurations are compared against them.", evidence: "Configuration repository; drift reports"}
+        - key: identity-security
+          name: Identity security
+          practices:
+            - {key: id-1, text: "Phishing-resistant multifactor authentication protects remote access, network management systems and privileged accounts.", evidence: "Authentication policy; coverage report"}
+            - {key: id-2, text: "Network device logins use central authentication and command-level authorisation rather than shared local accounts where supported.", evidence: "Authentication architecture note; exception list"}
+            - {key: id-3, text: "Privileged credentials are vaulted, issued just-in-time and their sessions are recorded.", evidence: "Privileged account inventory; session review records"}
+            - {key: id-4, text: "Access for employees, contractors and retail partners is granted on approval and removed promptly when roles change.", evidence: "Joiner-mover-leaver procedure; access review records"}
+        - key: network-protection
+          name: Network protection
+          practices:
+            - {key: net-1, text: "Corporate IT, network management, signaling, lawful intercept and customer-facing environments are segmented with documented, monitored flows.", evidence: "Zone definitions; rule review record"}
+            - {key: net-2, text: "Network devices are managed only through dedicated management networks, with an out-of-band path for recovery.", evidence: "Management architecture note; out-of-band access test record"}
+            - {key: net-3, text: "Hardened configuration baselines are defined for each device type and compliance is checked automatically.", evidence: "Baseline documents; compliance reports"}
+            - {key: net-4, text: "Management and sensitive inter-site traffic is encrypted, and a cryptographic inventory supports post-quantum migration planning.", evidence: "Encryption standard; cryptographic inventory"}
+        - key: routing-and-signaling-security
+          name: Routing and signaling security
+          practices:
+            - {key: rss-1, text: "Route Origin Authorizations are published for all address space and RPKI-invalid routes are rejected.", evidence: "ROA coverage report; validation configuration review"}
+            - {key: rss-2, text: "Prefix filters and maximum-prefix limits are applied to customer and peer BGP sessions, and owned prefixes are monitored externally.", evidence: "Filter policy; monitoring alert records"}
+            - {key: rss-3, text: "SS7, Diameter and 5G interconnect signaling is filtered and monitored in line with industry guidance.", evidence: "Signaling firewall coverage; monitoring reports"}
+            - {key: rss-4, text: "DNSSEC is used for authoritative zones and validation is enabled on recursive resolvers; caller ID authentication is implemented where required.", evidence: "DNSSEC status; STIR/SHAKEN implementation record"}
+        - key: supply-chain-risk
+          name: Supply chain risk
+          practices:
+            - {key: sc-1, text: "Suppliers of equipment, software and managed services are inventoried and tiered by criticality and access.", evidence: "Supplier register with risk tier"}
+            - {key: sc-2, text: "Equipment and services are screened against federal restrictions such as the FCC Covered List.", evidence: "Screening records"}
+            - {key: sc-3, text: "Contracts require vulnerability disclosure, timely security updates, end-of-support notice and incident notification.", evidence: "Contract security clauses"}
+            - {key: sc-4, text: "Firmware and software integrity is verified before deployment and supplier remote access is controlled and logged.", evidence: "Integrity verification procedure; supplier access logs"}
+        - key: monitoring-and-detection
+          name: Monitoring and detection
+          practices:
+            - {key: mon-1, text: "Security-relevant logs from network devices, management systems and cloud platforms are collected centrally and protected from tampering.", evidence: "Log source list; retention setting"}
+            - {key: mon-2, text: "Traffic, routing and timing anomalies are monitored with baselines and alert thresholds.", evidence: "Monitoring coverage description; alert definitions"}
+            - {key: mon-3, text: "Security and network operations centres share procedures for triage and escalation.", evidence: "Joint procedure; escalation contacts"}
+            - {key: mon-4, text: "Threat hunting uses government advisories and shared intelligence, and detections are reviewed after incidents and exercises.", evidence: "Hunt reports; tuning records"}
+        - key: vulnerability-management
+          name: Vulnerability management
+          practices:
+            - {key: vm-1, text: "Vendor advisories are tracked for all network equipment and software in the inventory.", evidence: "Advisory subscription list; tracking records"}
+            - {key: vm-2, text: "Known exploited vulnerabilities, especially on internet-facing edge devices, are remediated within defined timeframes.", evidence: "KEV remediation records; time-to-remediate metrics"}
+            - {key: vm-3, text: "Patches for network elements are tested and deployed in stages through change management with rollback plans.", evidence: "Patch procedure; test and change records"}
+            - {key: vm-4, text: "Vulnerabilities that cannot be remediated promptly have documented mitigations and risk acceptance.", evidence: "Exception register"}
+        - key: incident-response
+          name: Incident response
+          practices:
+            - {key: ir-1, text: "A documented incident response plan covers business systems and network infrastructure and names decision makers.", evidence: "Approved plan with roles and contacts"}
+            - {key: ir-2, text: "Playbooks exist for ransomware, infrastructure intrusion, DDoS, routing incidents and supplier compromise.", evidence: "Playbook set"}
+            - {key: ir-3, text: "Reporting obligations - outage reporting, breach notification and reports to government partners - have owners, thresholds and templates.", evidence: "Escalation matrix; reporting templates"}
+            - {key: ir-4, text: "The plan is exercised at least annually with network operations, security, legal and communications staff.", evidence: "Exercise reports and action tracking"}
+        - key: network-reliability
+          name: Network reliability
+          practices:
+            - {key: nr-1, text: "Changes follow change management with peer review, testing, staged rollout, maintenance windows and rollback plans.", evidence: "Change procedure; sample change records"}
+            - {key: nr-2, text: "Critical services and 911 traffic are protected by redundancy and geographic route diversity, reviewed for single points of failure.", evidence: "Diversity review; single-point-of-failure analysis"}
+            - {key: nr-3, text: "Backup power at critical sites is sized, maintained and tested under load.", evidence: "Backup power inventory; test records"}
+            - {key: nr-4, text: "Outages are analysed for root cause and lessons, including from other providers' public reports, are applied.", evidence: "Root cause reports; improvement tracker"}
+        - key: emergency-communications-and-priority-services
+          name: Emergency communications and priority services
+          practices:
+            - {key: ec-1, text: "Obligations and procedures for 911, Emergency Alert System and Wireless Emergency Alerts are documented and tested as applicable.", evidence: "Procedures; test records"}
+            - {key: ec-2, text: "Priority telecommunications services such as GETS, WPS and TSP are supported and staff know how restoration priorities apply.", evidence: "Priority services procedures; training records"}
+            - {key: ec-3, text: "PSAPs and other critical customers are notified promptly of outages that affect them.", evidence: "Notification procedure; contact lists"}
+            - {key: ec-4, text: "The organisation participates in disaster reporting, mutual aid and roaming arrangements and coordinates with emergency management.", evidence: "DIRS participation records; mutual aid agreements"}
+        - key: recovery-and-continuity
+          name: Recovery and continuity
+          practices:
+            - {key: rec-1, text: "Backups of critical systems, network configurations and golden images are kept offline or immutable.", evidence: "Backup scope list; storage description"}
+            - {key: rec-2, text: "Restoration and failover are tested on a schedule and results are recorded.", evidence: "Restore and failover test records"}
+            - {key: rec-3, text: "Recovery objectives are defined for critical services based on a business impact analysis.", evidence: "Business impact analysis"}
+            - {key: rec-4, text: "Continuity plans cover loss of power, key suppliers, facilities and corporate IT, with deployable assets and spares.", evidence: "Continuity plan; deployable asset inventory"}
+        - key: workforce-and-awareness
+          name: Workforce and awareness
+          practices:
+            - {key: wf-1, text: "All staff receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
+            - {key: wf-2, text: "Customer care and retail staff are trained on verification procedures for SIM changes, port-outs and account changes.", evidence: "Care and retail curriculum; fraud metrics"}
+            - {key: wf-3, text: "Network engineers and operators are trained on secure administration and disciplined change practices.", evidence: "Engineering training curriculum"}
+            - {key: wf-4, text: "Staff know how to report suspicious activity and are encouraged to do so without blame; critical roles have trained deputies.", evidence: "Reporting channel; succession and cross-training records"}
