@@ -1,6 +1,6 @@
 # Implementation plan and status
 
-Source of truth for what is **done and tested**, **done but not fully tested**, **pending** and **blocked**. Last updated 2026-12-19.
+Source of truth for what is **done and tested**, **done but not fully tested**, **pending** and **blocked**. Last updated 2026-12-21.
 
 Legend: ✅ implemented and covered by automated tests · 🟡 implemented, checked by hand or only partly tested · ⬜ not implemented · ⛔ blocked on something external.
 
@@ -20,9 +20,10 @@ The brief asked for the Communications Intelligence Atlas to be built from `Comm
 | `pnpm build` | succeeds |
 | `atlas seed` | 0 warnings (no dangling references); graph of 551 nodes and 3,260 edges |
 | Source link check (all 133 registry sources and 160 URLs in content) | No broken links. 111/133 registry URLs returned 200; 14 returned 403 to an automated client (congress.gov, iso.org, crtc.gc.ca, aph.gov.au, nena.org, nccoe.nist.gov, github.com) and the German Foreign Office statement returned 400 — these sites block bots and the pages were confirmed to exist by search; opendata.fcc.gov returned 503 at the time of the check (it served all three FCC snapshots on 2026-12-19). One stale URL (CISA National Coordinating Center) was corrected |
+| GitHub Actions CI on pull request #1 (clean Ubuntu runners) | All three jobs pass: `api` (ruff, API tests on SQLite and PostgreSQL 17), `web` (typecheck, unit tests, build), `e2e` (Playwright with Chromium) |
 | Manual browser review | Home, overview, spectrum, broadband, consumer, network reliability, best practices, simulation, graph; desktop, light and dark |
 
-Not verified: Docker images and `docker compose up` (no Docker daemon); GitHub Actions on this repository; Firefox and Safari; screen-reader testing; the generative assistant path (no API key); load testing.
+Not verified: Docker images and `docker compose up` (no Docker daemon); Firefox and Safari; screen-reader testing; the generative assistant path (no API key); load testing.
 
 ## Data sources
 
@@ -99,7 +100,7 @@ These statements were written from the best available public sources on 2026-12-
 1. Obtain the original Communications specification and reconcile any requirements not covered here.
 2. Ingest current availability from the FCC Broadband Data Collection (state summaries) once an access route that permits automated download is confirmed.
 3. Subject-matter and legal review of reliability, security and regulatory content; re-verify the list above.
-4. Run CI on GitHub and `docker compose up --build`; fix what they reveal.
+4. Run `docker compose up --build`; fix what it reveals.
 5. Exercise the generative assistant path with an API key, including adversarial prompts.
 6. Manual accessibility audit and device testing.
 7. A unified multi-sector deployment with the Chemical Atlas.
